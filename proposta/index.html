@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caroline Vieira — Business & Service Designer (proposta)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../design-system/tokens.css">
+  <link rel="stylesheet" href="../design-system/components.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="proposta.css">
+</head>
+<body class="ds">
+  <a class="p-skip" href="#main" data-k="p.skip">Ir para o conteúdo</a>
+  <p class="p-ribbon" data-k="ribbon">Protótipo · proposta de novo portfólio</p>
+
+  <header class="p-header" id="header">
+    <nav class="ds-nav" aria-label="Principal">
+      <a class="p-name" href="#top">Caroline <em>Vieira</em></a>
+      <ul class="ds-nav__links" id="navLinks">
+        <li><a href="#cases" data-k="nav.cases">Cases</a></li>
+        <li><a href="#como-penso" data-k="nav.thinking">Como penso</a></li>
+        <li><a href="#capacidades" data-k="nav.capabilities">Capacidades</a></li>
+        <li><a href="#depoimentos" data-k="nav.voices">Depoimentos</a></li>
+        <li><a href="#contato" data-k="nav.contact">Contato</a></li>
+      </ul>
+      <div class="ds-nav__end">
+        <div class="ds-segmented" role="group" id="langSwitch" data-k-aria="nav.lang">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="ds-btn ds-btn--sm p-cv" data-cv href="../cv.html" data-k="nav.cv">Currículo</a>
+        <button class="ds-btn ds-btn--sm ds-btn--secondary p-menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks" data-k="nav.menu">Menu</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="p-hero" id="top">
+      <div class="ds-container p-hero__grid">
+        <div class="p-hero__text">
+          <p class="p-hero__role"><span>Caroline Vieira</span><i aria-hidden="true"></i><span class="p-accent" data-k="hero.location">Business &amp; Service Designer</span></p>
+          <h1 class="p-hero__title" data-k-rich="p.hero.title"></h1>
+          <p class="ds-lead p-hero__lead" data-k="p.hero.lead"></p>
+          <div class="ds-row" style="--row-gap: var(--space-3)">
+            <a class="ds-btn" href="#cases"><span data-k="hero.ctaCases">Ver cases</span> <i class="ds-btn__icon" aria-hidden="true">↓</i></a>
+            <a class="ds-btn ds-btn--secondary" href="#contato"><span data-k="hero.ctaContact">Vamos conversar</span> <i class="ds-btn__icon" aria-hidden="true">→</i></a>
+          </div>
+        </div>
+        <figure class="ds-portrait p-hero__photo">
+          <img src="../assets/img/caroline.jpg" alt="Caroline Vieira" width="1024" height="1024" fetchpriority="high">
+          <figcaption class="ds-badge p-hero__badge"><span class="ds-badge__dot" aria-hidden="true"></span><span data-k="hero.badge"></span></figcaption>
+        </figure>
+      </div>
+      <div class="ds-container">
+        <h2 class="ds-sr" data-k="hero.proof">Resultados em destaque</h2>
+        <div class="p-proof" id="proof"></div>
+      </div>
+    </section>
+
+    <!-- Em 30 segundos -->
+    <section class="ds-section ds-section--rounded p-quick" data-theme="light" aria-labelledby="quickTitle">
+      <div class="ds-container p-quick__grid">
+        <div>
+          <p class="ds-eyebrow" data-k="quick.eyebrow">Em 30 segundos</p>
+          <h2 class="ds-display" id="quickTitle" data-k-rich="quick.title"></h2>
+          <a class="ds-btn p-quick__cv" data-cv href="../cv.html"><span data-k="quick.cv">Abrir currículo completo</span> <i class="ds-btn__icon" aria-hidden="true">↗</i></a>
+        </div>
+        <dl class="p-facts" id="facts"></dl>
+      </div>
+    </section>
+
+    <!-- Marcas -->
+    <section class="p-logos" aria-labelledby="logosTitle">
+      <p class="ds-eyebrow ds-eyebrow--center" id="logosTitle" data-k="clients.title">Empresas que confiam no meu trabalho</p>
+      <ul class="p-logos__list" id="logos"></ul>
+    </section>
+
+    <!-- Cases -->
+    <section class="ds-section p-cases" data-theme="navy" id="cases" aria-labelledby="casesTitle">
+      <div class="ds-container">
+        <p class="ds-eyebrow" data-k="projects.eyebrow">Projetos estratégicos</p>
+        <h2 class="ds-display" id="casesTitle" data-k-html="projects.title"></h2>
+        <div class="ds-tabs p-cases__tabs" role="tablist" id="caseTabs"></div>
+        <div class="p-case" role="tabpanel" id="casePanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Como penso -->
+    <section class="ds-section" id="como-penso" aria-labelledby="thinkTitle">
+      <div class="ds-container">
+        <p class="ds-eyebrow" data-k="process.eyebrow">Processo</p>
+        <h2 class="ds-display" id="thinkTitle" data-k-html="process.title"></h2>
+        <p class="ds-lead ds-muted p-section-lead" data-k="process.lead"></p>
+        <div class="p-flow">
+          <div class="ds-steps" role="tablist" id="steps" style="--steps:4"></div>
+          <div class="p-flow__panel" role="tabpanel" id="stepPanel" aria-live="polite"></div>
+        </div>
+        <blockquote class="p-role">
+          <p class="ds-label" data-k="process.roleEyebrow">Meu papel</p>
+          <p class="p-role__text" data-k="process.role"></p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Capacidades -->
+    <section class="ds-section ds-section--rounded" data-theme="light" id="capacidades" aria-labelledby="capTitle">
+      <div class="ds-container">
+        <p class="ds-eyebrow" data-k="skills.eyebrow">Habilidades</p>
+        <h2 class="ds-display" id="capTitle" data-k-html="skills.title"></h2>
+        <p class="ds-lead ds-muted p-section-lead" data-k="skills.lead"></p>
+        <div class="p-cards" id="skills"></div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="ds-section" id="depoimentos" aria-labelledby="voicesTitle">
+      <div class="ds-container">
+        <p class="ds-eyebrow" data-k="testimonials.eyebrow">Reconhecimento profissional</p>
+        <h2 class="ds-display" id="voicesTitle" data-k-html="testimonials.title"></h2>
+        <p class="ds-lead ds-muted p-section-lead" data-k="testimonials.lead"></p>
+        <div class="p-quotes" id="quotes"></div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="ds-section ds-section--rounded p-contact" data-theme="light" id="contato" aria-labelledby="contactTitle">
+      <div class="ds-container p-contact__grid">
+        <div>
+          <p class="ds-eyebrow" data-k="contact.eyebrow">Contato</p>
+          <h2 class="ds-display" id="contactTitle" data-k-html="contact.title"></h2>
+          <p class="ds-lead ds-muted p-section-lead" data-k="contact.lead"></p>
+          <p class="ds-label p-contact__direct" data-k="p.contact.direct">Ou fale direto</p>
+          <div class="ds-row">
+            <a class="ds-link-pill" id="mailLink"><span data-k="contact.email">E-mail</span> <i aria-hidden="true">↗</i></a>
+            <a class="ds-link-pill" href="https://www.linkedin.com/in/carolineevieiraaa/" target="_blank" rel="noopener"><span data-k="contact.linkedin">LinkedIn</span> <i aria-hidden="true">↗</i></a>
+            <a class="ds-link-pill" href="https://wa.me/5519999928343" target="_blank" rel="noopener">WhatsApp <i aria-hidden="true">↗</i></a>
+          </div>
+        </div>
+        <form class="p-form ds-stack" id="contactForm" novalidate style="--stack-gap: var(--space-5)">
+          <div class="ds-field"><label class="ds-field__label" for="fName" data-k="p.contact.name">Nome</label><input class="ds-input" id="fName" name="name" autocomplete="name" required aria-describedby="fNameErr"><p class="ds-field__error" id="fNameErr" hidden></p></div>
+          <div class="ds-field"><label class="ds-field__label" for="fEmail" data-k="p.contact.email">E-mail</label><input class="ds-input" id="fEmail" name="email" type="email" autocomplete="email" required aria-describedby="fEmailErr"><p class="ds-field__error" id="fEmailErr" hidden></p></div>
+          <div class="ds-field"><label class="ds-field__label" for="fMsg" data-k="p.contact.message">Mensagem</label><textarea class="ds-input" id="fMsg" name="message" required aria-describedby="fMsgErr"></textarea><p class="ds-field__error" id="fMsgErr" hidden></p></div>
+          <div class="ds-row" style="--row-gap: var(--space-4)">
+            <button class="ds-btn" type="submit"><span data-k="p.contact.send">Enviar mensagem</span> <i class="ds-btn__icon" aria-hidden="true">→</i></button>
+            <span class="ds-feedback" role="status" id="formStatus" data-k="p.contact.hint"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="p-footer" data-theme="light">
+    <div class="ds-container p-footer__inner">
+      <p>© <span id="year">2026</span> Caroline Vieira</p>
+      <p class="ds-muted" data-k="footer.line"></p>
+      <a class="ds-link" href="#top" data-k="footer.top">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/motion.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

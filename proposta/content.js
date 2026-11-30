@@ -1,16 +1,24 @@
 /* Textos novos da proposta, em 3 idiomas.
-   Cases, habilidades, processo, depoimentos e contato vêm de ../assets/js/i18n.js
-   (mesma fonte do site atual), para não haver duas versões do mesmo texto. */
+   Cases, depoimentos e contato vêm de ../assets/js/i18n.js e a experiência vem de
+   ../assets/js/cv-data.js (mesma fonte do site atual e do currículo), para não haver
+   duas versões do mesmo texto. Posicionamento: Business, Data & Digital Products. */
 window.PROPOSTA = {
   pt: {
-    meta: { title: "Caroline Vieira — Business & Service Designer (proposta)" },
+    meta: { title: "Caroline Vieira — Business, Data & Digital Products (proposta)" },
     ribbon: "Protótipo · proposta de novo portfólio",
     skip: "Ir para o conteúdo",
-    nav: { cases: "Cases", thinking: "Como penso", capabilities: "Capacidades", voices: "Depoimentos", contact: "Contato", cv: "Currículo", menu: "Menu", close: "Fechar", lang: "Idioma" },
-    hero: { title: "Transformo problemas complexos em *decisões de negócio*.", lead: "Uno pesquisa, dados e IA para que lideranças decidam com evidência, do discovery ao roadmap.", badge: "Disponível para projetos · remoto e internacional", ctaCases: "Ver cases", ctaContact: "Vamos conversar", proof: "Resultados em destaque" },
-    quick: {
-      eyebrow: "Em 30 segundos",
-      title: "O essencial, para quem tem *pouco tempo*.",
+    nav: { about: "Sobre", cases: "Projetos", skills: "Habilidades", experience: "Experiência", voices: "Depoimentos", contact: "Contato", cv: "Currículo", menu: "Menu", close: "Fechar", lang: "Idioma" },
+    hero: {
+      role: "Business, Data & Digital Products",
+      title: "Transformo desafios de negócio em oportunidades digitais orientadas por *dados*.",
+      lead: "Conecto estratégia, discovery, análise de dados e tecnologia para estruturar soluções que geram valor para pessoas e organizações.",
+      chips: ["Data Product Strategy", "Product Discovery", "Business Transformation", "SQL & Power BI"],
+      badge: "Disponível para projetos · remoto e internacional", ctaCases: "Ver projetos", ctaContact: "Vamos conversar", proof: "Resultados em destaque"
+    },
+    about: {
+      eyebrow: "Sobre minha atuação",
+      title: "Onde negócio, dados e produto *se encontram*.",
+      text: "Profissional com mais de 8 anos de experiência em Business & Service Design, pesquisa, estratégia e transformação digital. Experiência com análise de dados, SQL, Power BI, discovery e gestão de iniciativas que conectam necessidades de negócio e soluções tecnológicas.",
       facts: [
         ["Experiência", "Desde 2017, de CRM e experiência do cliente a Business & Service Design."],
         ["Setores", "Saúde, varejo, real estate, indústria e educação."],
@@ -19,7 +27,36 @@ window.PROPOSTA = {
       ],
       cv: "Abrir currículo completo"
     },
-    cases: { question: "A pergunta", changed: "O que mudou", how: "Como" },
+    cases: {
+      question: "A pergunta de negócio", changed: "Decisões e resultados", how: "Contribuição", toolsLabel: "Dados e ferramentas",
+      items: {
+        "novo-nordisk": { focus: "Data Analytics & Business Intelligence", tools: ["SQL", "Power BI"] },
+        "pague-menos": { focus: "Digital Product & Data-driven Experience", tools: ["SQL", "Power BI"] },
+        "jll": { focus: "Business Transformation", tools: [] }
+      }
+    },
+    skills: {
+      eyebrow: "Habilidades e ferramentas",
+      title: "Produto, dados e *tecnologia*.",
+      lead: "Competências agrupadas por área e as ferramentas que usei nos projetos.",
+      groups: [
+        ["Gestão de Produto", ["Product Discovery", "Product Strategy", "Roadmapping", "Priorização"]],
+        ["Dados e Analytics", ["SQL", "Power BI", "Análise de dados", "Definição de KPIs", "Visualização de dados"]],
+        ["Estratégia de Negócio", ["Business Analysis", "Strategic Discovery", "Business Transformation"]],
+        ["Pesquisa", ["UX Research", "Desk Research", "Customer Insights"]],
+        ["Entrega e Colaboração", ["Gestão de stakeholders", "Facilitação de workshops"]]
+      ],
+      toolsTitle: "Ferramentas",
+      tools: [
+        ["Dados e Analytics", ["SQL", "Power BI", "Excel", "RapidMiner"]],
+        ["Produto e Discovery", ["Jira", "Mural", "Microsoft Forms"]],
+        ["Gestão de projetos", ["Trello", "Jira"]],
+        ["Digital e Negócio", ["Vtex", "NMarket"]]
+      ],
+      highlight: ["SQL", "Power BI"]
+    },
+    xp: { eyebrow: "Experiência", title: "Trajetória *profissional*.", eduTitle: "Formação" },
+    footer: { line: "Business, Data & Digital Products · Data Product Strategy · Product Discovery · Business Transformation" },
     contact: {
       direct: "Ou fale direto",
       name: "Nome", namePh: "Como posso te chamar?",
@@ -34,14 +71,21 @@ window.PROPOSTA = {
   },
 
   en: {
-    meta: { title: "Caroline Vieira — Business & Service Designer (proposal)" },
+    meta: { title: "Caroline Vieira — Business, Data & Digital Products (proposal)" },
     ribbon: "Prototype · new portfolio proposal",
     skip: "Skip to content",
-    nav: { cases: "Cases", thinking: "How I think", capabilities: "Capabilities", voices: "Testimonials", contact: "Contact", cv: "Resume", menu: "Menu", close: "Close", lang: "Language" },
-    hero: { title: "I turn complex problems into *business decisions*.", lead: "I bring together research, data and AI so leaders can decide on evidence, from discovery to roadmap.", badge: "Available for projects · remote and international", ctaCases: "See cases", ctaContact: "Let's talk", proof: "Highlighted results" },
-    quick: {
-      eyebrow: "In 30 seconds",
-      title: "The essentials, for when you're *short on time*.",
+    nav: { about: "About", cases: "Projects", skills: "Skills & Tools", experience: "Experience", voices: "Testimonials", contact: "Contact", cv: "Resume", menu: "Menu", close: "Close", lang: "Language" },
+    hero: {
+      role: "Business, Data & Digital Products",
+      title: "I turn business challenges into digital opportunities driven by *data*.",
+      lead: "I connect strategy, discovery, data analysis and technology to shape solutions that create value for people and organizations.",
+      chips: ["Data Product Strategy", "Product Discovery", "Business Transformation", "SQL & Power BI"],
+      badge: "Available for projects · remote and international", ctaCases: "See projects", ctaContact: "Let's talk", proof: "Highlighted results"
+    },
+    about: {
+      eyebrow: "About my work",
+      title: "Where business, data and product *meet*.",
+      text: "Professional with over 8 years of experience in Business & Service Design, research, strategy and digital transformation. Experience with data analysis, SQL, Power BI, discovery and managing initiatives that connect business needs and technology solutions.",
       facts: [
         ["Experience", "Since 2017, from CRM and customer experience to Business & Service Design."],
         ["Industries", "Healthcare, retail, real estate, industry and education."],
@@ -50,7 +94,36 @@ window.PROPOSTA = {
       ],
       cv: "Open full resume"
     },
-    cases: { question: "The question", changed: "What changed", how: "How" },
+    cases: {
+      question: "The business question", changed: "Decisions and results", how: "Contribution", toolsLabel: "Data and tools",
+      items: {
+        "novo-nordisk": { focus: "Data Analytics & Business Intelligence", tools: ["SQL", "Power BI"] },
+        "pague-menos": { focus: "Digital Product & Data-driven Experience", tools: ["SQL", "Power BI"] },
+        "jll": { focus: "Business Transformation", tools: [] }
+      }
+    },
+    skills: {
+      eyebrow: "Skills & tools",
+      title: "Product, data and *technology*.",
+      lead: "Skills grouped by area, and the tools I've used on projects.",
+      groups: [
+        ["Product Management", ["Product Discovery", "Product Strategy", "Roadmapping", "Prioritization"]],
+        ["Data & Analytics", ["SQL", "Power BI", "Data analysis", "KPI definition", "Data visualization"]],
+        ["Business Strategy", ["Business Analysis", "Strategic Discovery", "Business Transformation"]],
+        ["Research", ["UX Research", "Desk Research", "Customer Insights"]],
+        ["Delivery & Collaboration", ["Stakeholder management", "Workshop facilitation"]]
+      ],
+      toolsTitle: "Tools",
+      tools: [
+        ["Data & Analytics", ["SQL", "Power BI", "Excel", "RapidMiner"]],
+        ["Product & Discovery", ["Jira", "Mural", "Microsoft Forms"]],
+        ["Project management", ["Trello", "Jira"]],
+        ["Digital & Business", ["Vtex", "NMarket"]]
+      ],
+      highlight: ["SQL", "Power BI"]
+    },
+    xp: { eyebrow: "Experience", title: "Professional *journey*.", eduTitle: "Education" },
+    footer: { line: "Business, Data & Digital Products · Data Product Strategy · Product Discovery · Business Transformation" },
     contact: {
       direct: "Or reach out directly",
       name: "Name", namePh: "What should I call you?",
@@ -65,14 +138,21 @@ window.PROPOSTA = {
   },
 
   es: {
-    meta: { title: "Caroline Vieira — Business & Service Designer (propuesta)" },
+    meta: { title: "Caroline Vieira — Business, Data & Digital Products (propuesta)" },
     ribbon: "Prototipo · propuesta de nuevo portafolio",
     skip: "Ir al contenido",
-    nav: { cases: "Casos", thinking: "Cómo pienso", capabilities: "Capacidades", voices: "Testimonios", contact: "Contacto", cv: "Currículum", menu: "Menú", close: "Cerrar", lang: "Idioma" },
-    hero: { title: "Transformo problemas complejos en *decisiones de negocio*.", lead: "Uno investigación, datos e IA para que los líderes decidan con evidencia, del discovery al roadmap.", badge: "Disponible para proyectos · remoto e internacional", ctaCases: "Ver casos", ctaContact: "Conversemos", proof: "Resultados destacados" },
-    quick: {
-      eyebrow: "En 30 segundos",
-      title: "Lo esencial, para quien tiene *poco tiempo*.",
+    nav: { about: "Sobre mí", cases: "Proyectos", skills: "Habilidades", experience: "Experiencia", voices: "Testimonios", contact: "Contacto", cv: "Currículum", menu: "Menú", close: "Cerrar", lang: "Idioma" },
+    hero: {
+      role: "Business, Data & Digital Products",
+      title: "Transformo desafíos de negocio en oportunidades digitales impulsadas por *datos*.",
+      lead: "Conecto estrategia, discovery, análisis de datos y tecnología para estructurar soluciones que generan valor para las personas y las organizaciones.",
+      chips: ["Data Product Strategy", "Product Discovery", "Business Transformation", "SQL & Power BI"],
+      badge: "Disponible para proyectos · remoto e internacional", ctaCases: "Ver proyectos", ctaContact: "Conversemos", proof: "Resultados destacados"
+    },
+    about: {
+      eyebrow: "Sobre mi trabajo",
+      title: "Donde negocio, datos y producto *se encuentran*.",
+      text: "Profesional con más de 8 años de experiencia en Business & Service Design, investigación, estrategia y transformación digital. Experiencia con análisis de datos, SQL, Power BI, discovery y gestión de iniciativas que conectan necesidades de negocio y soluciones tecnológicas.",
       facts: [
         ["Experiencia", "Desde 2017, del CRM y la experiencia del cliente al Business & Service Design."],
         ["Sectores", "Salud, retail, real estate, industria y educación."],
@@ -81,7 +161,36 @@ window.PROPOSTA = {
       ],
       cv: "Abrir el currículum completo"
     },
-    cases: { question: "La pregunta", changed: "Qué cambió", how: "Cómo" },
+    cases: {
+      question: "La pregunta de negocio", changed: "Decisiones y resultados", how: "Contribución", toolsLabel: "Datos y herramientas",
+      items: {
+        "novo-nordisk": { focus: "Data Analytics & Business Intelligence", tools: ["SQL", "Power BI"] },
+        "pague-menos": { focus: "Digital Product & Data-driven Experience", tools: ["SQL", "Power BI"] },
+        "jll": { focus: "Business Transformation", tools: [] }
+      }
+    },
+    skills: {
+      eyebrow: "Habilidades y herramientas",
+      title: "Producto, datos y *tecnología*.",
+      lead: "Competencias agrupadas por área y las herramientas que usé en los proyectos.",
+      groups: [
+        ["Gestión de Producto", ["Product Discovery", "Product Strategy", "Roadmapping", "Priorización"]],
+        ["Datos y Analytics", ["SQL", "Power BI", "Análisis de datos", "Definición de KPIs", "Visualización de datos"]],
+        ["Estrategia de Negocio", ["Business Analysis", "Strategic Discovery", "Business Transformation"]],
+        ["Investigación", ["UX Research", "Desk Research", "Customer Insights"]],
+        ["Entrega y Colaboración", ["Gestión de stakeholders", "Facilitación de workshops"]]
+      ],
+      toolsTitle: "Herramientas",
+      tools: [
+        ["Datos y Analytics", ["SQL", "Power BI", "Excel", "RapidMiner"]],
+        ["Producto y Discovery", ["Jira", "Mural", "Microsoft Forms"]],
+        ["Gestión de proyectos", ["Trello", "Jira"]],
+        ["Digital y Negocio", ["Vtex", "NMarket"]]
+      ],
+      highlight: ["SQL", "Power BI"]
+    },
+    xp: { eyebrow: "Experiencia", title: "Trayectoria *profesional*.", eduTitle: "Formación" },
+    footer: { line: "Business, Data & Digital Products · Data Product Strategy · Product Discovery · Business Transformation" },
     contact: {
       direct: "O escríbeme directo",
       name: "Nombre", namePh: "¿Cómo te llamo?",

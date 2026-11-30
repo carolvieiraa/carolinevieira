@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Caroline Vieira — Business & Service Designer (proposta)</title>
+  <title>Caroline Vieira — Business, Data & Digital Products (proposta)</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0b0c">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -23,9 +23,10 @@
     <nav class="ds-nav" aria-label="Principal">
       <a class="p-name" href="#top">Caroline <em>Vieira</em></a>
       <ul class="ds-nav__links" id="navLinks">
-        <li><a href="#cases" data-k="nav.cases">Cases</a></li>
-        <li><a href="#como-penso" data-k="nav.thinking">Como penso</a></li>
-        <li><a href="#capacidades" data-k="nav.capabilities">Capacidades</a></li>
+        <li><a href="#sobre" data-k="nav.about">Sobre</a></li>
+        <li><a href="#cases" data-k="nav.cases">Projetos</a></li>
+        <li><a href="#habilidades" data-k="nav.skills">Habilidades</a></li>
+        <li><a href="#experiencia" data-k="nav.experience">Experiência</a></li>
         <li><a href="#depoimentos" data-k="nav.voices">Depoimentos</a></li>
         <li><a href="#contato" data-k="nav.contact">Contato</a></li>
       </ul>
@@ -46,12 +47,13 @@
     <section class="p-hero" id="top">
       <div class="ds-container p-hero__grid">
         <div class="p-hero__text">
-          <p class="p-hero__role"><span>Caroline Vieira</span><i aria-hidden="true"></i><span class="p-accent" data-k="hero.location">Business &amp; Service Designer</span></p>
+          <p class="p-hero__role"><span>Caroline Vieira</span><i aria-hidden="true"></i><span class="p-accent" data-k="p.hero.role">Business, Data &amp; Digital Products</span></p>
           <h1 class="p-hero__title" data-k-rich="p.hero.title"></h1>
           <p class="ds-lead p-hero__lead" data-k="p.hero.lead"></p>
+          <ul class="ds-chips p-hero__chips" id="heroChips"></ul>
           <div class="ds-row" style="--row-gap: var(--space-3)">
-            <a class="ds-btn" href="#cases"><span data-k="hero.ctaCases">Ver cases</span> <i class="ds-btn__icon" aria-hidden="true">↓</i></a>
-            <a class="ds-btn ds-btn--secondary" href="#contato"><span data-k="hero.ctaContact">Vamos conversar</span> <i class="ds-btn__icon" aria-hidden="true">→</i></a>
+            <a class="ds-btn" href="#cases"><span data-k="p.hero.ctaCases">Ver projetos</span> <i class="ds-btn__icon" aria-hidden="true">↓</i></a>
+            <a class="ds-btn ds-btn--secondary" href="#contato"><span data-k="p.hero.ctaContact">Vamos conversar</span> <i class="ds-btn__icon" aria-hidden="true">→</i></a>
           </div>
         </div>
         <figure class="ds-portrait p-hero__photo">
@@ -65,13 +67,14 @@
       </div>
     </section>
 
-    <!-- Em 30 segundos -->
-    <section class="ds-section ds-section--rounded p-quick" data-theme="light" aria-labelledby="quickTitle">
+    <!-- Sobre minha atuação -->
+    <section class="ds-section ds-section--rounded p-quick" data-theme="light" id="sobre" aria-labelledby="aboutTitle">
       <div class="ds-container p-quick__grid">
         <div>
-          <p class="ds-eyebrow" data-k="quick.eyebrow">Em 30 segundos</p>
-          <h2 class="ds-display" id="quickTitle" data-k-rich="quick.title"></h2>
-          <a class="ds-btn p-quick__cv" data-cv href="../cv.html"><span data-k="quick.cv">Abrir currículo completo</span> <i class="ds-btn__icon" aria-hidden="true">↗</i></a>
+          <p class="ds-eyebrow" data-k="p.about.eyebrow">Sobre minha atuação</p>
+          <h2 class="ds-display" id="aboutTitle" data-k-rich="p.about.title"></h2>
+          <p class="ds-lead p-about__text" data-k="p.about.text"></p>
+          <a class="ds-btn p-quick__cv" data-cv href="../cv.html"><span data-k="p.about.cv">Abrir currículo completo</span> <i class="ds-btn__icon" aria-hidden="true">↗</i></a>
         </div>
         <dl class="p-facts" id="facts"></dl>
       </div>
@@ -93,30 +96,26 @@
       </div>
     </section>
 
-    <!-- Como penso -->
-    <section class="ds-section" id="como-penso" aria-labelledby="thinkTitle">
+    <!-- Habilidades e ferramentas -->
+    <section class="ds-section ds-section--rounded" data-theme="light" id="habilidades" aria-labelledby="skillsTitle">
       <div class="ds-container">
-        <p class="ds-eyebrow" data-k="process.eyebrow">Processo</p>
-        <h2 class="ds-display" id="thinkTitle" data-k-html="process.title"></h2>
-        <p class="ds-lead ds-muted p-section-lead" data-k="process.lead"></p>
-        <div class="p-flow">
-          <div class="ds-steps" role="tablist" id="steps" style="--steps:4"></div>
-          <div class="p-flow__panel" role="tabpanel" id="stepPanel" aria-live="polite"></div>
-        </div>
-        <blockquote class="p-role">
-          <p class="ds-label" data-k="process.roleEyebrow">Meu papel</p>
-          <p class="p-role__text" data-k="process.role"></p>
-        </blockquote>
+        <p class="ds-eyebrow" data-k="p.skills.eyebrow">Habilidades e ferramentas</p>
+        <h2 class="ds-display" id="skillsTitle" data-k-rich="p.skills.title"></h2>
+        <p class="ds-lead ds-muted p-section-lead" data-k="p.skills.lead"></p>
+        <div class="p-cards" id="skills"></div>
       </div>
     </section>
 
-    <!-- Capacidades -->
-    <section class="ds-section ds-section--rounded" data-theme="light" id="capacidades" aria-labelledby="capTitle">
+    <!-- Experiência -->
+    <section class="ds-section" id="experiencia" aria-labelledby="xpTitle">
       <div class="ds-container">
-        <p class="ds-eyebrow" data-k="skills.eyebrow">Habilidades</p>
-        <h2 class="ds-display" id="capTitle" data-k-html="skills.title"></h2>
-        <p class="ds-lead ds-muted p-section-lead" data-k="skills.lead"></p>
-        <div class="p-cards" id="skills"></div>
+        <p class="ds-eyebrow" data-k="p.xp.eyebrow">Experiência</p>
+        <h2 class="ds-display" id="xpTitle" data-k-rich="p.xp.title"></h2>
+        <div class="p-xp" id="xp"></div>
+        <div class="p-edu">
+          <h3 class="ds-label" data-k="p.xp.eduTitle">Formação</h3>
+          <ul class="p-edu__list" id="edu"></ul>
+        </div>
       </div>
     </section>
 
@@ -160,13 +159,14 @@
   <footer class="p-footer" data-theme="light">
     <div class="ds-container p-footer__inner">
       <p>© <span id="year">2026</span> Caroline Vieira</p>
-      <p class="ds-muted" data-k="footer.line"></p>
+      <p class="ds-muted" data-k="p.footer.line"></p>
       <a class="ds-link" href="#top" data-k="footer.top">Voltar ao topo</a>
     </div>
   </footer>
 
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/motion.js"></script>
+  <script src="../assets/js/cv-data.js"></script>
   <script src="content.js"></script>
   <script src="app.js"></script>
 </body>

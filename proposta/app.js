@@ -8,7 +8,10 @@
     "jll": "https://heartfelt-sherbet-262976.netlify.app"
   };
   const LOGOS = [["senac", "Senac"], ["novo-nordisk", "Novo Nordisk"], ["pague-menos", "Pague Menos"], ["jll", "JLL"], ["ale", "ALE"], ["gpa", "GPA"]];
-  const PROOF = [0, 1, 3]; // quais números de impacto aparecem no hero
+  const PROOF = [0, 1, 4]; // números de impacto do hero: R$ 480 mil (Pague Menos), +60% (Novo Nordisk), +270 mil pedidos (ALE)
+  const CASE_ORDER = ["novo-nordisk", "pague-menos", "jll"]; // prioridade do novo posicionamento (dados e produto primeiro)
+  // trechos do currículo (cv-data.js) que sustentam o posicionamento em dados e produto: [vaga][índice do bullet]
+  const XP_PICK = [[2, 4, 0], [1, 0]];
   const HTML_LANG = { pt: "pt-BR", en: "en", es: "es" };
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -17,7 +20,8 @@
   const rich = (s) => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
   const dig = (o, path) => path.split(".").reduce((x, k) => (x ? x[k] : undefined), o);
 
-  let lang = "pt", T, P, activeCase = 0, activeStep = 0, motion = null;
+  let lang = "pt", T, P, activeCase = 0, motion = null;
+  const cases = () => CASE_ORDER.map((id) => T.projects.items.find((p) => p.id === id));
   // texto novo da proposta (P) tem prioridade; "p." força a proposta; senão vem do site (T)
   const t = (key) => key.startsWith("p.") ? dig(P, key.slice(2)) : (dig(P, key) ?? dig(T, key));
 
@@ -43,7 +47,7 @@
     $("#fEmail").placeholder = P.contact.emailPh;
     $("#fMsg").placeholder = P.contact.messagePh;
     $("#menuBtn").textContent = document.body.classList.contains("menu-open") ? P.nav.close : P.nav.menu;
-    renderProof(); renderFacts(); renderCaseTabs(); showCase(activeCase); renderSteps(); renderSkills(); renderQuotes();
+    renderHeroChips(); renderProof(); renderFacts(); renderCaseTabs(); showCase(activeCase); renderSkills(); renderExperience(); renderQuotes();
     if (!initial) {
       storage("lang", lang);
       const url = new URL(location.href); url.searchParams.set("lang", lang); history.replaceState(null, "", url);
@@ -59,7 +63,7 @@
   }
 
   function renderFacts() {
-    $("#facts").innerHTML = P.quick.facts.map(([k, v]) => `<div><dt class="ds-label">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+    $("#facts").innerHTML = P.about.facts.map(([k, v]) => `<div><dt class="ds-label">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
   }
 
   function renderLogos() {
@@ -68,13 +72,13 @@
 
   function renderCaseTabs() {
     $("#caseTabs").setAttribute("aria-label", T.projects.eyebrow);
-    $("#caseTabs").innerHTML = T.projects.items.map((p, i) => `
+    $("#caseTabs").innerHTML = cases().map((p, i) => `
       <button class="ds-tab" role="tab" id="case-tab-${i}" aria-controls="casePanel" aria-selected="${i === activeCase}" tabindex="${i === activeCase ? 0 : -1}">${esc(p.client)}</button>`).join("");
   }
 
   function showCase(i) {
     activeCase = i;
-    const p = T.projects.items[i], L = T.projects.labels;
+    const p = cases()[i], L = T.projects.labels, meta = P.cases.items[p.id];
     $$("#caseTabs .ds-tab").forEach((b, j) => { b.setAttribute("aria-selected", String(j === i)); b.tabIndex = j === i ? 0 : -1; });
     $("#casePanel").setAttribute("aria-labelledby", "case-tab-" + i);
     if (motion) motion.destroy();
@@ -83,11 +87,13 @@
       <div class="p-case__body">
         <p class="p-case__meta"><span>${esc(p.client)}</span><span>${esc(p.year)}</span></p>
         <h3 class="ds-h2">${esc(p.title)}</h3>
+        <p class="p-case__focus">${esc(meta.focus)}</p>
         <div class="p-case__qa">
           <div><p class="ds-label">${esc(P.cases.question)}</p><p class="ds-statement">${esc(p.challenge)}</p></div>
           <div><p class="ds-label">${esc(P.cases.changed)}</p><ul class="ds-list">${p.results.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>
         </div>
         <div class="p-case__stats">${p.stats.map(([v, l]) => `<div class="ds-stat"><p class="ds-stat__value">${esc(v)}</p><p class="ds-stat__label">${esc(l)}</p></div>`).join("")}</div>
+        ${meta.tools.length ? `<p class="ds-label">${esc(P.cases.toolsLabel)}</p><ul class="ds-chips">${meta.tools.map((x) => `<li class="ds-chip ds-chip--accent">${esc(x)}</li>`).join("")}</ul>` : ""}
         <p class="ds-label">${esc(P.cases.how)}</p>
         <ul class="ds-chips">${p.contributed.map((c) => `<li class="ds-chip">${esc(c)}</li>`).join("")}</ul>
         <a class="ds-btn p-case__cta" href="${CASE_URLS[p.id]}" target="_blank" rel="noopener" title="${esc(L.note)}"><span>${esc(L.viewCase)}</span> <i class="ds-btn__icon" aria-hidden="true">↗</i></a>
@@ -96,26 +102,33 @@
     if (caseVisible) motion.play();
   }
 
-  function renderSteps() {
-    $("#steps").setAttribute("aria-label", T.process.eyebrow);
-    $("#steps").innerHTML = T.process.phases.map((ph, i) => `
-      <button class="ds-step${i < activeStep ? " is-done" : ""}" role="tab" id="step-${i}" aria-controls="stepPanel" aria-selected="${i === activeStep}" tabindex="${i === activeStep ? 0 : -1}">
-        <span class="ds-step__dot">${i + 1}</span><span class="ds-step__name">${esc(ph.name)}</span></button>`).join("");
-    showStep(activeStep);
+  function chips(list, hi) {
+    return `<ul class="ds-chips">${list.map((x) => `<li class="ds-chip${hi.includes(x) ? " ds-chip--accent" : ""}">${esc(x)}</li>`).join("")}</ul>`;
   }
 
-  function showStep(i) {
-    activeStep = i;
-    const ph = T.process.phases[i];
-    $$("#steps .ds-step").forEach((b, j) => { b.setAttribute("aria-selected", String(j === i)); b.tabIndex = j === i ? 0 : -1; b.classList.toggle("is-done", j < i); });
-    $("#stepPanel").setAttribute("aria-labelledby", "step-" + i);
-    $("#stepPanel").innerHTML = `<p class="ds-statement">${esc(ph.desc)}</p><ul class="ds-chips">${ph.tools.map((x) => `<li class="ds-chip ds-chip--filled">${esc(x)}</li>`).join("")}</ul>`;
+  function renderHeroChips() {
+    const last = P.hero.chips.length - 1; // o último ("SQL & Power BI") fica em destaque
+    $("#heroChips").innerHTML = P.hero.chips.map((c, i) => `<li class="ds-chip${i === last ? " ds-chip--accent" : ""}">${esc(c)}</li>`).join("");
   }
 
   function renderSkills() {
-    $("#skills").innerHTML = T.skills.items.map((s, i) => `
-      <article class="ds-card"><span class="ds-card__num">0${i + 1}</span><h3 class="ds-card__title">${esc(s.title)}</h3>
-        <p class="ds-card__statement">${esc(s.statement)}</p><ul class="ds-chips">${s.tags.map((x) => `<li class="ds-chip">${esc(x)}</li>`).join("")}</ul></article>`).join("");
+    const S = P.skills;
+    const groups = S.groups.map(([title, items], i) => `
+      <article class="ds-card"><span class="ds-card__num">0${i + 1}</span><h3 class="ds-card__title">${esc(title)}</h3>${chips(items, S.highlight)}</article>`).join("");
+    const tools = `
+      <article class="ds-card p-tools"><span class="ds-card__num">0${S.groups.length + 1}</span><h3 class="ds-card__title">${esc(S.toolsTitle)}</h3>
+        ${S.tools.map(([cat, items]) => `<div class="p-tools__row"><p class="ds-label">${esc(cat)}</p>${chips(items, S.highlight)}</div>`).join("")}</article>`;
+    $("#skills").innerHTML = groups + tools;
+  }
+
+  function renderExperience() {
+    const C = CV[lang];
+    $("#xp").innerHTML = C.experience.jobs.map((j, i) => `
+      <article class="p-job">
+        <header class="p-job__head"><h3 class="ds-h3">${esc(j.org)} <span class="p-job__role">— ${esc(j.role)}</span></h3><p class="ds-muted">${esc(j.period)} · ${esc(j.place)}</p></header>
+        <ul class="ds-list">${(XP_PICK[i] || []).map((k) => `<li>${esc(j.bullets[k])}</li>`).join("")}</ul>
+      </article>`).join("");
+    $("#edu").innerHTML = C.education.items.map(([name, years]) => `<li><span>${esc(name)}</span><small>${esc(years)}</small></li>`).join("");
   }
 
   function renderQuotes() {
@@ -147,7 +160,6 @@
   function bind() {
     $$("#langSwitch button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
     rove($("#caseTabs"), ".ds-tab", showCase);
-    rove($("#steps"), ".ds-step", showStep);
 
     // menu mobile
     const btn = $("#menuBtn");

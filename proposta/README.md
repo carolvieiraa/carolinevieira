@@ -2,41 +2,54 @@
 
 Protótipo em HTML/CSS construído só com o [Design System](../design-system/README.md). **Não altera o site atual**: fica nesta pasta, tem `noindex` e mostra uma faixa “Protótipo” no topo.
 
-Abra `proposta/index.html` por um servidor local (veja o README da raiz), ou em `/proposta/` depois de publicado. Funciona em `?lang=pt`, `en` e `es`.
+Abra `proposta/index.html` por um servidor local, ou em `/proposta/` depois de publicado. Funciona em `?lang=pt`, `en` e `es`.
 
-## O que muda em relação ao site atual
+## Posicionamento: Business, Data & Digital Products
 
-| Seção | Site atual | Proposta | Por quê |
-|---|---|---|---|
-| Hero | O nome gigante abre a página | Abre com a proposta de valor (“Transformo problemas complexos em *decisões de negócio*”), seguida de 3 números | Quem recruta decide em segundos: primeiro o que você resolve, depois a prova. O nome continua sendo a marca, no menu |
-| Em 30 segundos | — | Cartão em areia: experiência, setores, idiomas, base e o botão para o currículo | Leitura rápida para recrutador e cliente internacional |
-| Marcas | Carrossel animado | Grade estática | Coerente com “nada parece clicável se não for” |
-| Cases | Três cases empilhados, longos | Seletor de cases (abas) com motion + “A pergunta → O que mudou” + números + como | Um case por vez, comparável e mais curto de rolar |
-| Processo | Etapas interativas | Igual, com os componentes do DS | Já funcionava |
-| Capacidades | Cards que revelavam conteúdo | Todo o conteúdo visível | Feedback da Camila (já aplicado no site atual) |
-| Depoimentos | Carrossel horizontal | Mural com os 5 depoimentos visíveis | Prova social de uma vez, sem esconder ninguém atrás de setas |
-| Contato | Botões e links | Formulário (abre o app de e-mail com a mensagem pronta) + links diretos | Diminui o atrito de começar uma conversa. Não precisa de servidor no GitHub Pages |
+A proposta foi reorientada para **dados e produto**, com menos peso em discovery e execução. A pergunta que a primeira tela precisa responder é: *“Por que essa profissional tem capacidade para trabalhar com produtos de dados?”*
 
-## Conteúdo
+| Seção | O que mudou | Por quê |
+|---|---|---|
+| Hero | Título “Transformo desafios de negócio em oportunidades digitais orientadas por *dados*”, subtítulo sobre estratégia, discovery, dados e tecnologia, 4 chips (Data Product Strategy, Product Discovery, Business Transformation, **SQL & Power BI**) e 3 números: R$ 480 mil, +60% e +270 mil pedidos | O valor aparece antes da lista de métodos |
+| Sobre minha atuação | Parágrafo de posicionamento (“mais de 8 anos…”) e os fatos rápidos | Explica a trajetória e a proposta de valor |
+| Projetos | Ordem: **Novo Nordisk → Pague Menos → JLL**. Cada case ganha uma linha de posicionamento (ex.: *Data Analytics & Business Intelligence*), os rótulos “A pergunta de negócio” e “Decisões e resultados”, e a linha “Dados e ferramentas” | Mostrar raciocínio de produto, dados e negócio, e não só entregáveis de design |
+| Habilidades e ferramentas | 5 grupos (Gestão de Produto, Dados e Analytics, Estratégia de Negócio, Pesquisa, Entrega e Colaboração) e as ferramentas por categoria, com **SQL** e **Power BI** em destaque. Sem níveis (avançado/intermediário), porque não foram avaliados | Menos lista de métodos, mais grupos estratégicos |
+| Experiência (nova) | As duas vagas com os trechos do currículo mais ligados a dados e produto, e a formação (MBA em Big Data, Data Analytics, Produtos Digitais) | Recrutadores esperam ver a trajetória |
+| ~~Como penso~~ | **Removida** (o processo de imersão → métricas) | Era a seção mais ligada a discovery. Continua no site atual e em `i18n.js`, então dá para trazer de volta |
+| Marcas, depoimentos, contato | Sem mudança | |
 
-- **Reaproveitado** de [i18n.js](../assets/js/i18n.js), a mesma fonte do site atual: cases, motions, processo, capacidades, depoimentos e textos de contato.
-- **Novo**, em [content.js](content.js) nos 3 idiomas: título e subtítulo do hero, “Em 30 segundos”, rótulos dos cases e o formulário. **A validar por Caroline.**
-- Os fatos do “Em 30 segundos” vêm do currículo ([cv-data.js](../assets/js/cv-data.js)).
+O texto da experiência vem de [cv-data.js](../assets/js/cv-data.js), a mesma fonte do currículo.
+
+## O que PRECISA da sua confirmação antes de publicar
+
+Estes pontos vieram do texto de posicionamento colado e **não estão comprovados no que já existia no site**. Não os publique sem conferir:
+
+1. **SQL e Power BI em Novo Nordisk e Pague Menos.** Aparecem nos chips do hero, na linha “Dados e ferramentas” dos dois cases e na seção de ferramentas. O site e o currículo só falavam em “dashboards” e “analytics”.
+2. **Lista de ferramentas** (RapidMiner, Jira, Mural, Microsoft Forms, Trello, Vtex, NMarket, Excel): veio do texto colado. Confirme cada uma e se quer mantê-las.
+3. **“Mais de 8 anos de experiência”:** o currículo começa em março de 2017, então o cálculo fecha, mas confirme o texto.
+4. **Competências de Roadmapping e Priorização:** estão sustentadas pelos cases (roadmap de ondas de priorização, roadmap estratégico no Pague Menos). **Requirements Definition** ficou de fora porque não há exemplo concreto.
+5. **ALE: o 60% é crescimento ou participação?** O texto colado fala em “crescimento de 60% nos pedidos via canais digitais”. O currículo diz que os canais digitais respondem por “mais de 60% dos pedidos”. São afirmações diferentes. Por isso o 60% da ALE não aparece em lugar nenhum da proposta. Só a ALE de +270 mil pedidos entra, no hero.
+6. **Títulos e textos novos** (“Onde negócio, dados e produto se encontram”, “Produto, dados e tecnologia”, “Trajetória profissional”, as linhas de posicionamento dos cases): são proposta de narrativa, a validar.
+
+## Cases que ficaram de fora (faltam informações suas)
+
+- **ALE Combustíveis** e **TCC (Big Data aplicado ao Marketing)**: o texto sugere esses dois cases, mas eu não tenho o seu papel, as decisões que você ajudou a orientar, nem os dados e as ferramentas de cada um. Sem isso o case seria inventado. Para cada um, preciso de: a pergunta de negócio, o seu papel, o que você fez com dados (e com quais ferramentas) e o resultado comprovado.
+- **JLL** continua como o 3º case (Business Transformation). Se preferir, ele pode sair para reforçar só dados e produto.
+
+## Conteúdo e arquivos
+
+- **Reaproveitado:** [i18n.js](../assets/js/i18n.js) (cases, motions, depoimentos, contato) e [cv-data.js](../assets/js/cv-data.js) (experiência e formação).
+- **Novo**, em [content.js](content.js), nos 3 idiomas: posicionamento, hero, sobre, habilidades, ferramentas e rótulos dos cases.
+- A ordem dos cases está em `CASE_ORDER` no [app.js](app.js).
 
 ## Candidatos a entrar no Design System
 
-Foram resolvidos localmente em [proposta.css](proposta.css) e só entram no DS se aprovados:
-- **navegação mobile** (botão Menu/Fechar, painel em tela cheia, Esc fecha);
-- **rodapé**;
-- **mural de depoimentos** (colunas).
+Resolvidos localmente em [proposta.css](proposta.css) e só entram no DS se aprovados: navegação mobile, rodapé, mural de depoimentos e linha do tempo da experiência. O CSS do motion ([motion.css](motion.css)) é uma cópia do bloco de `assets/css/style.css`, para não mexer no site atual.
 
-O CSS do motion ([motion.css](motion.css)) é uma cópia do bloco de `assets/css/style.css`, para não mexer no site atual. Se a proposta for adotada, ele passa a ser um arquivo compartilhado.
+## Verificado em 2026-11-30
 
-## Verificado em 2026-10-29
+- Os 3 idiomas renderizam sem texto vazio e sem erros no console, com 6 itens no menu, 3 cases na ordem nova, 6 cards de habilidades, 2 vagas e 4 formações.
+- A 390px não há rolagem horizontal.
+- Conferido visualmente no desktop (PT) e no celular (EN).
 
-- Os 3 idiomas renderizam sem texto vazio e sem erros no console.
-- A 390px não há rolagem horizontal, e o menu mobile abre e fecha (inclusive com Esc).
-- A troca de case funciona pelo teclado (← →) e o motion troca junto.
-- O formulário valida: com campos vazios, aparece o erro e o foco vai para o primeiro campo; com e-mail inválido, aparece a mensagem específica (`aria-invalid` + `aria-describedby`).
-
-**Não verificado:** a animação dos motions rodando em tempo real (o painel do navegador estava oculto), leitor de tela, Safari e Firefox.
+**Não verificado:** a animação dos motions em tempo real, leitor de tela, Safari e Firefox.

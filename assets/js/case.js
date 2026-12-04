@@ -27,7 +27,7 @@ const UI = {
     role: { led: "Liderei", conducted: "Conduzi", shared: "Compartilhado", supported: "Apoiei", recommended: "Recomendei" },
     proves: "O que este artefato prova", full: "Abrir em tela cheia", illustrative: "Dados ilustrativos",
     ptOnly: "Versão atual só em português.", rebuild: "Será refeito na nova identidade.", loading: "carregando prévia…",
-    staticPending: "imagem estática do dashboard para o celular", close: "Fechar",
+    staticPending: "imagem estática do dashboard para o celular", close: "Fechar", openDash: "Abrir o dashboard",
     prev: "Case anterior", next: "Próximo case", pendingWord: "PENDENTE",
   },
   en: {
@@ -44,7 +44,7 @@ const UI = {
     role: { led: "Led", conducted: "Conducted", shared: "Shared", supported: "Supported", recommended: "Recommended" },
     proves: "What this artifact proves", full: "Open full screen", illustrative: "Illustrative data",
     ptOnly: "Current version in Portuguese only.", rebuild: "It will be rebuilt in the new identity.", loading: "loading preview…",
-    staticPending: "static dashboard image for mobile", close: "Close",
+    staticPending: "static dashboard image for mobile", close: "Close", openDash: "Open the dashboard",
     prev: "Previous case", next: "Next case", pendingWord: "PENDING",
   },
   es: {
@@ -61,7 +61,7 @@ const UI = {
     role: { led: "Lideré", conducted: "Conduje", shared: "Compartido", supported: "Apoyé", recommended: "Recomendé" },
     proves: "Qué prueba este artefacto", full: "Abrir en pantalla completa", illustrative: "Datos ilustrativos",
     ptOnly: "Versión actual solo en portugués.", rebuild: "Se rehará con la nueva identidad.", loading: "cargando vista previa…",
-    staticPending: "imagen estática del dashboard para móvil", close: "Cerrar",
+    staticPending: "imagen estática del dashboard para móvil", close: "Cerrar", openDash: "Abrir el dashboard",
     prev: "Caso anterior", next: "Siguiente caso", pendingWord: "PENDIENTE",
   },
 };
@@ -171,16 +171,23 @@ function artifact(a, i) {
   const fullBtn = (src, idx = "") => `<button class="ds-btn ds-btn--sm" type="button" data-full="${esc(src)}" data-full-title="${esc(titleText)}"${idx !== "" ? ` data-full-tab="${idx}"` : ""}>${esc(U.full)} <span aria-hidden="true">⤢</span></button>`;
   const foot = (btn = "") => `<figcaption class="ds-artifact__foot">${a.caption ? `<p class="ds-artifact__caption" data-label="${esc(U.proves)}">${tx(a.caption)}</p>` : ""}<div class="ds-row">${notes ? `<span class="ds-artifact__note">${notes}</span>` : ""}${btn}</div></figcaption>`;
 
-  if (a.type === "iframe") return `
+  if (a.type === "iframe") {
+    // dashboard do próprio site: painel embutido no desktop, cartão que leva à página no celular
+    const src = a.dash ? `../dashboards/${a.dash}.html?embed=1&lang=${lang}` : a.src;
+    const mobile = a.dash
+      ? `<div class="ds-artifact__static case-dash-mobile"><p>${tx(a.title)}</p><a class="ds-btn" href="../dashboards/${a.dash}.html?lang=${lang}">${esc(U.openDash)} <span class="ds-btn__icon" aria-hidden="true">→</span></a></div>`
+      : `<div class="ds-artifact__static ds-empty"><span class="ds-pending">[${esc(U.pendingWord)}: ${esc(U.staticPending)}]</span></div>`;
+    return `
     <figure class="ds-artifact${a.live ? " ds-artifact--live" : ""}" data-theme="navy">
       ${bar()}
       <div class="ds-artifact__body">
         <div class="ds-artifact__loading">${esc(U.loading)}</div>
-        <iframe title="${esc(t(a.title, lang))}" data-src="${esc(a.src)}" loading="lazy"></iframe>
-        <div class="ds-artifact__static ds-empty"><span class="ds-pending">[${esc(U.pendingWord)}: ${esc(U.staticPending)}]</span></div>
+        <iframe title="${esc(t(a.title, lang))}" data-src="${esc(src)}" loading="lazy"></iframe>
+        ${mobile}
       </div>
-      ${foot(fullBtn(a.src))}
+      ${foot(fullBtn(src))}
     </figure>`;
+  }
 
   if (a.type === "tabs") return `
     <figure class="ds-artifact case-tabs" data-theme="navy">

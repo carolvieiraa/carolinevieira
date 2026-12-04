@@ -64,3 +64,11 @@
 .case-pager .is-prev .ds-mono::before { content: "← "; }
 .case-pager .is-next .ds-mono::after { content: " →"; }
 @media (max-width: 479px) { .case-pager { grid-template-columns: 1fr; } .case-pager .is-next { text-align: left; } }
+
+/* ---------- Artefato no case: no celular, um cartão leva à página do dashboard ---------- */
+.case-dash-mobile { gap: var(--space-3); justify-items: start; padding: var(--space-6) var(--space-5); }
+@media (max-width: 767px) {
+  .ds-artifact--live .ds-artifact__static.case-dash-mobile { display: grid; }
+  .ds-artifact--live .ds-artifact__loading { display: none; }   /* no celular o iframe não carrega */
+}
+.case-dash-mobile p { margin: 0; color: var(--color-heading); font-family: var(--font-serif); font-size: var(--text-h3); line-height: 1.15; }

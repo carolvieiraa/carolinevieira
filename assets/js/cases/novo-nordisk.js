@@ -145,10 +145,10 @@ export default {
     {
       type: "iframe", live: true,
       path: L("cases / novo-nordisk / <b>dashboard</b>", "cases / novo-nordisk / <b>dashboard</b>", "casos / novo-nordisk / <b>dashboard</b>"),
-      src: "https://snazzy-druid-5ad5f8.netlify.app",
+      dash: "novo-nordisk",
       title: L("Dashboard do case Novo Nordisk (dados ilustrativos)", "Novo Nordisk case dashboard (illustrative data)", "Dashboard del caso Novo Nordisk (datos ilustrativos)"),
       caption: L("Segmentação e indicadores que sustentaram a priorização.", "Segmentation and indicators behind the prioritization.", "Segmentación e indicadores que sostuvieron la priorización."),
-      illustrative: true, ptOnly: true, rebuild: true,
+      illustrative: true,
     },
   ],
 };

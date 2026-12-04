@@ -12,10 +12,8 @@ export const LINKS = {
   cv: "cv.html",
 };
 
-/* Dashboards externos atuais (ilustrativos). Serão reconstruídos no DS (fase 4). */
-export const DASHBOARDS = {
-  jll: "https://heartfelt-sherbet-262976.netlify.app",
-};
+/* dashboards do próprio site (dashboards/<id>.html); ?embed=1 mostra só o painel */
+export const DASHBOARDS = { jll: "dashboards/jll.html" };
 
 
 /* Ordem dos cases (brief 4.3): força como evidência de PM, não cronologia. */
@@ -95,7 +93,8 @@ export const I18N = {
       ],
       openDashboard: "Abrir dashboard",
       dashboardTitle: "outros projetos / jll / dashboard",
-      dashboardNote: "Dashboard atual, só em português. Será refeito na nova identidade.",
+      dashboardNote: "Dados ilustrativos: os números do projeto são os de cima.",
+      dashboardPage: "Ver em página própria",
       illustrative: "Dados ilustrativos",
       close: "Fechar",
     },
@@ -228,7 +227,8 @@ export const I18N = {
       ],
       openDashboard: "Open dashboard",
       dashboardTitle: "other projects / jll / dashboard",
-      dashboardNote: "Current dashboard, in Portuguese only. It will be rebuilt in the new identity.",
+      dashboardNote: "Illustrative data: the project's numbers are the ones above.",
+      dashboardPage: "Open as a page",
       illustrative: "Illustrative data",
       close: "Close",
     },
@@ -361,7 +361,8 @@ export const I18N = {
       ],
       openDashboard: "Abrir dashboard",
       dashboardTitle: "otros proyectos / jll / dashboard",
-      dashboardNote: "Dashboard actual, solo en portugués. Se rehará con la nueva identidad.",
+      dashboardNote: "Datos ilustrativos: los números del proyecto son los de arriba.",
+      dashboardPage: "Ver en página propia",
       illustrative: "Datos ilustrativos",
       close: "Cerrar",
     },

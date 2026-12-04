@@ -78,7 +78,7 @@ function renderCases() {
       ${o.pending ? `<p>${pending(o.pending)}</p>` : ""}
       <dl class="other__stats">${o.stats.map(([v, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       ${o.results ? `<ul class="other__results">${o.results.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
-      ${o.dashboard ? `<div class="other__foot"><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-dash="${o.dashboard}">${esc(T.cases.openDashboard)} <span aria-hidden="true">⤢</span></button><span class="ds-small">${esc(T.cases.dashboardNote)}</span></div>` : ""}
+      ${o.dashboard ? `<div class="other__foot"><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-dash="${o.dashboard}">${esc(T.cases.openDashboard)} <span aria-hidden="true">⤢</span></button><a class="ds-link ds-small" href="${DASHBOARDS[o.dashboard]}?lang=${lang}">${esc(T.cases.dashboardPage)} <span aria-hidden="true">→</span></a><span class="ds-small">${esc(T.cases.dashboardNote)}</span></div>` : ""}
     </article>`).join("");
 }
 
@@ -143,7 +143,7 @@ function dashboards() {
   const dlg = $("#modal"), frame = dlg.querySelector("iframe");
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-dash]"); if (!b) return;
-    const src = DASHBOARDS[b.dataset.dash];
+    const src = `${DASHBOARDS[b.dataset.dash]}?embed=1&lang=${lang}`;
     if (frame.getAttribute("src") !== src) frame.src = src;
     $("[data-modal-title]", dlg).textContent = T.cases.dashboardTitle;
     dlg.showModal();

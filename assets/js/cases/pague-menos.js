@@ -140,10 +140,10 @@ export default {
     {
       type: "iframe", live: true,
       path: L("cases / pague-menos / <b>dashboard</b>", "cases / pague-menos / <b>dashboard</b>", "casos / pague-menos / <b>dashboard</b>"),
-      src: "https://admirable-manatee-677cab.netlify.app",
+      dash: "pague-menos",
       title: L("Dashboard do case Pague Menos (dados ilustrativos)", "Pague Menos case dashboard (illustrative data)", "Dashboard del caso Pague Menos (datos ilustrativos)"),
       caption: L("Como 14 mil avaliações viraram temas priorizados.", "How 14,000 reviews became prioritized themes.", "Cómo 14 mil reseñas se convirtieron en temas priorizados."),
-      illustrative: true, ptOnly: true, rebuild: true,
+      illustrative: true,
     },
   ],
 };

@@ -1,12 +1,12 @@
 import { s, t, fmt, figure, dataTable, svgRoot, responsive, animateIn, tooltip, L } from "./core.js";
 
 /** Duas ou mais medidas lado a lado, ou antes e depois.
- *  spec: { title, items: [{ label, value, before?, note? }], format: { sign?, suffix?, prefix?, decimals? },
+ *  spec: { title, items: [{ label, value, before?, note? }], format: { sign?, suffix?, prefix?, decimals?, fixed? (sempre mostra as casas) },
  *          max?, focus?: índice da série protagonista (as outras ficam em cinza), rank?: ordena desc. }
  *  Rótulo sempre acima da barra: funciona igual em 360 px e em 1440 px. */
 export function compareBars(container, spec, lang = "pt") {
   const f = spec.format || {};
-  const nf = v => fmt(v, lang, { sign: f.sign, suffix: f.suffix, prefix: t(f.prefix, lang), maximumFractionDigits: f.decimals ?? 0 });
+  const nf = v => fmt(v, lang, { sign: f.sign, suffix: f.suffix, prefix: t(f.prefix, lang), maximumFractionDigits: f.decimals ?? 0, minimumFractionDigits: f.fixed ? f.decimals : 0 });
   const items = spec.rank ? [...spec.items].sort((a, b) => b.value - a.value) : spec.items;
   const max = spec.max ?? Math.max(...items.flatMap(i => [i.value, i.before ?? 0])) * 1.08;
   const aria = items.map(i => `${t(i.label, lang)}: ${i.before != null ? `${nf(i.before)} → ` : ""}${nf(i.value)}`).join("; ");

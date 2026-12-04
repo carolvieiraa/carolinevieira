@@ -1,6 +1,7 @@
-"""Gera as cascas HTML das páginas de case (cases/<slug>.html).
-Cada casca traz o <head> em PT (título, descrição, hreflang, Open Graph),
-o menu e o rodapé; o conteúdo é montado por assets/js/case.js.
+"""Gera as cascas HTML das páginas de case (cases/<slug>.html) e de dashboard
+(dashboards/<slug>.html). Cada casca traz o <head> em PT (título, descrição,
+hreflang, Open Graph), o menu e o rodapé; o conteúdo é montado por
+assets/js/case.js ou assets/js/dashboard.js.
 Uso: python scripts/build-case-shells.py  (rode de novo se mudar o modelo)."""
 from pathlib import Path
 
@@ -22,6 +23,24 @@ CASES = [
      "Pesquisa e priorização geográfica para encontrar casos não diagnosticados de Hemofilia Adquirida: 5 diagnósticos confirmados contra uma meta de 3."),
 ]
 
+DASHBOARDS = [
+    ("pague-menos", "Pague Menos",
+     "Dashboard · Pague Menos — Caroline Vieira",
+     "Dashboard ilustrativo do discovery do app da Pague Menos: avaliações, temas, dores por área, oportunidades e roadmap."),
+    ("novo-nordisk", "Novo Nordisk",
+     "Dashboard · Novo Nordisk — Caroline Vieira",
+     "Dashboard ilustrativo do discovery de Hemofilia Adquirida: pesquisa, diagnóstico, oportunidades e cenários de priorização nacional."),
+    ("jll", "JLL",
+     "JLL: Business Agility Transformation — Caroline Vieira",
+     "Discovery de Business Agility em equipes da América Latina: framework de cinco perspectivas, metodologia, estudo de caso e priorização. Dashboard com dados ilustrativos."),
+]
+
+CASE_NAV = """          <li><a href="#resumo" data-ui="nav.summary">Resumo</a></li>
+          <li><a href="#diario" data-ui="nav.diary">Diário</a></li>
+          <li><a href="#artefatos" data-ui="nav.artifacts">Artefatos</a></li>"""
+DASH_NAV = """          <li><a href="#dashboard" data-ui="nav.dash">Dashboard</a></li>
+          <li><a data-link="case" href="#" data-ui="nav.case">Case</a></li>"""
+
 TEMPLATE = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -30,10 +49,10 @@ TEMPLATE = """<!DOCTYPE html>
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <meta name="theme-color" content="#F6F4F0">
-  <link rel="alternate" hreflang="pt-BR" href="{base}/cases/{slug}.html?lang=pt">
-  <link rel="alternate" hreflang="en" href="{base}/cases/{slug}.html?lang=en">
-  <link rel="alternate" hreflang="es" href="{base}/cases/{slug}.html?lang=es">
-  <link rel="alternate" hreflang="x-default" href="{base}/cases/{slug}.html">
+  <link rel="alternate" hreflang="pt-BR" href="{base}/{folder}/{slug}.html?lang=pt">
+  <link rel="alternate" hreflang="en" href="{base}/{folder}/{slug}.html?lang=en">
+  <link rel="alternate" hreflang="es" href="{base}/{folder}/{slug}.html?lang=es">
+  <link rel="alternate" hreflang="x-default" href="{base}/{folder}/{slug}.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
@@ -51,8 +70,8 @@ TEMPLATE = """<!DOCTYPE html>
   <link rel="stylesheet" href="../design-system/charts.css">
   <link rel="stylesheet" href="../design-system/diagrams.css">
   <link rel="stylesheet" href="../assets/css/site.css">
-  <link rel="stylesheet" href="../assets/css/case.css">
-  <script type="module">import {{ mountCase }} from "../assets/js/case.js"; mountCase("{slug}");</script>
+  <link rel="stylesheet" href="../assets/css/case.css">{css}
+  <script type="module">import {{ {mount} }} from "../assets/js/{module}.js"; {mount}("{slug}");</script>
 </head>
 <body class="ds" data-theme="paper">
   <a class="ds-skip" href="#conteudo" data-home="skip">Pular para o conteúdo</a>
@@ -64,9 +83,7 @@ TEMPLATE = """<!DOCTYPE html>
       <a class="ds-nav__brand" data-link="home" href="../index.html" data-home-aria="nav.home" aria-label="Caroline Vieira, início">Caroline <em>Vieira</em></a>
       <div class="ds-nav__menu" id="menu">
         <ul class="ds-nav__links">
-          <li><a href="#resumo" data-ui="nav.summary">Resumo</a></li>
-          <li><a href="#diario" data-ui="nav.diary">Diário</a></li>
-          <li><a href="#artefatos" data-ui="nav.artifacts">Artefatos</a></li>
+{nav}
           <li><a data-link="home" data-hash="#cases" href="../index.html#cases" data-ui="nav.cases">Cases</a></li>
           <li aria-hidden="true" class="nav-ind"><span class="ds-nav__indicator"></span></li>
         </ul>
@@ -86,7 +103,7 @@ TEMPLATE = """<!DOCTYPE html>
   </header>
 
   <main id="conteudo">
-    <section class="case-hero"><div class="ds-container"><h1 class="case-title">{name}</h1><noscript><p>Este case precisa de JavaScript para mostrar o conteúdo. <a href="../index.html">Voltar ao início</a>.</p></noscript></div></section>
+    <section class="case-hero"><div class="ds-container"><h1 class="case-title">{name}</h1><noscript><p>{noscript} para mostrar o conteúdo. <a href="../index.html">Voltar ao início</a>.</p></noscript></div></section>
   </main>
 
   <footer class="ds-footer">
@@ -129,7 +146,19 @@ TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
-for slug, name, title, desc in CASES:
-    out = ROOT / "cases" / f"{slug}.html"
-    out.write_text(TEMPLATE.format(slug=slug, name=name, title=title, desc=desc, base=BASE), encoding="utf-8")
+def write(folder, slug, name, title, desc, **kw):
+    out = ROOT / folder / f"{slug}.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(TEMPLATE.format(folder=folder, slug=slug, name=name, title=title, desc=desc, base=BASE, **kw), encoding="utf-8")
     print("ok", out.relative_to(ROOT))
+
+for slug, name, title, desc in CASES:
+    write("cases", slug, name, title, desc, css="", mount="mountCase", module="case", nav=CASE_NAV,
+          noscript="Este case precisa de JavaScript")
+
+DASH_CSS = """
+  <link rel="stylesheet" href="../design-system/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/dashboard-page.css">"""
+for slug, name, title, desc in DASHBOARDS:
+    write("dashboards", slug, name, title, desc, css=DASH_CSS, mount="mountDashboard", module="dashboard", nav=DASH_NAV,
+          noscript="Este dashboard precisa de JavaScript")

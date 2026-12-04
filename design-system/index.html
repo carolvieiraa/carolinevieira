@@ -1,303 +1,569 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design System — Caroline Vieira</title>
+  <title>Design System v1.0 · Caroline Vieira</title>
+  <meta name="robots" content="noindex">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="charts.css">
+  <link rel="stylesheet" href="diagrams.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="document.css">
   <style>
     /* estilos só da vitrine (não fazem parte do DS) */
-    .sg-head { position: sticky; top: 0; z-index: var(--z-nav); display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-4) var(--gutter); background: color-mix(in srgb, var(--color-bg) 85%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border); }
-    .sg-head p { margin: 0; font-weight: 600; }
-    .sg-head small { font-weight: 400; color: var(--color-text-muted); }
-    .sg-block { padding: var(--space-16) 0; border-bottom: 1px solid var(--color-border); }
-    .sg-block > .ds-container > h2 { margin: 0 0 var(--space-2); font-size: var(--text-h3); font-weight: 500; letter-spacing: -0.02em; }
-    .sg-block > .ds-container > p { margin: 0 0 var(--space-8); color: var(--color-text-muted); max-width: 70ch; }
-    .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--min, 220px), 1fr)); gap: var(--space-4); }
-    .sg-cell { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
-    .sg-cell > small { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
-    .sg-swatch { width: 100%; height: 72px; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
-    .sg-pair { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border); font-size: 15px; }
-    .sg-pair code { font-size: 12px; color: var(--color-text-muted); }
-    .sg-ratio { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-    .sg-ratio.is-fail { color: var(--color-danger); }
-    .sg-type { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
-    .sg-type code { font-size: 12px; color: var(--color-text-muted); }
-    .sg-space { height: 16px; background: var(--color-action-bg); border-radius: 2px; }
-    .sg-radius { width: 96px; height: 64px; background: var(--color-surface-hover); border: 1px solid var(--color-border-strong); }
-    .sg-motion { width: 40px; height: 40px; border-radius: 50%; background: var(--color-action-bg); transition: transform var(--d) var(--ease-out); }
-    .sg-motion-track:hover .sg-motion { transform: translateX(180px); }
-    .sg-motion-track { width: 240px; padding: 6px; border-radius: 99px; border: 1px dashed var(--color-border-strong); }
-    @media (max-width: 640px) { .sg-type { grid-template-columns: 1fr; gap: 4px; } }
+    .sc-section { padding: var(--space-20) 0; border-top: 1px solid var(--color-border); }
+    .sc-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-12); max-width: 760px; }
+    .sc-block { display: grid; gap: var(--space-5); margin-top: var(--space-16); }
+    .sc-block:first-of-type { margin-top: 0; }
+    .sc-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); }
+    .sc-label h3 { margin: 0; font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+    .sc-label code, .sc-code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .sc-note { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); max-width: 72ch; }
+    .sc-swatches { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .sc-swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-raised); }
+    .sc-swatch i { display: block; height: 56px; background: var(--c); }
+    .sc-swatch div { padding: var(--space-2) var(--space-3); display: grid; gap: 2px; }
+    .sc-swatch b { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--color-heading); }
+    .sc-swatch span { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-text-muted); }
+    .sc-type { display: grid; gap: var(--space-6); }
+    .sc-type > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+    @media (max-width: 639px) { .sc-type > div { grid-template-columns: 1fr; } }
+    .sc-states { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .sc-two { display: grid; gap: var(--space-10); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+    .sc-themes { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    .sc-themes > div { padding: var(--space-6); border-radius: var(--radius-lg); border: 1px solid var(--color-border); display: grid; gap: var(--space-3); }
+    .sc-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-items: center; }
+    .sc-toolbar .ds-small { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; }
+    .sc-motion { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .sc-motion button { display: grid; gap: var(--space-2); text-align: left; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-raised); color: var(--color-heading); cursor: pointer; font: inherit; }
+    .sc-motion button:hover { border-color: var(--color-border-strong); }
+    .sc-motion i { display: block; width: 24px; height: 24px; border-radius: 4px; background: var(--data-focus); }
+    .sc-motion button.is-run i { animation: sc-move var(--d) var(--e) both; }
+    @keyframes sc-move { from { transform: translateX(0); } to { transform: translateX(110px); } }
+    .sc-contrast td:last-child { font-family: var(--font-mono); }
+    .sc-contrast .is-fail { color: var(--color-danger); }
+    .sc-nav-demo { position: relative; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; }
+    .sc-nav-demo .ds-nav { position: relative; }
+    .sc-nav-demo .ds-nav__menu { position: absolute; }
+    .sc-hero { padding: calc(64px + var(--space-16)) 0 var(--space-16); }
+    .sc-principles { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: var(--space-12) 0 0; padding: 0; list-style: none; counter-reset: p; }
+    .sc-principles li { counter-increment: p; padding-top: var(--space-4); border-top: 1px solid var(--color-border-strong); display: grid; gap: var(--space-2); }
+    .sc-principles li::before { content: "0" counter(p); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); }
+    .sc-principles b { color: var(--color-heading); font-weight: var(--weight-medium); }
+    .sc-index { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-10); padding: 0; list-style: none; }
+    .sc-index a { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-text-muted); text-decoration: none; }
+    .sc-index a:hover { color: var(--color-heading); }
+    .sc-cv-wrap { padding: var(--space-8) var(--space-4); background: var(--color-surface-hover); border-radius: var(--radius-lg); }
   </style>
 </head>
-<body class="ds">
-  <header class="sg-head">
-    <p>Design System · Caroline Vieira <small>v0.1.0 — base para o novo portfólio</small></p>
-    <div class="ds-row">
-      <span class="ds-label">Tema</span>
-      <div class="ds-segmented" role="group" aria-label="Tema da vitrine" id="themeSwitch">
-        <button type="button" data-theme-set="dark" aria-pressed="true">Escuro</button>
-        <button type="button" data-theme-set="light" aria-pressed="false">Areia</button>
-        <button type="button" data-theme-set="navy" aria-pressed="false">Marinho</button>
+<body class="ds" data-theme="paper">
+  <a class="ds-skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="ds-progress" aria-hidden="true"></div>
+  <div class="ds-cursor" aria-hidden="true"></div>
+
+  <!-- ============ Navegação (o componente real) ============ -->
+  <header class="ds-nav">
+    <div class="ds-container ds-nav__inner">
+      <a class="ds-nav__brand" href="#conteudo">Caroline <em>Vieira</em> <span class="ds-mono" style="color:var(--color-text-muted);margin-left:8px">DS 1.0</span></a>
+      <div class="ds-nav__menu" id="menu">
+        <ul class="ds-nav__links">
+          <li><a href="#fundamentos">Fundamentos</a></li>
+          <li><a href="#componentes">Componentes</a></li>
+          <li><a href="#cases">Case</a></li>
+          <li><a href="#graficos">Gráficos</a></li>
+          <li><a href="#diagramas">Diagramas</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#curriculo">Currículo</a></li>
+          <li aria-hidden="true" style="position:absolute;inset:auto 0 0 0;height:0"><span class="ds-nav__indicator"></span></li>
+        </ul>
+        <div class="ds-nav__actions">
+          <div class="ds-segmented" role="group" aria-label="Idioma dos dados" id="lang">
+            <button type="button" value="pt" aria-pressed="true">PT</button>
+            <button type="button" value="en" aria-pressed="false">EN</button>
+            <button type="button" value="es" aria-pressed="false">ES</button>
+          </div>
+        </div>
       </div>
+      <button class="ds-btn ds-btn--ghost ds-nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="ds-burger" aria-hidden="true"></span><span>Menu</span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <!-- ================= Foundations ================= -->
-    <section class="sg-block">
+  <main id="conteudo">
+    <!-- ============ Abertura ============ -->
+    <section class="sc-hero">
       <div class="ds-container">
-        <h2>Cor — papéis semânticos</h2>
-        <p>Componentes usam só estes papéis; cada tema redefine os valores. O contraste abaixo é medido ao vivo no tema selecionado (AA: 4,5 para texto, 3 para contorno de controle).</p>
-        <div class="sg-grid" id="swatches" style="--min:150px"></div>
-        <div class="sg-grid" id="pairs" style="--min:300px; margin-top: var(--space-8)"></div>
+        <p class="ds-eyebrow"><b>v1.0.0</b> Design System · dezembro 2026</p>
+        <h1 class="ds-hero-title">Humano no título,<br><em>técnico</em> no detalhe.</h1>
+        <p class="ds-lead" style="margin-top:var(--space-6)">A base do novo portfólio: interface contida, e a cor forte reservada aos dados. Gráficos, fluxos, diagramas de banco, dashboards e currículo nascem do mesmo sistema.</p>
+        <div class="sc-toolbar" style="margin-top:var(--space-8)">
+          <span class="ds-small">Tema da página</span>
+          <div class="ds-segmented" role="group" aria-label="Tema" id="theme">
+            <button type="button" value="paper" aria-pressed="true">Papel</button>
+            <button type="button" value="navy" aria-pressed="false">Navy</button>
+            <button type="button" value="rose" aria-pressed="false">Rosé</button>
+          </div>
+          <span class="ds-small">O idioma (menu) muda rótulos e números dos gráficos.</span>
+        </div>
+        <ol class="sc-principles" data-reveal-group>
+          <li><b>Raciocínio em primeiro plano.</b><span class="ds-small">Tipografia e layout existem para a leitura do raciocínio.</span></li>
+          <li><b>Humano no título, técnico no detalhe.</b><span class="ds-small">Serifada na voz, sans no texto, mono nos dados.</span></li>
+          <li><b>A cor forte é dos dados.</b><span class="ds-small">A interface é contida; gráficos e dashboards são onde a cor aparece.</span></li>
+          <li><b>Movimento com função.</b><span class="ds-small">Orienta, revela, explica um dado ou responde a uma ação.</span></li>
+          <li><b>Nada parece clicável se não for.</b><span class="ds-small">Tags são estáticas; só link e botão reagem.</span></li>
+          <li><b>Um protagonista por tela.</b><span class="ds-small">Se um gráfico anima, o texto ao lado está parado.</span></li>
+        </ol>
+        <ul class="sc-index">
+          <li><a href="#fundamentos">01 Fundamentos</a></li><li><a href="#componentes">02 Componentes</a></li><li><a href="#cases">03 Case</a></li>
+          <li><a href="#graficos">04 Gráficos</a></li><li><a href="#diagramas">05 Diagramas</a></li><li><a href="#dashboard">06 Dashboard</a></li><li><a href="#curriculo">07 Currículo</a></li>
+        </ul>
       </div>
     </section>
 
-    <section class="sg-block">
+    <!-- ============ 01 Fundamentos ============ -->
+    <section class="sc-section" id="fundamentos">
       <div class="ds-container">
-        <h2>Tipografia</h2>
-        <p>Inter Tight para texto e interface; Instrument Serif itálico para a palavra que carrega a ideia — uma ênfase por frase.</p>
-        <div class="sg-type"><code>--text-hero</code><span style="font-size:var(--text-hero);line-height:.9;letter-spacing:-0.05em">Caroline <em>Vieira</em></span></div>
-        <div class="sg-type"><code>--text-display · .ds-display</code><h3 class="ds-display">O que eu faço, <em>e por quê</em>.</h3></div>
-        <div class="sg-type"><code>--text-h2 · .ds-h2</code><p class="ds-h2">Redesenhando a jornada digital do aplicativo</p></div>
-        <div class="sg-type"><code>--text-h3 · .ds-h3</code><p class="ds-h3">Resultados que vão além da entrega.</p></div>
-        <div class="sg-type"><code>.ds-statement</code><p class="ds-statement">Como transformar o app na “estrela digital” da companhia?</p></div>
-        <div class="sg-type"><code>--text-lead · .ds-lead</code><p class="ds-lead">Sou movida pela curiosidade de entender pessoas antes de propor soluções.</p></div>
-        <div class="sg-type"><code>--text-base · .ds-text</code><p class="ds-text">Combino pesquisa, dados e visão de negócio para transformar problemas complexos em jornadas e estratégias de alto impacto.</p></div>
-        <div class="sg-type"><code>--text-xs · .ds-eyebrow</code><p class="ds-eyebrow">Projetos estratégicos</p></div>
-        <div class="sg-type"><code>--text-xs · .ds-label</code><span class="ds-label">Avaliações analisadas</span></div>
-      </div>
-    </section>
+        <div class="sc-head" data-reveal>
+          <p class="ds-eyebrow"><b>01</b> Fundamentos</p>
+          <h2 class="ds-display">Cor contida, <em>dados</em> em cor.</h2>
+          <p class="sc-note">Componentes usam só papéis semânticos (<code class="sc-code">--color-*</code>, <code class="sc-code">--data-*</code>, <code class="sc-code">--chart-*</code>). Trocar a base visual custa só valores em <code class="sc-code">tokens.css</code>. Contraste validado por <code class="sc-code">node scripts/check-contrast.mjs</code>.</p>
+        </div>
 
-    <section class="sg-block">
-      <div class="ds-container">
-        <h2>Espaço, forma e movimento</h2>
-        <p>Escala de espaço em múltiplos de 4. Raio pequeno para imagem editorial, médio/grande para superfícies, pílula para ações.</p>
-        <div class="sg-grid" style="--min:120px">
-          <div class="sg-cell"><small>space-2 · 8</small><div class="sg-space" style="width:8px"></div></div>
-          <div class="sg-cell"><small>space-4 · 16</small><div class="sg-space" style="width:16px"></div></div>
-          <div class="sg-cell"><small>space-6 · 24</small><div class="sg-space" style="width:24px"></div></div>
-          <div class="sg-cell"><small>space-8 · 32</small><div class="sg-space" style="width:32px"></div></div>
-          <div class="sg-cell"><small>space-12 · 48</small><div class="sg-space" style="width:48px"></div></div>
-          <div class="sg-cell"><small>space-16 · 64</small><div class="sg-space" style="width:64px"></div></div>
-          <div class="sg-cell"><small>space-20 · 80</small><div class="sg-space" style="width:80px"></div></div>
+        <div class="sc-block">
+          <div class="sc-label"><h3>Marca: primitivos</h3><code>tokens.css · :root</code></div>
+          <div class="sc-swatches" id="brand-swatches"></div>
         </div>
-        <div class="sg-grid" style="--min:120px; margin-top: var(--space-8)">
-          <div class="sg-cell"><small>radius-sm</small><div class="sg-radius" style="border-radius:var(--radius-sm)"></div></div>
-          <div class="sg-cell"><small>radius-md</small><div class="sg-radius" style="border-radius:var(--radius-md)"></div></div>
-          <div class="sg-cell"><small>radius-lg</small><div class="sg-radius" style="border-radius:var(--radius-lg)"></div></div>
-          <div class="sg-cell"><small>radius-xl</small><div class="sg-radius" style="border-radius:var(--radius-xl)"></div></div>
-          <div class="sg-cell"><small>radius-pill</small><div class="sg-radius" style="border-radius:var(--radius-pill)"></div></div>
-        </div>
-        <div class="sg-grid" style="--min:260px; margin-top: var(--space-8)">
-          <div class="sg-cell"><small>duration-fast · 250ms (passe o mouse)</small><div class="sg-motion-track"><div class="sg-motion" style="--d:var(--duration-fast)"></div></div></div>
-          <div class="sg-cell"><small>duration-base · 500ms</small><div class="sg-motion-track"><div class="sg-motion" style="--d:var(--duration-base)"></div></div></div>
-          <div class="sg-cell"><small>duration-slow · 900ms</small><div class="sg-motion-track"><div class="sg-motion" style="--d:var(--duration-slow)"></div></div></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ================= Componentes ================= -->
-    <section class="sg-block">
-      <div class="ds-container">
-        <h2>Botão</h2>
-        <p>Primário para a ação principal da seção (uma por vez); secundário para alternativas. Hover e foco: passe o mouse ou use Tab.</p>
-        <div class="sg-grid" style="--min:200px">
-          <div class="sg-cell"><small>primário</small><button class="ds-btn" type="button">Ver projetos <i class="ds-btn__icon" aria-hidden="true">↓</i></button></div>
-          <div class="sg-cell"><small>secundário</small><button class="ds-btn ds-btn--secondary" type="button">Vamos conversar <i class="ds-btn__icon" aria-hidden="true">→</i></button></div>
-          <div class="sg-cell"><small>pequeno</small><a class="ds-btn ds-btn--sm" href="#">Acessar CV</a></div>
-          <div class="sg-cell"><small>grande</small><a class="ds-btn ds-btn--lg" href="#">Agendar uma conversa <i class="ds-btn__icon" aria-hidden="true">→</i></a></div>
-          <div class="sg-cell"><small>disabled</small><button class="ds-btn" type="button" disabled>Enviar</button></div>
-          <div class="sg-cell"><small>disabled · secundário</small><button class="ds-btn ds-btn--secondary" type="button" disabled>Enviar</button></div>
-          <div class="sg-cell"><small>loading (aria-busy)</small><button class="ds-btn" type="button" aria-busy="true">Enviando</button></div>
-          <div class="sg-cell"><small>loading · clique para alternar</small><button class="ds-btn ds-btn--secondary" type="button" id="busyDemo">Baixar PDF <i class="ds-btn__icon" aria-hidden="true">↓</i></button></div>
+        <div class="sc-block">
+          <div class="sc-label"><h3>Temas</h3><code>data-theme="paper | navy | rose"</code></div>
+          <div class="sc-themes">
+            <div data-theme="paper"><span class="ds-mono">paper · leitura</span><p class="ds-h3" style="font-family:var(--font-serif);font-weight:400">Entender antes de <em>transformar</em>.</p><p class="ds-small">Texto secundário com 5:1.</p><div class="ds-row"><a class="ds-btn" href="#t">Ver cases</a><a class="ds-btn ds-btn--secondary" href="#t">Baixar CV</a></div></div>
+            <div data-theme="navy"><span class="ds-mono">navy · território dos dados</span><p class="ds-h3" style="font-family:var(--font-serif);font-weight:400">Entender antes de <em>transformar</em>.</p><p class="ds-small">Texto secundário com 6,4:1.</p><div class="ds-row"><a class="ds-btn" href="#t">Ver cases</a><a class="ds-btn ds-btn--secondary" href="#t">Baixar CV</a></div></div>
+            <div data-theme="rose"><span class="ds-mono">rose · destaque de seção</span><p class="ds-h3" style="font-family:var(--font-serif);font-weight:400">Entender antes de <em>transformar</em>.</p><p class="ds-small">Texto secundário com 5:1.</p><div class="ds-row"><a class="ds-btn" href="#t">Ver cases</a><a class="ds-btn ds-btn--secondary" href="#t">Baixar CV</a></div></div>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="sg-block">
-      <div class="ds-container">
-        <h2>Links, chips e status</h2>
-        <p>Chips são rótulos estáticos — sem hover, porque não fazem nada. Status nunca depende só da cor: tem texto junto.</p>
-        <div class="ds-stack" style="--stack-gap: var(--space-6)">
-          <p class="ds-text">Texto corrido com <a class="ds-link" href="#">um link sublinhado</a> no meio da frase.</p>
-          <div class="ds-row"><a class="ds-link-pill" href="#">E-mail <i aria-hidden="true">↗</i></a><a class="ds-link-pill" href="#">LinkedIn <i aria-hidden="true">↗</i></a></div>
-          <ul class="ds-chips"><li class="ds-chip">Business Design</li><li class="ds-chip">Product Strategy</li><li class="ds-chip">Business Agility Transformation em 10 países da América Latina</li></ul>
-          <div class="ds-row"><span class="ds-chip ds-chip--accent">MBA Big Data · ESPM</span><span class="ds-chip ds-chip--filled">Pesquisa</span></div>
-          <div class="ds-row"><span class="ds-badge"><span class="ds-badge__dot" aria-hidden="true"></span>Disponível para projetos</span><span class="ds-feedback" role="status" id="copyStatus">Copiar e-mail</span><button class="ds-btn ds-btn--sm ds-btn--secondary" type="button" id="copyDemo">Simular cópia</button></div>
+        <div class="sc-block">
+          <div class="sc-label"><h3>Paleta de dados</h3><code>--data-1…5 · --data-focus · --data-context · --seq-1…5</code></div>
+          <p class="sc-note">No máximo 5 cores categóricas, na ordem fixa azul, ouro, verde-água, terracota e ameixa. Cada uma tem 3:1 sobre o fundo e sobre o card, nos 3 temas, e as cinco diferem ao menos 7 pontos de luminosidade entre si: continuam distintas em escala de cinza. Na maioria dos gráficos, use só <b>uma série em foco</b> e o resto em cinza de contexto.</p>
+          <div class="sc-two">
+            <div data-theme="paper" style="padding:var(--space-5);border-radius:var(--radius-lg);border:1px solid var(--color-border)"><span class="ds-mono">sobre o papel</span><div class="sc-swatches" data-swatches="data" style="margin-top:12px"></div></div>
+            <div data-theme="navy" style="padding:var(--space-5);border-radius:var(--radius-lg)"><span class="ds-mono">sobre o navy</span><div class="sc-swatches" data-swatches="data" style="margin-top:12px"></div></div>
+          </div>
+          <label class="ds-row" style="font-size:var(--text-sm)"><input type="checkbox" id="grayscale"> Ver a página em escala de cinza</label>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Tipografia</h3><code>--font-serif · --font-sans · --font-mono</code></div>
+          <div class="sc-type">
+            <div><span class="ds-mono">hero · serif</span><span class="ds-hero-title">Decisões de <em>produto</em></span></div>
+            <div><span class="ds-mono">display · serif</span><span class="ds-display">Da pergunta certa à decisão certa.</span></div>
+            <div><span class="ds-mono">h2 · serif</span><span class="ds-h2">Boas decisões começam no problema certo.</span></div>
+            <div><span class="ds-mono">h3 · sans 500</span><span class="ds-h3">Consertar bugs ou redesenhar a proposta de valor?</span></div>
+            <div><span class="ds-mono">lead · sans</span><span class="ds-lead">8 anos entre pesquisa, dados e estratégia, em produtos digitais de saúde, varejo farma e B2B.</span></div>
+            <div><span class="ds-mono">base · sans 16–17</span><span class="ds-text">Na prática, faço o trabalho de upstream de produto: defino o problema, levanto evidência, priorizo e defendo o roadmap com a liderança.</span></div>
+            <div><span class="ds-mono">tag · mono</span><ul class="ds-tags ds-tags--dot"><li class="ds-tag">Customer analytics</li><li class="ds-tag">Product discovery</li><li class="ds-tag">Product strategy</li></ul></div>
+            <div><span class="ds-mono">número · mono</span><span class="ds-num" style="font-size:var(--text-h3);color:var(--color-heading)">14.000 · 53 · 12,5 h · R$ 480 mil</span></div>
+          </div>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Movimento</h3><code>--dur-* · --ease-*</code></div>
+          <p class="sc-note">Clique para ver cada duração. Com <code class="sc-code">prefers-reduced-motion</code>, revelação e gráficos aparecem já no estado final.</p>
+          <div class="sc-motion">
+            <button type="button" style="--d:var(--dur-instant);--e:var(--ease-standard)"><i></i><span class="ds-mono">instant · 120 ms</span><span class="ds-small">hover, press</span></button>
+            <button type="button" style="--d:var(--dur-fast);--e:var(--ease-standard)"><i></i><span class="ds-mono">fast · 200 ms</span><span class="ds-small">estados</span></button>
+            <button type="button" style="--d:var(--dur-base);--e:var(--ease-emphasized)"><i></i><span class="ds-mono">base · 360 ms</span><span class="ds-small">entrada de blocos</span></button>
+            <button type="button" style="--d:var(--dur-slow);--e:var(--ease-emphasized)"><i></i><span class="ds-mono">slow · 640 ms</span><span class="ds-small">seção, página</span></button>
+            <button type="button" style="--d:var(--dur-data);--e:var(--ease-emphasized)"><i></i><span class="ds-mono">data · 1100 ms</span><span class="ds-small">gráficos, count-up</span></button>
+          </div>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Contraste medido ao vivo (tema atual)</h3><code>WCAG 2.2 AA</code></div>
+          <table class="ds-datatable sc-contrast" id="contrast"><thead><tr><th>Par</th><th class="is-num">Mínimo</th><th class="is-num">Medido</th></tr></thead><tbody></tbody></table>
         </div>
       </div>
     </section>
 
-    <section class="sg-block">
+    <!-- ============ 02 Componentes ============ -->
+    <section class="sc-section" id="componentes">
       <div class="ds-container">
-        <h2>Controle segmentado e abas</h2>
-        <p>Segmentado para alternar um modo (idioma): botões com aria-pressed. Abas para trocar conteúdo no mesmo lugar: setas ← → movem entre abas.</p>
-        <div class="ds-stack" style="--stack-gap: var(--space-8)">
-          <div class="ds-row"><div class="ds-segmented" role="group" aria-label="Idioma" data-demo-seg><button type="button" aria-pressed="true">PT</button><button type="button" aria-pressed="false">EN</button><button type="button" aria-pressed="false">ES</button></div>
-            <div class="ds-segmented" role="group" aria-label="Idioma (com opção indisponível)"><button type="button" aria-pressed="true">PT</button><button type="button" aria-pressed="false">EN</button><button type="button" aria-pressed="false" disabled>FR</button></div></div>
+        <div class="sc-head" data-reveal>
+          <p class="ds-eyebrow"><b>02</b> Componentes de interface</p>
+          <h2 class="ds-display">Estados <em>explícitos</em>, nada escondido.</h2>
+          <p class="sc-note">Todo elemento interativo tem hover, foco visível, pressionado e desabilitado. Alvos de toque com 44 px. Use Tab para ver o foco.</p>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Botão</h3><code>.ds-btn · --secondary · --ghost · --sm · --block-mobile</code></div>
+          <div class="sc-states">
+            <a class="ds-btn" href="#cases" data-magnetic>Ver cases <span class="ds-btn__icon ds-btn__icon--go" aria-hidden="true">→</span></a>
+            <a class="ds-btn ds-btn--secondary" href="#curriculo">Baixar CV <span class="ds-btn__icon ds-btn__icon--down" aria-hidden="true">↓</span></a>
+            <button class="ds-btn ds-btn--ghost" type="button">Fantasma</button>
+            <button class="ds-btn ds-btn--sm" type="button">Pequeno</button>
+            <button class="ds-btn" type="button" disabled>Desabilitado</button>
+            <button class="ds-btn" type="button" aria-busy="true">Gerando PDF <span class="ds-btn__icon" aria-hidden="true">◌</span></button>
+            <button class="ds-btn ds-btn--secondary" type="button" style="max-width:220px">Descargar el currículum en PDF (español)</button>
+          </div>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Link, tags, chips, selos</h3><code>.ds-link · .ds-tags · .ds-chip · .ds-seal · .ds-pending · .ds-badge</code></div>
+          <p class="ds-text">Um <a class="ds-link" href="#t">link no texto</a> é sempre sublinhado. Um <a class="ds-link" href="https://www.linkedin.com/in/carolineevieiraaa/" target="_blank" rel="noopener">link externo</a> leva ↗.</p>
+          <ul class="ds-tags ds-tags--dot"><li class="ds-tag">AI product discovery</li><li class="ds-tag">S&amp;OP</li><li class="ds-tag">POC</li></ul>
+          <ul class="ds-tags" style="gap:8px"><li class="ds-chip">MBA Big Data <span class="ds-chip__meta">ESPM</span></li><li class="ds-chip">AI Product Specialist <span class="ds-chip__meta">PM3 · em andamento</span></li><li class="ds-chip">Scrum Fundamentals</li></ul>
+          <div class="sc-states"><span class="ds-seal">Dados ilustrativos</span><span class="ds-seal">POC concluída</span><span class="ds-badge"><span class="ds-badge__dot" aria-hidden="true"></span>Aberta a vagas remotas</span><span class="ds-pending">[PENDENTE: período do Digital Twin Shop]</span></div>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Abas</h3><code>role="tablist" · ← → Home End</code></div>
           <div>
-            <div class="ds-tabs" role="tablist" aria-label="Detalhes do case" data-demo-tabs>
-              <button class="ds-tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">Resultados</button>
-              <button class="ds-tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Como fiz</button>
-              <button class="ds-tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Como contribuí</button>
+            <div class="ds-tabs" role="tablist" aria-label="Exemplo de abas">
+              <button class="ds-tab" role="tab" id="tb1" aria-controls="tp1" aria-selected="true">Resumo</button>
+              <button class="ds-tab" role="tab" id="tb2" aria-controls="tp2" aria-selected="false">Diário de decisões</button>
+              <button class="ds-tab" role="tab" id="tb3" aria-controls="tp3" aria-selected="false">Artefatos</button>
             </div>
-            <div class="ds-tabpanel" role="tabpanel" id="p1" aria-labelledby="t1"><ul class="ds-list"><li>Causa raiz técnica de R$ 480 mil em perdas identificada e priorizada.</li><li>Dashboard adotado como referência interna pela operação do cliente.</li></ul></div>
-            <div class="ds-tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><ul class="ds-list"><li>Análise de +14 mil avaliações de usuários e 32 entrevistas.</li></ul></div>
-            <div class="ds-tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><ul class="ds-list"><li>Business Design · Future Thinking · De-risking</li></ul></div>
+            <div class="ds-tabpanel" role="tabpanel" id="tp1" aria-labelledby="tb1" tabindex="0"><p class="ds-text">Camada 1: problema, pergunta, decisão-chave e resultado em 30 segundos.</p></div>
+            <div class="ds-tabpanel" role="tabpanel" id="tp2" aria-labelledby="tb2" tabindex="0" hidden><p class="ds-text">Camada 2: contexto, hipóteses, investigação, decisões e trade-offs.</p></div>
+            <div class="ds-tabpanel" role="tabpanel" id="tp3" aria-labelledby="tb3" tabindex="0" hidden><p class="ds-text">Camada 3: dashboards, mapas, roadmap e fluxos.</p></div>
+          </div>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Etapas · Como trabalho</h3><code>.ds-steps (tablist) · vira lista abaixo de 640 px</code></div>
+          <div>
+            <div class="ds-steps" role="tablist" aria-label="Como trabalho" style="--n:5">
+              <span class="ds-steps__track" aria-hidden="true"><span class="ds-steps__fill"></span></span>
+              <button class="ds-step" role="tab" aria-selected="true" aria-controls="sp1" id="st1"><span class="ds-step__n">01</span>Entender o problema</button>
+              <button class="ds-step" role="tab" aria-selected="false" aria-controls="sp2" id="st2"><span class="ds-step__n">02</span>Formular hipóteses</button>
+              <button class="ds-step" role="tab" aria-selected="false" aria-controls="sp3" id="st3"><span class="ds-step__n">03</span>Validar</button>
+              <button class="ds-step" role="tab" aria-selected="false" aria-controls="sp4" id="st4"><span class="ds-step__n">04</span>Decidir e priorizar</button>
+              <button class="ds-step" role="tab" aria-selected="false" aria-controls="sp5" id="st5"><span class="ds-step__n">05</span>Medir</button>
+              <span class="ds-steps__loop" aria-hidden="true">↺ e volta</span>
+            </div>
+            <div class="ds-tabpanel" role="tabpanel" id="sp1" aria-labelledby="st1" tabindex="0"><p class="ds-text">Qual problema vale resolver, para quem, e como saberemos se funcionou.</p></div>
+            <div class="ds-tabpanel" role="tabpanel" id="sp2" aria-labelledby="st2" tabindex="0" hidden><p class="ds-text">Transformar o que sabemos em apostas explícitas e testáveis.</p></div>
+            <div class="ds-tabpanel" role="tabpanel" id="sp3" aria-labelledby="st3" tabindex="0" hidden><p class="ds-text">Pesquisa, dado, protótipo ou POC: o método que reduz mais incerteza pelo menor custo.</p></div>
+            <div class="ds-tabpanel" role="tabpanel" id="sp4" aria-labelledby="st4" tabindex="0" hidden><p class="ds-text">Evidência vira roadmap e backlog, com o trade-off dito em voz alta.</p></div>
+            <div class="ds-tabpanel" role="tabpanel" id="sp5" aria-labelledby="st5" tabindex="0" hidden><p class="ds-text">Definir antes como vamos saber se funcionou, e voltar ao começo com o que aprendemos.</p></div>
+          </div>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Big numbers</h3><code>charts/bigNumber.js · .ds-stats · 2 colunas no mobile, 1 abaixo de 360 px</code></div>
+          <p class="sc-note">Os 5 números atuais, até a decisão sobre o novo conjunto. Os rótulos com decisão aberta aparecem marcados. Cada número leva ao case de origem.</p>
+          <div class="ds-stats" id="stats"></div>
+        </div>
+
+        <div class="sc-two sc-block">
+          <div class="ds-stack" style="--stack-gap:var(--space-5)">
+            <div class="sc-label"><h3>Depoimentos</h3><code>.ds-slider · swipe + botões + posição</code></div>
+            <div class="ds-slider" data-slider>
+              <div class="ds-slider__viewport" tabindex="0" aria-label="Depoimentos">
+                <figure class="ds-quote"><blockquote>“Uma profissional organizada, dedicada e sempre à frente na adoção de novas tecnologias como IA.”</blockquote><figcaption><span class="ds-avatar" aria-hidden="true">JA</span><span>Juliana Amorim<span class="ds-quote__role">Head de Design · Performa IT</span></span></figcaption></figure>
+                <figure class="ds-quote"><blockquote>“Entrega com visão estratégica, domínio técnico e espírito de liderança.”</blockquote><figcaption><span class="ds-avatar" aria-hidden="true">MR</span><span>Marcy Reinert<span class="ds-quote__role">Tech Lead · Performa IT</span></span></figcaption></figure>
+              </div>
+              <div class="ds-slider__controls">
+                <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-prev aria-label="Anterior">←</button>
+                <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-next aria-label="Próximo">→</button>
+                <span class="ds-slider__bar" aria-hidden="true"><i></i></span>
+                <span class="ds-slider__pos">01 / 02</span>
+              </div>
+            </div>
+          </div>
+          <div class="ds-stack" style="--stack-gap:var(--space-5)">
+            <div class="sc-label"><h3>Card, vazio, toast, campo</h3><code>.ds-card · .ds-empty · toast() · .ds-field</code></div>
+            <article class="ds-card"><span class="ds-mono" style="color:var(--color-accent)">Dados &amp; Métricas</span><h3 class="ds-card__title">Decido com dado e defino como medir.</h3><ul class="ds-tags ds-tags--dot"><li class="ds-tag">SQL</li><li class="ds-tag">Power BI</li><li class="ds-tag">KPIs/OKRs</li><li class="ds-tag">HEART</li></ul></article>
+            <div class="ds-empty"><strong>Nenhum depoimento neste idioma ainda.</strong><span>Os 5 depoimentos estão em português.</span><a class="ds-link" href="#t">Ler em português</a></div>
+            <div class="sc-states"><button class="ds-btn ds-btn--secondary" type="button" data-copy="ana-vieira@live.com" data-copied="E-mail copiado">Copiar e-mail</button></div>
+            <div class="ds-field"><label for="f1">E-mail</label><input class="ds-input" id="f1" type="email" aria-invalid="true" aria-describedby="f1e" value="caroline@"><span class="ds-field__error" id="f1e">Confira o e-mail: falta o domínio.</span></div>
+          </div>
+        </div>
+
+        <div class="sc-two sc-block">
+          <div class="ds-stack" style="--stack-gap:var(--space-5)">
+            <div class="sc-label"><h3>Retrato editorial</h3><code>.ds-portrait[data-tilt]</code></div>
+            <figure class="ds-portrait" data-tilt style="max-width:320px"><img src="../assets/img/caroline.jpg" alt="Caroline Vieira" width="1024" height="1024" loading="lazy"><figcaption>Campinas, Brasil · aberta a vagas remotas</figcaption></figure>
+          </div>
+          <div class="ds-stack" style="--stack-gap:var(--space-5)">
+            <div class="sc-label"><h3>Navegação mobile</h3><code>abaixo de 768 px · foco preso · Esc fecha</code></div>
+            <p class="sc-note">O menu desta página é o componente real. Estreite a janela (ou abra no celular) para ver o hambúrguer, com o seletor de idioma dentro do menu.</p>
+            <div class="sc-label"><h3>Marquee de logos</h3><code>.ds-marquee · pausa em hover, foco e movimento reduzido</code></div>
+            <div class="ds-marquee" tabindex="0" aria-label="Produtos e operações em que atuei">
+              <div class="ds-marquee__track" id="logos"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sg-block">
+    <!-- ============ 03 Case ============ -->
+    <section class="sc-section" id="cases">
       <div class="ds-container">
-        <h2>Cards, números e depoimentos</h2>
-        <p>Card estático por padrão. A variante link só existe quando o card inteiro leva a algum lugar — é a única que reage ao mouse.</p>
-        <div class="sg-grid" style="--min:280px">
-          <article class="ds-card"><span class="ds-card__num">01</span><h3 class="ds-card__title">Discovery &amp; Research</h3><p class="ds-card__statement">Entendo problemas antes de propor soluções.</p><ul class="ds-chips"><li class="ds-chip">Entrevistas</li><li class="ds-chip">Benchmarking</li></ul></article>
-          <a class="ds-card ds-card--link" href="#"><span class="ds-card__num">02</span><h3 class="ds-card__title">Case Novo Nordisk ↗</h3><p class="ds-card__statement">Card que é um link inteiro: hover e foco.</p></a>
-          <article class="ds-card"><span class="ds-card__num">03</span><h3 class="ds-card__title">Transformação organizacional multinacional com títulos excepcionalmente longos</h3><p class="ds-card__statement">Overflow: o título quebra em linhas, nunca corta.</p></article>
+        <div class="sc-head" data-reveal>
+          <p class="ds-eyebrow"><b>03</b> Componentes de case</p>
+          <h2 class="ds-display">O raciocínio na frente, <em>o número</em> confirma.</h2>
+          <p class="sc-note">Índice, resumo de 30 segundos, fio do raciocínio, diário de decisões, comparação de hipóteses e moldura de artefato.</p>
         </div>
-        <div class="sg-grid" style="--min:200px; margin-top: var(--space-8)">
-          <div class="ds-stat"><p class="ds-stat__value">R$ 480 mil</p><p class="ds-stat__label">Riscos financeiros identificados</p><p class="ds-stat__source">Pague Menos</p></div>
-          <div class="ds-stat"><p class="ds-stat__value">+60%</p><p class="ds-stat__label">Acima da meta nacional</p><p class="ds-stat__source">Novo Nordisk</p></div>
-          <div class="ds-stat" aria-busy="true"><div class="ds-skeleton" style="height:48px;width:70%"></div><div class="ds-skeleton" style="height:14px;width:90%"></div><div class="ds-skeleton" style="height:10px;width:40%"></div><span class="ds-sr">Carregando</span></div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Índice de cases</h3><code>.ds-case-row · a linha inteira é um link · prévia só com mouse</code></div>
+          <ol class="ds-cases" id="case-index"></ol>
         </div>
-        <div class="sg-grid" style="--min:320px; margin-top: var(--space-8)">
-          <figure class="ds-quote"><span class="ds-quote__mark" aria-hidden="true">“</span><blockquote>A Carol é uma Service Designer nata, com visão estratégica de negócio.</blockquote><figcaption><span class="ds-avatar" aria-hidden="true">RC</span><span><b>Rodrigo Cheida</b><small>Business Strategist · Compass UOL</small></span></figcaption></figure>
-          <div class="ds-empty"><span class="ds-label">Vazio</span><p class="ds-text">Ainda não há depoimentos neste idioma.</p><a class="ds-link" href="#">Ver em português</a></div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Camada 1 · resumo de 30 segundos + fio do raciocínio (entrada)</h3><code>.ds-case-summary[data-theme=navy] · reasoningThread mode "entry"</code></div>
+          <article class="ds-case-summary" data-theme="navy">
+            <div class="ds-case-summary__head">
+              <ul class="ds-tags ds-tags--dot"><li class="ds-tag">02 · Pague Menos</li><li class="ds-tag">Customer analytics</li><li class="ds-tag">Product discovery</li></ul>
+              <span class="ds-readtime">Camada 1 · 30 s</span>
+            </div>
+            <dl class="ds-case-summary__grid">
+              <div><dt>Problema</dt><dd>App de uma das maiores redes de farmácia do Brasil com avaliação em queda e sinais dispersos de insatisfação.</dd></div>
+              <div><dt>Pergunta</dt><dd>Consertar bugs ou redesenhar a proposta de valor?</dd></div>
+              <div><dt>Decisão-chave</dt><dd>Estabilizar antes de lançar funcionalidades novas.</dd></div>
+              <div class="ds-case-summary__result"><dt>Resultado</dt><dd>+18% de conversão e +27% de retenção</dd></div>
+            </dl>
+            <div id="thread-entry"></div>
+          </article>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Camada 2 · diário de decisões com fio ligado ao scroll</h3><code>.ds-case-layout · .ds-decision · reasoningThread mode "scroll"</code></div>
+          <div class="ds-case-layout">
+            <nav class="ds-case-nav" aria-label="Fio do raciocínio"><div id="thread-scroll"></div></nav>
+            <div>
+              <section class="ds-decision" id="d1">
+                <span class="ds-decision__n">Passo 01 · Problema</span>
+                <h3 class="ds-decision__q">Avaliação do app em queda, com insatisfação espalhada.</h3>
+                <p class="ds-role"><b>Liderei</b> o discovery: análise de reviews em escala, entrevistas com stakeholders, benchmarking e horizontes de inovação.</p>
+              </section>
+              <section class="ds-decision" id="d2">
+                <span class="ds-decision__n">Passo 02 · Hipótese</span>
+                <h3 class="ds-decision__q">Não era um problema de performance. Era de propósito.</h3>
+                <dl class="ds-decision__parts">
+                  <div><dt>Como investiguei</dt><dd>14 mil avaliações analisadas, 32 entrevistas com stakeholders, benchmarking de 23 marcas.</dd></div>
+                  <div><dt>Métodos</dt><dd><ul class="ds-tags ds-tags--dot"><li class="ds-tag">Análise de reviews</li><li class="ds-tag">Entrevistas</li><li class="ds-tag">Benchmarking</li></ul></dd></div>
+                </dl>
+              </section>
+              <section class="ds-decision" id="d3">
+                <span class="ds-decision__n">Passo 03 · Decisão</span>
+                <h3 class="ds-decision__q">Estabilizar antes de lançar.</h3>
+                <dl class="ds-decision__parts">
+                  <div><dt>Decisão</dt><dd>Priorizar a estabilização (causa raiz técnica de R$ 480 mil em perdas) antes de funcionalidades novas, com roadmap em 3 horizontes.</dd></div>
+                  <div class="ds-decision__tradeoff"><dt>Trade-off</dt><dd><span class="ds-pending">[PENDENTE: do que se abriu mão]</span></dd></div>
+                </dl>
+              </section>
+              <section class="ds-decision" id="d4">
+                <span class="ds-decision__n">Passo 04 · Resultado</span>
+                <h3 class="ds-decision__q">+18% de conversão, +27% de retenção.</h3>
+                <p class="ds-text">Medidos após o lançamento das funcionalidades priorizadas. Fonte e contexto da medição: <span class="ds-pending">[PENDENTE]</span></p>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Hipótese inicial vs. O que descobri</h3><code>.ds-compare · vira cartões abaixo de 640 px</code></div>
+          <p class="sc-note">Estrutura do componente com conteúdo de exemplo. O texto real de cada case entra na Fase 3.</p>
+          <table class="ds-compare">
+            <caption>Exemplo de estrutura <span class="ds-seal" style="margin-left:8px">Exemplo</span></caption>
+            <thead><tr><th scope="col">Dimensão</th><th scope="col">Hipótese inicial</th><th scope="col">O que descobri</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Onde está o problema</th><td data-label="Hipótese inicial">Ex.: na usabilidade de uma tela</td><td data-label="O que descobri">Ex.: na confiança do usuário antes da compra</td></tr>
+              <tr><th scope="row">O que medir</th><td data-label="Hipótese inicial">Ex.: cliques na tela</td><td data-label="O que descobri">Ex.: retorno em 30 dias</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sc-block">
+          <div class="sc-label"><h3>Artefato: moldura de arquivo + tela cheia</h3><code>.ds-artifact · iframe carrega só ao chegar perto · ds-modal (&lt;dialog&gt;)</code></div>
+          <figure class="ds-artifact ds-artifact--live" data-theme="navy" style="margin:0">
+            <div class="ds-artifact__bar">
+              <span class="ds-artifact__path">cases / pague-menos / <b>dashboard</b></span>
+              <span class="ds-seal">Dados ilustrativos</span>
+            </div>
+            <div class="ds-artifact__body">
+              <div class="ds-artifact__loading">carregando prévia…</div>
+              <iframe title="Dashboard do case Pague Menos (dados ilustrativos)" data-src="https://admirable-manatee-677cab.netlify.app" loading="lazy"></iframe>
+              <div class="ds-artifact__static ds-empty" style="margin:16px"><strong>Prévia estática do dashboard</strong><span class="ds-pending">[PENDENTE: gerar imagem do dashboard para o mobile]</span></div>
+            </div>
+            <figcaption class="ds-artifact__foot">
+              <p class="ds-artifact__caption" data-label="O que este artefato prova">Como 14 mil avaliações viraram temas priorizados.</p>
+              <div class="ds-row">
+                <span class="ds-artifact__note">Versão atual só em português.</span>
+                <button class="ds-btn ds-btn--sm" type="button" data-modal-open="modal" data-src="https://admirable-manatee-677cab.netlify.app" data-title="cases / pague-menos / dashboard">Abrir em tela cheia ⤢</button>
+              </div>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="sg-block">
+    <!-- ============ 04 Gráficos ============ -->
+    <section class="sc-section" id="graficos" data-charts>
       <div class="ds-container">
-        <h2>Etapas (processo)</h2>
-        <p>Lista de etapas navegável: clique ou use ← → dentro do grupo. Etapas anteriores ficam marcadas como concluídas.</p>
-        <div class="ds-steps" role="tablist" aria-label="Processo" style="--steps:4" data-demo-steps>
-          <button class="ds-step is-done" role="tab" aria-selected="false" tabindex="-1"><span class="ds-step__dot">1</span><span class="ds-step__name">Imersão</span></button>
-          <button class="ds-step" role="tab" aria-selected="true"><span class="ds-step__dot">2</span><span class="ds-step__name">Alinhamento</span></button>
-          <button class="ds-step" role="tab" aria-selected="false" tabindex="-1"><span class="ds-step__dot">3</span><span class="ds-step__name">Entrega</span></button>
-          <button class="ds-step" role="tab" aria-selected="false" tabindex="-1"><span class="ds-step__dot">4</span><span class="ds-step__name">Métricas</span></button>
+        <div class="sc-head" data-reveal>
+          <p class="ds-eyebrow"><b>04</b> Gráficos</p>
+          <h2 class="ds-display">O título diz a <em>conclusão</em>.</h2>
+          <p class="sc-note">SVG próprio, desenhado na largura real. Rótulo direto no lugar de legenda, fonte em toda figura, tabela oculta para leitor de tela e tooltip em hover, foco e toque. Desenha uma vez, quando 40% aparece. Troque o idioma no menu para ver rótulos e números mudarem. Exemplos com os números confirmados dos cases.</p>
+        </div>
+        <div class="sc-two">
+          <div class="sc-block"><div class="sc-label"><h3>goalBullet</h3><code>resultado contra meta</code></div><div id="ch-goal"></div></div>
+          <div class="sc-block"><div class="sc-label"><h3>compareBars</h3><code>medidas lado a lado</code></div><div id="ch-compare"></div></div>
+        </div>
+        <div class="sc-block"><div class="sc-label"><h3>stackedProgress</h3><code>parte de um total · vira lista se o rótulo não couber</code></div><div id="ch-stack"></div></div>
+        <div class="sc-block"><div class="sc-label"><h3>evidenceStrip</h3><code>unidades diferentes, sem eixo comum · nunca funil</code></div><div id="ch-ev1"></div></div>
+        <div class="sc-two">
+          <div class="sc-block"><div id="ch-ev2"></div></div>
+          <div class="sc-block"><div id="ch-ev3"></div></div>
+        </div>
+        <div class="sc-block"><div class="sc-label"><h3>horizonRoadmap</h3><code>a borda codifica a certeza</code></div><div id="ch-roadmap"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 Diagramas ============ -->
+    <section class="sc-section" id="diagramas" data-charts>
+      <div class="ds-container">
+        <div class="sc-head" data-reveal>
+          <p class="ds-eyebrow"><b>05</b> Diagramas</p>
+          <h2 class="ds-display">Fluxos e <em>modelos de dados</em>.</h2>
+          <p class="sc-note">Nós em HTML (o texto quebra e traduz), ligações em SVG redesenhadas quando o layout muda. Abaixo de 640 px, todo diagrama vira uma coluna na ordem de leitura. As ligações também existem como texto para leitor de tela.</p>
+        </div>
+        <div class="sc-block"><div class="sc-label"><h3>flowDiagram</h3><code>raias · caminho feliz em foco · sistema externo tracejado</code></div><div id="ch-flow"></div></div>
+        <div class="sc-block"><div class="sc-label"><h3>flowDiagram · com decisão e retorno</h3><code>tipos de nó: start · step · decision · system · milestone · end</code></div><div id="ch-flow2"></div></div>
+        <div class="sc-block"><div class="sc-label"><h3>erDiagram</h3><code>notação pé-de-galinha · passe o mouse ou use Tab numa tabela</code></div><div id="ch-erd"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 06 Dashboard ============ -->
+    <section class="sc-section" id="dashboard" data-charts>
+      <div class="ds-container">
+        <div class="sc-head" data-reveal>
+          <p class="ds-eyebrow"><b>06</b> Dashboard</p>
+          <h2 class="ds-display">Peças para <em>reconstruir</em> os dashboards.</h2>
+          <p class="sc-note">KPI com minigráfico, painéis em grade de 12 colunas, filtros que funcionam de verdade, ranking e tabela. Vive no tema navy. Todos os números deste painel são fictícios: servem só para mostrar o componente.</p>
+        </div>
+        <div class="ds-dash" data-theme="navy" id="dash">
+          <div class="ds-dash__head">
+            <div class="ds-stack" style="--stack-gap:4px"><span class="ds-dash__updated">Produto exemplo · SaaS B2B</span><h3 class="ds-dash__title">Ativação melhora, e preço segue como o maior motivo de saída.</h3></div>
+            <div class="ds-dash__meta"><span class="ds-seal">Dados fictícios</span></div>
+          </div>
+          <div class="ds-filters" role="group" aria-label="Período">
+            <span class="ds-filters__label">Período</span>
+            <button class="ds-filter" type="button" aria-pressed="false" value="30">30 dias</button>
+            <button class="ds-filter" type="button" aria-pressed="true" value="90">90 dias</button>
+            <button class="ds-filter" type="button" aria-pressed="false" value="365">12 meses</button>
+          </div>
+          <div class="ds-dash__grid" id="dash-grid"></div>
+          <div class="ds-dash__foot"><span>Fonte: dados fictícios gerados para a vitrine do DS.</span><span>Os números oficiais estão no texto dos cases.</span></div>
         </div>
       </div>
     </section>
 
-    <section class="sg-block">
+    <!-- ============ 07 Currículo ============ -->
+    <section class="sc-section" id="curriculo">
       <div class="ds-container">
-        <h2>Campo de formulário <span class="ds-chip ds-chip--accent" style="vertical-align:middle">experimental</span></h2>
-        <p>O site atual não tem formulário; este padrão existe para o novo portfólio (ex.: contato). Erro sempre com mensagem associada ao campo, nunca só a borda vermelha.</p>
-        <div class="sg-grid" style="--min:260px">
-          <div class="ds-field"><label class="ds-field__label" for="f1">Nome</label><input class="ds-input" id="f1" placeholder="Como posso te chamar?"><p class="ds-field__hint">Default · hover · foco</p></div>
-          <div class="ds-field"><label class="ds-field__label" for="f2">E-mail</label><input class="ds-input" id="f2" value="ana@" aria-invalid="true" aria-describedby="f2e"><p class="ds-field__error" id="f2e">Confira o e-mail: falta o domínio, como @empresa.com.</p></div>
-          <div class="ds-field"><label class="ds-field__label" for="f3">Empresa</label><input class="ds-input" id="f3" value="Performa_IT" disabled><p class="ds-field__hint">Disabled</p></div>
-          <div class="ds-field"><label class="ds-field__label" for="f4">Assunto</label><input class="ds-input" id="f4" value="Proposta de projeto" readonly><p class="ds-field__hint">Somente leitura</p></div>
-          <div class="ds-field" style="grid-column: 1 / -1"><label class="ds-field__label" for="f5">Mensagem</label><textarea class="ds-input" id="f5" placeholder="Conte um pouco do seu desafio"></textarea></div>
+        <div class="sc-head" data-reveal>
+          <p class="ds-eyebrow"><b>07</b> Documento · currículo</p>
+          <h2 class="ds-display">Uma folha, <em>legível por ATS</em>.</h2>
+          <p class="sc-note">A ordem do DOM é a ordem de leitura do PDF: cabeçalho, resumo, experiência, formação, competências e idiomas. A coluna lateral só existe na tela; na impressão, tudo vira uma coluna. Navy e ouro sólido, ok em preto e branco. Use o botão para ver a versão de impressão (A4).</p>
+          <div class="sc-toolbar">
+            <div class="ds-segmented" role="group" aria-label="Variante do cabeçalho" id="cv-variant">
+              <button type="button" value="photo" aria-pressed="true">PT/ES · com foto</button>
+              <button type="button" value="nophoto" aria-pressed="false">EN · sem foto</button>
+            </div>
+            <button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" onclick="window.print()">Ver impressão</button>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="sg-block">
-      <div class="ds-container">
-        <h2>Navegação e mídia</h2>
-        <p>Menu centralizado sem logotipo (o nome é a marca). Retrato editorial e moldura de celular para os motions dos cases.</p>
-        <nav class="ds-nav ds-nav--scrolled" aria-label="Exemplo de navegação" style="border-radius: var(--radius-lg)">
-          <ul class="ds-nav__links"><li><a href="#" aria-current="true">Sobre</a></li><li><a href="#">Projetos</a></li><li><a href="#">Contato</a></li></ul>
-          <div class="ds-nav__end"><a class="ds-btn ds-btn--sm" href="#">Acessar CV</a></div>
-        </nav>
-        <div class="sg-grid" style="--min:240px; margin-top: var(--space-10); align-items: start">
-          <figure class="ds-portrait" style="max-width:280px"><img src="../assets/img/caroline.jpg" alt="Caroline Vieira"></figure>
-          <div class="ds-phone" style="max-width:240px"><div style="background: radial-gradient(120% 70% at 50% 0%, var(--navy-700), var(--navy-800) 45%, var(--navy-950)); display:grid; place-items:center; color: var(--cream-50); font-family: var(--font-serif); font-style: italic; font-size: 22px">motion do case</div></div>
+        <div class="sc-cv-wrap">
+          <article class="ds-cv" lang="pt-BR">
+            <header class="ds-cv__head" id="cv-head">
+              <img class="ds-cv__photo" src="../assets/img/caroline.jpg" alt="Caroline Vieira" width="76" height="76">
+              <div>
+                <h1 class="ds-cv__name">Caroline <em>Vieira</em></h1>
+                <p class="ds-cv__headline">Product Manager | AI &amp; Data Products | Product Discovery &amp; Strategy</p>
+                <ul class="ds-cv__contact">
+                  <li>Campinas, SP</li><li><a href="mailto:ana-vieira@live.com">ana-vieira@live.com</a></li><li>+55 (19) 99992-8343</li>
+                  <li><a href="https://www.linkedin.com/in/carolineevieiraaa/">linkedin.com/in/carolineevieiraaa</a></li><li><a href="https://carolvieiraa.github.io/carolinevieira/?lang=pt">Portfólio</a></li>
+                </ul>
+              </div>
+            </header>
+            <div class="ds-cv__body">
+              <div class="ds-cv__main">
+                <section class="ds-cv__section"><h2 class="ds-cv__title">Resumo</h2>
+                  <p>Profissional de produto com 8 anos entre dados, experiência do cliente e estratégia, hoje em Product Discovery, Dados e IA. Na Performa IT, conduzo discovery de produtos digitais e AI Design Sprints para empresas como Pague Menos, Novo Nordisk e JLL: defino o problema, levanto evidência qualitativa e quantitativa, priorizo e defendo o roadmap com a diretoria. Como freelance, fui Product Manager do MVP do Digital Twin Shop (marketplace B2B americano). MBA em Big Data (ESPM). Busco posição de Product Manager em produtos de dados ou IA.</p>
+                </section>
+                <section class="ds-cv__section"><h2 class="ds-cv__title">Experiência</h2>
+                  <div class="ds-cv-job">
+                    <div class="ds-cv-job__head"><h3 class="ds-cv-job__role">Business &amp; Service Designer <span class="ds-cv-job__org">· Performa_IT</span></h3><span class="ds-cv-date">Abr 2023 – Atual</span></div>
+                    <span class="ds-cv-job__place">Campinas, Brasil</span>
+                    <ul>
+                      <li>Conduzi AI Design Sprints do kick-off à POC em <span class="ds-pending">[N]</span> clientes, incluindo uma indústria de fertilizantes (motor de decisão de S&amp;OP com IA, POC com 17 de 53 user stories atendidas).</li>
+                      <li>Identifiquei a causa raiz de <strong>R$ 480 mil em perdas</strong> no app da Pague Menos, cruzando 14 mil avaliações com 32 entrevistas; as funcionalidades priorizadas geraram <strong>+18% de conversão e +27% de retenção</strong> após o lançamento.</li>
+                      <li>Estruturei a priorização geográfica de um programa nacional de diagnóstico para doença ultrarrara (Novo Nordisk): <strong>5 diagnósticos confirmados contra meta de 3</strong>.</li>
+                    </ul>
+                  </div>
+                  <div class="ds-cv-job">
+                    <div class="ds-cv-job__head"><h3 class="ds-cv-job__role">Product Manager <span class="ds-cv-job__org">· Freelance, Digital Twin Shop</span></h3><span class="ds-cv-date"><span class="ds-pending">[PENDENTE: período]</span></span></div>
+                    <span class="ds-cv-job__place">Remoto, cliente nos EUA</span>
+                    <ul><li>Defini visão de produto, arquitetura da informação e MVP de um marketplace B2B de dados técnicos de engenharia; MVP lançado em 2 meses, com processo de RFQ e checkout via Stripe.</li></ul>
+                  </div>
+                  <div class="ds-cv-job">
+                    <div class="ds-cv-job__head"><h3 class="ds-cv-job__role">Assistente de Negócios II · Analista de CRM <span class="ds-cv-job__org">· Senac São Paulo</span></h3><span class="ds-cv-date">Mar 2017 – Abr 2023</span></div>
+                    <span class="ds-cv-job__place">Campinas, Brasil</span>
+                    <ul><li>Redesenhou jornadas de consumidores, com aumento de 50% na produtividade operacional (Analista de CRM, 2017–2022).</li></ul>
+                  </div>
+                </section>
+                <section class="ds-cv__section"><h2 class="ds-cv__title">Formação</h2>
+                  <ul class="ds-cv-list"><li>MBA em Big Data <small>ESPM</small></li><li>AI Product Specialist <small>PM3 · em andamento</small></li></ul>
+                </section>
+              </div>
+              <aside class="ds-cv__side">
+                <section class="ds-cv__section"><h2 class="ds-cv__title">Expertise</h2><ul class="ds-cv-list"><li>Product Discovery</li><li>Dados &amp; Métricas</li><li>IA aplicada a produto</li><li>Priorização &amp; Roadmap</li><li>Pesquisa com usuários</li><li>Alinhamento executivo</li></ul></section>
+                <section class="ds-cv__section"><h2 class="ds-cv__title">Ferramentas</h2><ul class="ds-cv-list ds-cv-list--inline"><li>SQL</li><li>Power BI</li><li>Excel avançado</li><li>Jira</li><li>Confluence</li><li>Figma</li><li>Miro</li><li>Claude / ChatGPT</li></ul></section>
+                <section class="ds-cv__section"><h2 class="ds-cv__title">Idiomas</h2><ul class="ds-cv-list"><li>Português <small>Nativo</small></li><li>Inglês <small>Avançado</small></li><li>Espanhol <small>Intermediário</small></li></ul></section>
+                <section class="ds-cv__section"><h2 class="ds-cv__title">Certificações</h2><ul class="ds-cv-list"><li>AI Fluency Framework &amp; Foundations <small>Anthropic</small></li><li>Scrum Fundamentals Certified <small>SFC™</small></li></ul></section>
+              </aside>
+            </div>
+          </article>
         </div>
+        <p class="sc-note" style="margin-top:var(--space-4)">Trecho de amostra do currículo do Apêndice C do brief. O currículo completo e os 3 PDFs são a Fase 5.</p>
       </div>
     </section>
   </main>
 
-  <script>
-  (function () {
-    "use strict";
-    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  <footer class="ds-footer">
+    <div class="ds-container">
+      <div class="ds-footer__grid">
+        <div class="ds-stack">
+          <svg class="ds-monogram" viewBox="0 0 32 32" aria-hidden="true"><text x="2" y="24" font-family="Instrument Serif, serif" font-size="26" fill="currentColor">c</text><text x="13" y="24" font-family="Instrument Serif, serif" font-style="italic" font-size="26" fill="currentColor">V</text></svg>
+          <p class="ds-footer__sign">Entender antes de <em>transformar</em>.</p>
+        </div>
+        <div class="ds-stack" style="--stack-gap:8px"><span class="ds-mono">Contato</span><a class="ds-link" href="https://www.linkedin.com/in/carolineevieiraaa/" target="_blank" rel="noopener">LinkedIn</a><a class="ds-link" href="mailto:ana-vieira@live.com">E-mail</a></div>
+        <div class="ds-stack" style="--stack-gap:8px"><span class="ds-mono">Idiomas</span><span class="ds-small">Português · English · Español</span></div>
+      </div>
+      <div class="ds-footer__line"><span class="ds-mono">Product Manager · Discovery · Dados · IA aplicada a produto</span><span class="ds-mono">DS v1.0.0</span></div>
+    </div>
+  </footer>
 
-    // tema da vitrine
-    $$("[data-theme-set]").forEach((b) => b.addEventListener("click", () => {
-      document.body.dataset.theme = b.dataset.themeSet;
-      $$("[data-theme-set]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      measure();
-    }));
+  <dialog class="ds-modal" id="modal" aria-labelledby="modal-title" data-theme="navy">
+    <div class="ds-modal__bar">
+      <span class="ds-artifact__path" id="modal-title" data-modal-title>artefato</span>
+      <div class="ds-row"><span class="ds-seal">Dados ilustrativos</span><button class="ds-btn ds-btn--secondary ds-btn--sm" type="button" data-modal-close>Fechar <span aria-hidden="true">✕</span></button></div>
+    </div>
+    <div class="ds-modal__body"><iframe title="Artefato em tela cheia"></iframe></div>
+  </dialog>
 
-    // controles segmentados
-    $$("[data-demo-seg]").forEach((g) => g.addEventListener("click", (e) => {
-      const b = e.target.closest("button:not(:disabled)"); if (!b) return;
-      $$("button", g).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    }));
-
-    // abas e etapas: clique + setas, foco itinerante (roving tabindex)
-    function rove(list, item, onSelect) {
-      const items = () => $$(item, list);
-      const select = (el) => {
-        items().forEach((x) => { const on = x === el; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
-        onSelect && onSelect(el, items().indexOf(el));
-      };
-      list.addEventListener("click", (e) => { const el = e.target.closest(item); if (el) select(el); });
-      list.addEventListener("keydown", (e) => {
-        const all = items(), i = all.indexOf(document.activeElement);
-        if (i < 0) return;
-        const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
-        if (next === undefined) return;
-        e.preventDefault();
-        const el = all[(next + all.length) % all.length]; select(el); el.focus();
-      });
-    }
-    $$("[data-demo-tabs]").forEach((l) => rove(l, ".ds-tab", (el) => {
-      $$(".ds-tabpanel", l.parentElement).forEach((p) => { p.hidden = p.id !== el.getAttribute("aria-controls"); });
-    }));
-    $$("[data-demo-steps]").forEach((l) => rove(l, ".ds-step", (el, i) => {
-      $$(".ds-step", l).forEach((x, j) => x.classList.toggle("is-done", j < i));
-    }));
-
-    // loading e feedback
-    document.getElementById("busyDemo").addEventListener("click", (e) => {
-      const b = e.currentTarget; b.setAttribute("aria-busy", String(b.getAttribute("aria-busy") !== "true"));
-    });
-    document.getElementById("copyDemo").addEventListener("click", () => {
-      const s = document.getElementById("copyStatus");
-      s.textContent = "E-mail copiado"; s.classList.add("is-success");
-      setTimeout(() => { s.textContent = "Copiar e-mail"; s.classList.remove("is-success"); }, 2000);
-    });
-
-    // cores: amostras e contraste medido no tema atual
-    const ROLES = ["bg", "bg-raised", "surface", "text", "text-muted", "text-accent", "border", "border-strong", "action-bg", "action-fg", "focus", "success", "danger"];
-    const PAIRS = [
-      ["text", "bg", 4.5], ["text-muted", "bg", 4.5], ["text-accent", "bg", 4.5], ["text", "bg-raised", 4.5],
-      ["text-muted", "bg-raised", 4.5], ["text-accent", "bg-raised", 4.5], ["action-fg", "action-bg", 4.5],
-      ["danger", "bg", 4.5], ["success", "bg", 4.5], ["border-strong", "bg", 3], ["focus", "bg", 3]
-    ];
-    const probe = document.createElement("span"); document.body.appendChild(probe);
-    const rgba = (role) => { probe.style.color = `var(--color-${role})`; return getComputedStyle(probe).color.match(/[\d.]+/g).map(Number); };
-    const over = (fg, bg) => { const a = fg[3] ?? 1; return [0, 1, 2].map((i) => fg[i] * a + bg[i] * (1 - a)); };
-    const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-    function measure() {
-      const page = rgba("bg");
-      document.getElementById("swatches").innerHTML = ROLES.map((r) =>
-        `<div class="sg-cell"><div class="sg-swatch" style="background:var(--color-${r})"></div><small>--color-${r}</small></div>`).join("");
-      window.__contrast = {};
-      document.getElementById("pairs").innerHTML = PAIRS.map(([fg, bg, min]) => {
-        const b = over(rgba(bg), page), f = over(rgba(fg), b), r = ratio(f, b);
-        window.__contrast[fg + "/" + bg] = +r.toFixed(2);
-        return `<div class="sg-pair" style="background:var(--color-${bg});color:var(--color-${fg})"><span>${fg} <code>sobre ${bg}</code></span><span class="sg-ratio${r < min ? " is-fail" : ""}">${r.toFixed(2)} ${r >= min ? "✓" : "✗"}</span></div>`;
-      }).join("");
-    }
-    measure();
-  })();
-  </script>
+  <script type="module" src="showcase.js"></script>
 </body>
 </html>

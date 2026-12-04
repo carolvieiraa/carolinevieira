@@ -1,0 +1,103 @@
+/* ==========================================================
+   Design System · Caroline Vieira · diagramas  (v1.0.0)
+   Fluxos de processo (flowDiagram) e diagramas de banco
+   (erDiagram). Os nós são HTML (o texto quebra e traduz);
+   as ligações são SVG, recalculadas pelo JS quando o layout muda.
+   Abaixo de 640 px, todo diagrama vira uma coluna, na ordem de leitura.
+   ========================================================== */
+
+/* ---------- Base comum ---------- */
+.ds-diagram { position: relative; min-width: 0; }
+.ds-diagram__edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.ds-diagram__edges .e-path { fill: none; stroke: var(--chart-axis); stroke-width: 1.25; stroke-linejoin: round; }
+.ds-diagram__edges .e-path--alt { stroke-dasharray: 4 4; }          /* caminho alternativo / retorno */
+.ds-diagram__edges .e-path--focus { stroke: var(--data-focus); stroke-width: 2; } /* caminho feliz */
+.ds-diagram__edges .e-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; fill: var(--chart-label); paint-order: stroke; stroke: var(--color-bg); stroke-width: 4px; stroke-linejoin: round; }
+.ds-diagram__edges .e-marker { fill: none; stroke: var(--chart-axis); stroke-width: 1.25; }
+.ds-diagram__edges .e-marker--focus { stroke: var(--data-focus); fill: var(--data-focus); }
+.ds-diagram__edges .e-marker--fill { fill: var(--chart-axis); stroke: none; }
+.ds-diagram__edges .e-marker--hollow { fill: var(--color-bg); }
+
+/* ---------- flowDiagram ----------
+   Raias (lanes) opcionais: o JS mede as linhas de nós e posiciona as faixas. */
+.ds-flow { --cols: 4; --rows: 1; position: relative; padding-left: var(--lane-w, 0px); }
+.ds-flow--lanes { --lane-w: 120px; }
+.ds-flow__lanes { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.ds-flow__lane { position: absolute; left: 0; right: 0; display: flex; align-items: center; border-top: 1px dashed var(--color-border); }
+.ds-flow__lane:last-child { border-bottom: 1px dashed var(--color-border); }
+.ds-flow__lane span { width: var(--lane-w); padding-right: var(--space-3); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-text-muted); }
+.ds-flow__nodes {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto);
+  gap: var(--space-12) clamp(28px, 4vw, 56px); margin: 0; padding: var(--space-6) 0; list-style: none; align-items: center;
+}
+.ds-node {
+  position: relative; display: grid; gap: 2px; min-width: 0;
+  padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
+  background: var(--color-bg-raised); color: var(--color-heading);
+}
+.ds-node__kicker { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-text-muted); }
+.ds-node__label { font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: 1.3; }
+.ds-node__meta { font-size: var(--text-xs); color: var(--color-text-muted); line-height: 1.35; }
+.ds-node--start, .ds-node--end { border-radius: var(--radius-pill); text-align: center; padding-inline: var(--space-5); }
+.ds-node--system { border-style: dashed; background: transparent; }                   /* sistema externo (ex.: Stripe) */
+.ds-node--decision { border-color: var(--data-2); box-shadow: inset 3px 0 0 var(--data-2); }
+.ds-node--decision .ds-node__kicker::before { content: "◇ "; color: var(--data-2); }
+.ds-node--milestone { background: var(--color-action-bg); border-color: var(--color-action-bg); color: var(--color-action-fg); }
+.ds-node--milestone .ds-node__kicker, .ds-node--milestone .ds-node__meta { color: inherit; opacity: .8; }
+.ds-node--focus { border-color: var(--data-focus); box-shadow: 0 0 0 1px var(--data-focus); }
+/* revelação em sequência: o JS numera --i e põe .is-drawn no diagrama */
+.is-pending .ds-node { opacity: 0; transform: translateY(6px); }
+.is-drawn .ds-node { transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-emphasized); transition-delay: calc(var(--i, 0) * 140ms); }
+.is-pending .ds-diagram__edges { opacity: 0; }
+.is-drawn .ds-diagram__edges { transition: opacity var(--dur-slow) var(--ease-standard) calc(var(--n, 4) * 140ms); }
+
+/* a raia de cada nó: oculta visualmente no desktop (a faixa mostra), visível no mobile */
+.ds-node__lane-m { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 639px) {
+  .ds-flow, .ds-flow--lanes { --lane-w: 0px; }
+  .ds-flow__lanes { display: none; }
+  .ds-flow__nodes { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--space-8); padding: 0 40px 0 0; }
+  .ds-flow__nodes > .ds-node { grid-column: 1 !important; grid-row: auto !important; }
+  .ds-node__lane-m { position: static; width: auto; height: auto; clip-path: none; }
+}
+/* lista de ligações para leitor de tela */
+.ds-diagram__links { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- erDiagram (modelo de dados) ---------- */
+.ds-erd { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-10) clamp(32px, 5vw, 72px); align-items: start; }
+.ds-erd > .ds-diagram__edges { z-index: 0; }
+.ds-entity { position: relative; z-index: 1; min-width: 0; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-raised); overflow: hidden; }
+.ds-entity__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-action-bg); color: var(--color-action-fg); }
+.ds-entity__name { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.ds-entity__kind { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; opacity: .75; }
+.ds-entity__desc { margin: 0; padding: var(--space-2) var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); }
+.ds-entity__fields { margin: 0; padding: 0; list-style: none; }
+.ds-erow { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: var(--space-2); align-items: baseline; padding: 6px var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-heading); }
+.ds-erow + .ds-erow { border-top: 1px solid var(--color-border); }
+.ds-erow__key { font-size: 10px; letter-spacing: .04em; color: var(--color-text-muted); }
+.ds-erow__name { overflow-wrap: anywhere; }
+.ds-erow__type { color: var(--color-text-muted); font-size: 11px; }
+.ds-erow.is-pk .ds-erow__key { color: var(--color-accent); font-weight: var(--weight-semibold); }
+.ds-erow.is-pk .ds-erow__name { font-weight: var(--weight-semibold); }
+.ds-erow.is-fk .ds-erow__key { color: var(--data-focus); }
+.ds-erow.is-hl { background: var(--color-surface-hover); }
+.ds-entity.is-dim { opacity: .45; }
+.ds-entity { transition: opacity var(--dur-fast) var(--ease-standard); }
+.ds-erd .e-path, .ds-erd .e-marker { transition: opacity var(--dur-fast) var(--ease-standard); }
+.ds-erd .e-path.is-hl, .ds-erd .e-marker.is-hl { stroke: var(--data-focus); stroke-width: 2; }
+.ds-erd .e-path.is-dim, .ds-erd .e-marker.is-dim { opacity: .2; }
+.is-pending .ds-entity { opacity: 0; transform: translateY(6px); }
+.is-drawn .ds-entity { transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-emphasized); transition-delay: calc(var(--i, 0) * 110ms); }
+
+/* legenda de cardinalidade */
+.ds-card-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; font-size: var(--text-xs); color: var(--color-text-muted); }
+.ds-card-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ds-card-legend svg { width: 36px; height: 14px; overflow: visible; }
+.ds-erd + .ds-card-legend { margin-top: var(--space-6); }
+
+@media (max-width: 767px) and (min-width: 640px) { .ds-erd { --cols: 2 !important; } .ds-erd > .ds-entity { grid-column: auto !important; grid-row: auto !important; } }
+@media (max-width: 639px) {
+  .ds-erd { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-right: 48px; } /* espaço para as ligações pela direita */
+  .ds-erd > .ds-entity { grid-column: 1 !important; grid-row: auto !important; }
+}

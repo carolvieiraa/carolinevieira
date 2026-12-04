@@ -1,0 +1,77 @@
+/* ==========================================================
+   Design System · Caroline Vieira · documento / currículo  (v1.0.0)
+   - Legível por ATS: a ordem do DOM é a ordem de leitura do PDF
+     (cabeçalho → resumo → experiência → formação → competências e
+     ferramentas → idiomas e certificações). A coluna lateral só existe na tela.
+   - Texto real e selecionável; nenhuma informação em imagem ou ícone.
+   - A4, 1 página como meta (2 no máximo), margens de 16 mm.
+   - Navy + um acento ouro sólido; funciona em preto e branco.
+   ========================================================== */
+
+.ds-cv {
+  --cv-ink: var(--navy-900); --cv-text: #2E3440; --cv-muted: var(--muted-600); --cv-accent: var(--gold-700); --cv-line: var(--line-200);
+  width: 100%; max-width: 210mm; margin: 0 auto; padding: clamp(20px, 5vw, 16mm) clamp(20px, 5vw, 17mm);
+  background: var(--white); color: var(--cv-text); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
+}
+.ds-cv a { color: inherit; text-decoration: none; }
+.ds-cv a:hover { text-decoration: underline; }
+
+/* ---------- Cabeçalho ---------- */
+.ds-cv__head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4) var(--space-5); align-items: center; padding-bottom: var(--space-4); border-bottom: 2px solid var(--cv-ink); }
+.ds-cv__head--nophoto { grid-template-columns: minmax(0, 1fr); }  /* versão EN */
+@media screen and (max-width: 479px) { .ds-cv__head { grid-template-columns: minmax(0, 1fr); } .ds-cv__photo { width: 64px; height: 64px; } }
+.ds-cv__photo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; }
+.ds-cv__name { margin: 0; font-family: var(--font-serif); font-weight: var(--weight-regular); font-size: 38px; line-height: 1; letter-spacing: -0.01em; color: var(--cv-ink); }
+.ds-cv__name em { font-style: italic; color: var(--cv-ink); }
+.ds-cv__headline { margin: var(--space-1) 0 var(--space-2); font-size: 14px; font-weight: var(--weight-medium); color: var(--cv-ink); }
+.ds-cv__contact { display: flex; flex-wrap: wrap; gap: 2px var(--space-2); margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--cv-muted); }
+.ds-cv__contact li:not(:last-child)::after { content: "·"; margin-left: var(--space-2); color: var(--stone-500); }
+
+/* ---------- Corpo: principal + lateral (só na tela) ---------- */
+.ds-cv__body { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: var(--space-8); padding-top: var(--space-5); }
+.ds-cv__main, .ds-cv__side { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
+@media (max-width: 767px) { .ds-cv__body { grid-template-columns: 1fr; } }
+
+.ds-cv__section { display: grid; gap: var(--space-3); }
+.ds-cv__title { margin: 0; display: flex; align-items: center; gap: var(--space-2); font-size: 11px; font-weight: var(--weight-semibold); letter-spacing: .14em; text-transform: uppercase; color: var(--cv-ink); }
+.ds-cv__title::after { content: ""; flex: 1; height: 1px; background: var(--cv-line); }
+.ds-cv__title::before { content: ""; width: 10px; height: 2px; background: var(--cv-accent); }
+.ds-cv p { margin: 0; }
+
+/* ---------- Entrada de experiência ---------- */
+.ds-cv-job { display: grid; gap: var(--space-1); break-inside: avoid; }
+.ds-cv-job + .ds-cv-job { padding-top: var(--space-3); border-top: 1px solid var(--cv-line); }
+.ds-cv-job__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--space-3); }
+.ds-cv-job__role { margin: 0; font-size: 14px; font-weight: var(--weight-semibold); color: var(--cv-ink); }
+.ds-cv-job__org { font-weight: var(--weight-regular); color: var(--cv-text); }
+.ds-cv-date { font-family: var(--font-mono); font-size: 11px; color: var(--cv-muted); font-variant-numeric: var(--num); white-space: nowrap; }
+.ds-cv-job__place { font-size: 12px; color: var(--cv-muted); }
+.ds-cv-job ul { margin: var(--space-1) 0 0; padding-left: 1.1em; display: grid; gap: 3px; }
+.ds-cv-job li::marker { color: var(--cv-accent); }
+.ds-cv-job strong { color: var(--cv-ink); font-weight: var(--weight-semibold); }
+
+/* ---------- Listas da lateral ---------- */
+.ds-cv-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 13px; }
+.ds-cv-list--inline { display: flex; flex-wrap: wrap; gap: 2px var(--space-2); }
+.ds-cv-list--inline li:not(:last-child)::after { content: " ·"; color: var(--cv-muted); }
+.ds-cv-list small { display: block; font-size: 11px; color: var(--cv-muted); }
+.ds-cv-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--cv-accent); }
+
+/* ---------- Impressão / PDF ---------- */
+@media print {
+  @page { size: A4; margin: 16mm 17mm; }
+  html, body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .ds-cv, .ds-cv * { visibility: visible; }
+  .ds-cv { position: absolute; inset: 0 auto auto 0; max-width: none; padding: 0; border: 0; border-radius: 0; font-size: 10pt; line-height: 1.42; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .ds-cv__body { grid-template-columns: 1fr; gap: 10pt; padding-top: 10pt; }   /* uma coluna: ATS lê na ordem */
+  .ds-cv__side { grid-template-columns: 1fr 1fr; gap: 8pt 18pt; }
+  .ds-cv__main, .ds-cv__side { gap: 10pt; }
+  .ds-cv__name { font-size: 26pt; }
+  .ds-cv__photo { width: 18mm; height: 18mm; }
+  .ds-cv-job__role, .ds-cv__headline { font-size: 10.5pt; }
+  .ds-cv-list { font-size: 9.5pt; }
+  .ds-cv a[href^="http"]::after { content: none; }
+  .ds-cv-job, .ds-cv__section { break-inside: avoid; }
+}

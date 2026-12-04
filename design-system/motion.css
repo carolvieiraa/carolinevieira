@@ -1,0 +1,115 @@
+/* ==========================================================
+   Design System · Caroline Vieira · motion  (v1.0.0)
+   Todo movimento tem função, e só um elemento é protagonista
+   por vez. Só transform e opacity (exceção: o traço das linhas
+   de gráfico, via stroke-dashoffset, que é barato em SVG).
+
+   Famílias:
+   1 Orientação  menu ativo, barra de progresso, troca de página
+   2 Revelação   blocos entram uma vez (opacidade + 12 px)
+   3 Dados       count-up, barras, linhas, marcador de meta
+   4 Narrativa   fio do raciocínio acende conforme o scroll
+   5 Feedback    hover, press, foco, toast
+   ========================================================== */
+
+/* ---------- 2 · Revelação ----------
+   O JS (ds.js) põe .is-in quando 15% do bloco aparece e para de
+   observar: nunca repete. Sem JS, nada fica escondido (.js no <html>). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance), 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-standard),
+    transform var(--dur-slow) var(--ease-emphasized);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+/* irmãos escalonados: o JS numera --i nos filhos de [data-reveal-group] */
+
+/* o conteúdo nunca espera a animação: teto de 600 ms para texto */
+.js [data-reveal="text"] { transition-duration: 480ms, 480ms; }
+
+/* ---------- 1 · Orientação ---------- */
+/* barra de progresso de leitura: CSS scroll-driven, com fallback em JS (--progress) */
+.ds-progress {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: calc(var(--z-nav) + 1);
+  background: var(--color-accent); transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .ds-progress {
+    animation: ds-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes ds-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* indicador da seção ativa no menu: uma linha que desliza (transform) */
+.ds-nav__indicator {
+  position: absolute; bottom: 6px; left: 0; height: 1px; width: 1px;
+  background: var(--color-accent); transform-origin: 0 50%;
+  transform: translateX(var(--ind-x, 0)) scaleX(var(--ind-w, 0));
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+
+/* troca de página (home ↔ case): View Transitions, com fallback sem animação */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: ds-fade-out var(--dur-fast) var(--ease-exit) both; }
+::view-transition-new(root) { animation: ds-fade-up var(--dur-base) var(--ease-emphasized) both; }
+@keyframes ds-fade-out { to { opacity: 0; } }
+@keyframes ds-fade-up { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- 3 · Dados ----------
+   O valor final já está no HTML. O JS só anima a partir de 40% visível
+   e só uma vez. As classes abaixo são usadas por assets/js/charts/.  */
+.ds-anim-bar { transform-box: fill-box; transform-origin: var(--origin, 0 50%); transform: scaleX(var(--s, 1)); }
+.ds-anim-bar--v { transform: scaleY(var(--s, 1)); transform-origin: 50% 100%; }
+.is-pending .ds-anim-bar { --s: 0; }
+.is-drawn .ds-anim-bar {
+  transition: transform var(--dur-data) var(--ease-emphasized);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.ds-anim-line { stroke-dasharray: var(--len, 1000); stroke-dashoffset: 0; }
+.is-pending .ds-anim-line { stroke-dashoffset: var(--len, 1000); }
+.is-drawn .ds-anim-line { transition: stroke-dashoffset var(--dur-data) var(--ease-standard); }
+.ds-anim-fade { opacity: 1; }
+.is-pending .ds-anim-fade { opacity: 0; }
+.is-drawn .ds-anim-fade {
+  transition: opacity var(--dur-base) var(--ease-standard);
+  transition-delay: calc(var(--dur-data) * .7 + var(--i, 0) * var(--stagger));
+}
+.ds-anim-pop { transform: scale(1); transform-box: fill-box; transform-origin: center; }
+.is-pending .ds-anim-pop { transform: scale(0); }
+.is-drawn .ds-anim-pop {
+  transition: transform var(--dur-base) var(--ease-emphasized);
+  transition-delay: calc(var(--dur-data) * .8);
+}
+
+/* ---------- 4 · Narrativa ---------- */
+/* ver .ds-thread em components.css: o passo ativo muda de estado (cor, escala do ponto),
+   nunca de posição. O scroll é do leitor. */
+
+/* ---------- 5 · Feedback ---------- */
+.ds-press { transition: transform var(--dur-instant) var(--ease-standard); }
+.ds-press:active { transform: scale(.98); }
+
+/* ---------- Exceção: marquee de logos ----------
+   Único loop permitido, longe de texto corrido. Pausa em hover,
+   foco e com movimento reduzido (vira lista estática). */
+.ds-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ds-marquee__track { display: flex; gap: var(--space-16); width: max-content; animation: ds-marquee 48s linear infinite; }
+.ds-marquee:hover .ds-marquee__track,
+.ds-marquee:focus-within .ds-marquee__track { animation-play-state: paused; }
+@keyframes ds-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .is-pending .ds-anim-bar, .is-pending .ds-anim-line,
+  .is-pending .ds-anim-fade, .is-pending .ds-anim-pop { --s: 1; stroke-dashoffset: 0; opacity: 1; transform: none; }
+  .ds-marquee__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .ds-marquee { mask-image: none; }
+  .ds-progress { animation: none; }
+  @view-transition { navigation: none; }
+}

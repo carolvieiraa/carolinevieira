@@ -1,0 +1,118 @@
+/* ==========================================================
+   Design System · Caroline Vieira · gráficos  (v1.0.0)
+   Usado por assets/js/charts/*. Regras:
+   - o título diz a conclusão, não o tipo do gráfico;
+   - rótulo direto no lugar de legenda; a cor nunca carrega sozinha o significado;
+   - toda figura tem fonte e, quando couber, o selo "dados ilustrativos";
+   - a cor forte é dos dados: a moldura é neutra.
+   ========================================================== */
+
+/* ---------- Moldura do gráfico ---------- */
+.ds-chart { margin: 0; display: grid; gap: var(--space-4); min-width: 0; color: var(--color-text); }
+.ds-chart__head { display: grid; gap: var(--space-1); }
+.ds-chart__kicker { margin: 0; font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-text-muted); }
+.ds-chart__title { margin: 0; font-family: var(--font-sans); font-size: var(--text-lead); font-weight: var(--weight-medium); line-height: 1.3; letter-spacing: var(--tracking-snug); color: var(--color-heading); max-width: 40ch; }
+.ds-chart__plot { position: relative; min-width: 0; }
+.ds-chart__plot svg { width: 100%; height: auto; overflow: visible; }
+.ds-chart__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.ds-chart__source { font-size: var(--text-xs); color: var(--color-text-muted); }
+.ds-chart__source b { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; font-weight: var(--weight-medium); margin-right: var(--space-1); }
+.ds-chart__note { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ---------- Texto dentro do SVG ---------- */
+.ds-chart text { font-family: var(--font-mono); font-size: 11px; fill: var(--chart-label); font-variant-numeric: var(--num); }
+.ds-chart .c-value { font-family: var(--font-sans); font-size: 15px; font-weight: var(--weight-semibold); fill: var(--color-heading); }
+.ds-chart .c-value--xl { font-family: var(--font-serif); font-weight: var(--weight-regular); font-size: 44px; }
+.ds-chart .c-label { font-family: var(--font-sans); font-size: 13px; fill: var(--color-text); }
+.ds-chart .c-label--strong { fill: var(--color-heading); font-weight: var(--weight-medium); }
+.ds-chart .c-axis { font-size: 11px; fill: var(--chart-label); }
+.ds-chart .c-on-mark { fill: var(--color-bg); font-weight: var(--weight-semibold); }
+
+/* ---------- Marcas ---------- */
+.ds-chart .c-grid { stroke: var(--chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.ds-chart .c-baseline { stroke: var(--chart-axis); stroke-width: 1; shape-rendering: crispEdges; }
+.ds-chart .c-track { fill: var(--color-surface-hover); }
+.ds-chart .c-focus { fill: var(--data-focus); }
+.ds-chart .c-context { fill: var(--data-context); }
+.ds-chart .c-s1 { fill: var(--data-1); } .ds-chart .c-s2 { fill: var(--data-2); } .ds-chart .c-s3 { fill: var(--data-3); }
+.ds-chart .c-s4 { fill: var(--data-4); } .ds-chart .c-s5 { fill: var(--data-5); }
+.ds-chart .c-line { fill: none; stroke: var(--data-focus); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ds-chart .c-line--context { stroke: var(--data-context); stroke-width: 1.5; }
+.ds-chart .c-area { fill: var(--data-soft); }
+.ds-chart .c-dot { fill: var(--data-focus); stroke: var(--color-bg-raised); stroke-width: 2; }
+.ds-chart .c-outline { fill: none; stroke: var(--data-context); stroke-width: 1; stroke-dasharray: 3 3; }
+
+/* meta: linha + rótulo, sempre em --chart-goal */
+.ds-chart .c-goal { stroke: var(--chart-goal); stroke-width: 2; }
+.ds-chart .c-goal-label { fill: var(--chart-goal); font-weight: var(--weight-medium); }
+.ds-chart .c-annot { stroke: var(--chart-axis); stroke-width: 1; fill: none; }
+
+/* pontos interativos (tooltip) */
+.ds-chart [data-tip] { cursor: default; outline: none; }
+.ds-chart [data-tip]:focus-visible { outline: none; stroke: var(--color-focus); stroke-width: 2; }
+.ds-chart [data-tip]:hover { filter: brightness(1.08); }
+
+/* ---------- Tooltip ----------
+   Complemento, nunca o único lugar do dado. Abre em hover, foco e toque. */
+.ds-tooltip {
+  position: absolute; z-index: var(--z-tooltip); left: 0; top: 0; pointer-events: none;
+  min-width: 120px; max-width: 240px; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md); background: var(--navy-950); color: var(--paper-50); box-shadow: var(--shadow-float);
+  font-size: var(--text-xs); line-height: 1.4;
+  opacity: 0; transform: translate(var(--tx, 0), calc(var(--ty, 0) + 4px));
+  transition: opacity var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
+}
+.ds-tooltip.is-in { opacity: 1; transform: translate(var(--tx, 0), var(--ty, 0)); }
+.ds-tooltip b { display: block; font-family: var(--font-mono); font-size: 13px; font-weight: var(--weight-medium); color: var(--gold-300); }
+[data-theme="navy"] .ds-tooltip { background: var(--paper-50); color: var(--navy-900); }
+[data-theme="navy"] .ds-tooltip b { color: var(--gold-800); }
+
+/* ---------- Legenda (só quando o rótulo direto não cabe) ---------- */
+.ds-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.ds-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ds-legend i { width: 12px; height: 12px; border-radius: 2px; flex: none; background: var(--sw, var(--data-focus)); }
+.ds-legend i.is-hatch { background: repeating-linear-gradient(-45deg, var(--data-context) 0 1.5px, transparent 1.5px 4px); outline: 1px solid var(--data-context); outline-offset: -1px; }
+
+/* ---------- evidenceStrip: unidades diferentes, sem eixo comum ---------- */
+.ds-evidence { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border-strong); }
+.ds-evidence li { position: relative; display: grid; gap: var(--space-1); align-content: start; padding: var(--space-4) var(--space-4) var(--space-2) 0; }
+.ds-evidence li + li { padding-left: var(--space-4); border-left: 1px solid var(--color-border); }
+.ds-evidence__value { font-family: var(--font-serif); font-size: var(--text-h2); line-height: 1; color: var(--color-heading); font-variant-numeric: var(--num); }
+.ds-evidence__unit { font-size: var(--text-sm); color: var(--color-text); }
+.ds-evidence__method { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-text-muted); }
+.ds-evidence li::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--data-focus); transform-origin: 0 50%; transform: scaleX(1); }
+.is-pending .ds-evidence li::before { transform: scaleX(0); }
+.is-drawn .ds-evidence li::before { transition: transform var(--dur-data) var(--ease-emphasized); transition-delay: calc(var(--i, 0) * 120ms); }
+@media (max-width: 479px) {
+  .ds-evidence { grid-template-columns: 1fr 1fr; }
+  .ds-evidence li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .ds-evidence li + li { border-top: 1px solid var(--color-border); }
+  .ds-evidence li:nth-child(2) { border-top: 0; }
+}
+
+/* ---------- horizonRoadmap: a borda codifica a certeza ---------- */
+.ds-horizons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.ds-horizon { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-4); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-raised); }
+.ds-horizon--next { border-style: dashed; background: transparent; }
+.ds-horizon--later { border-style: dotted; background: transparent; }
+.ds-horizon__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.ds-horizon__name { margin: 0; font-family: var(--font-serif); font-size: var(--text-h3); font-weight: var(--weight-regular); color: var(--color-heading); }
+.ds-horizon__certainty { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-text-muted); }
+.ds-horizon ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.ds-horizon li { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-surface); font-size: var(--text-sm); color: var(--color-heading); }
+.ds-horizon--later li { background: none; border: 1px dashed var(--color-border); }
+@media (max-width: 767px) { .ds-horizons { grid-template-columns: 1fr; } }
+
+/* ---------- Tabela de dados (acessível e visível) ---------- */
+.ds-datatable { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.ds-datatable caption { text-align: left; padding-bottom: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
+.ds-datatable th, .ds-datatable td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); text-align: left; }
+.ds-datatable thead th { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; font-weight: var(--weight-medium); color: var(--color-text-muted); border-bottom-color: var(--color-border-strong); }
+.ds-datatable td.is-num, .ds-datatable th.is-num { text-align: right; font-family: var(--font-mono); font-variant-numeric: var(--num); }
+.ds-datatable tbody tr:hover { background: var(--color-surface); }
+
+/* "Ver os dados": alterna a tabela que já existe para leitor de tela */
+.ds-chart__data { font-size: var(--text-xs); }
+.ds-chart__data summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; color: var(--color-text-muted); font-family: var(--font-mono); letter-spacing: var(--tracking-mono); text-transform: uppercase; font-size: var(--text-2xs); }
+.ds-chart__data summary:hover { color: var(--color-heading); }
+.ds-chart__data[open] summary { margin-bottom: var(--space-3); }

@@ -1,7 +1,8 @@
 import { h, t, fmt, reduced, onVisible } from "./core.js";
 
 /** Big number com count-up. O valor final já nasce no HTML (leitor de tela e sem JS).
- *  spec: { value, decimals?, prefix?, suffix?, compact?, label, source, href? }
+ *  spec: { value, decimals?, prefix?, suffix?, compact?, label, source, href?, animate? }
+ *  animate: false mostra o valor final direto (ex.: ao trocar de idioma, para não contar de novo).
  *  Com href, o número inteiro vira link para o case de origem. */
 export function bigNumber(container, spec, lang = "pt") {
   const opts = {
@@ -20,7 +21,7 @@ export function bigNumber(container, spec, lang = "pt") {
     spec.source && h("span", { class: "ds-stat__source", text: t(spec.source, lang) }));
   container.replaceChildren(node);
 
-  if (!reduced()) {
+  if (!reduced() && spec.animate !== false) {
     shown.textContent = fmt(0, lang, opts);
     onVisible(node, () => {
       const dur = parseFloat(getComputedStyle(node).getPropertyValue("--dur-data")) || 1100;

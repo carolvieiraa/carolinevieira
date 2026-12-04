@@ -49,7 +49,8 @@ function nav() {
     const open = !navEl.hasAttribute("data-open");
     navEl.toggleAttribute("data-open", open); btn.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
-    if (open) menu.querySelector("a, button")?.focus();
+    // o painel só fica visível no próximo quadro; focar antes disso não funciona
+    if (open) requestAnimationFrame(() => requestAnimationFrame(() => menu.querySelector("a, button")?.focus()));
   });
   menu.addEventListener("click", e => { if (e.target.closest("a")) close(); });
   navEl.addEventListener("keydown", e => {
@@ -91,7 +92,7 @@ export function tabs(root = document) {
 }
 
 /* ---------- Slider (depoimentos): arrastar/swipe nativo + botões + posição ---------- */
-function slider(root) {
+export function slider(root = document) {
   root.querySelectorAll("[data-slider]").forEach(sl => {
     const vp = sl.querySelector(".ds-slider__viewport"), slides = [...vp.children];
     const pos = sl.querySelector(".ds-slider__pos"), bar = sl.querySelector(".ds-slider__bar");

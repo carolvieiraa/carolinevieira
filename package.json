@@ -1,0 +1,13 @@
+{
+  "name": "carolinevieira-portfolio",
+  "private": true,
+  "description": "Ferramentas locais do portfólio. O site publicado é estático e não usa nada daqui.",
+  "type": "module",
+  "scripts": {
+    "cv:pdf": "node scripts/build-cv-pdf.mjs",
+    "shells": "python scripts/build-case-shells.py"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

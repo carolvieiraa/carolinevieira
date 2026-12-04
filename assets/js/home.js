@@ -31,6 +31,7 @@ function applyStatic() {
   $$("[data-only-lang]").forEach(el => { el.hidden = el.dataset.onlyLang !== lang; });
 
   $$('[data-link="cv"]').forEach(a => { a.href = `${LINKS.cv}?lang=${lang}`; });
+  $$('[data-link="cv-pdf"]').forEach(a => { const f = `Caroline-Vieira-CV-${lang.toUpperCase()}.pdf`; a.href = `cv/${f}`; a.setAttribute("download", f); });
   $$("[data-copy]").forEach(b => { b.dataset.copied = T.contact.copied; });
   $$("[data-lang-switch] button").forEach(b => b.setAttribute("aria-pressed", String(b.value === lang)));
 }

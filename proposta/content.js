@@ -1,6 +1,6 @@
 /* Textos novos da proposta, em 3 idiomas.
    Cases, depoimentos e contato vêm de ../assets/js/i18n.js e a experiência vem de
-   ../assets/js/cv-data.js (mesma fonte do site atual e do currículo), para não haver
+   ../_archive/site-v1/assets/js/cv-data.js (mesma fonte do site atual e do currículo), para não haver
    duas versões do mesmo texto. Posicionamento: Business, Data & Digital Products. */
 window.PROPOSTA = {
   pt: {

@@ -34,11 +34,20 @@ export function reasoningThread(container, spec, lang = "pt") {
     return list;
   }
 
+  // passo ativo = a última seção cujo topo já passou de 45% da tela.
+  // Calculado pela posição (e não por cruzamento), funciona também com saltos de âncora.
   const targets = spec.steps.map(st => st.target && document.querySelector(st.target));
-  set(0);
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) set(targets.indexOf(e.target));
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  targets.forEach(el => el && io.observe(el));
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    if (!list.isConnected) return removeEventListener("scroll", onScroll);   // conteúdo remontado
+    const line = innerHeight * 0.45;
+    let idx = 0;
+    targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top < line) idx = i; });
+    set(idx);
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener("scroll", onScroll, { passive: true });
+  update();
   return list;
 }

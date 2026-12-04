@@ -17,8 +17,6 @@ export const DASHBOARDS = {
   jll: "https://heartfelt-sherbet-262976.netlify.app",
 };
 
-export const HTML_LANG = { pt: "pt-BR", en: "en", es: "es" };
-export const OG_LOCALE = { pt: "pt_BR", en: "en_US", es: "es_ES" };
 
 /* Ordem dos cases (brief 4.3): força como evidência de PM, não cronologia. */
 export const CASES = [

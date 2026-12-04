@@ -3,7 +3,8 @@
    habilidades, depoimentos) são montadas aqui, na mesma estrutura nos 3 idiomas. */
 import { init, tabs, slider } from "../../design-system/ds.js";
 import { bigNumber } from "./charts/bigNumber.js";
-import { I18N, LINKS, DASHBOARDS, CASES, LOGOS, HTML_LANG, OG_LOCALE } from "./i18n.js";
+import { I18N, LINKS, DASHBOARDS, CASES, LOGOS } from "./i18n.js";
+import { HTML_LANG, OG_LOCALE, initialLang, persistLang, keepReading, onLangSwitch } from "./lang.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -13,17 +14,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 let lang = "pt";
 let T = I18N.pt;
 const pending = text => `<span class="ds-pending">[${esc(T.pendingWord)}: ${esc(text)}]</span>`;
-
-/* ---------- Idioma: ?lang= → última escolha → navegador → PT ---------- */
-const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem storage */ } } };
-function initialLang() {
-  const p = new URLSearchParams(location.search).get("lang");
-  if (p && I18N[p]) return p;
-  const saved = store.get("lang");
-  if (saved && I18N[saved]) return saved;
-  const nav = (navigator.language || "pt").slice(0, 2).toLowerCase();
-  return I18N[nav] ? nav : "pt";
-}
 
 /* ---------- Textos fixos e cabeçalho ---------- */
 function applyStatic() {
@@ -180,14 +170,8 @@ function render(first) {
 
 function setLang(next) {
   if (next === lang || !I18N[next]) return;
-  // âncora de leitura: a seção no topo da tela e o quanto ela já rolou
-  const anchor = $$("main > section, footer").find(s => s.getBoundingClientRect().bottom > 140);
-  const offset = anchor ? anchor.getBoundingClientRect().top : 0;
-  lang = next; T = I18N[lang];
-  render(false);
-  if (anchor) scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - offset, behavior: "instant" });
-  store.set("lang", lang);
-  const url = new URL(location.href); url.searchParams.set("lang", lang); history.replaceState(null, "", url);
+  keepReading("main > section, .other", () => { lang = next; T = I18N[lang]; render(false); });
+  persistLang(lang);
 }
 
 /* ---------- Início ---------- */
@@ -196,6 +180,4 @@ renderLogos();
 render(true);
 init();                // revelação, menu, abas, copiar, segmentado, ponteiro fino
 dashboards();
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-lang-switch] button"); if (b) setLang(b.value);
-});
+onLangSwitch(setLang);

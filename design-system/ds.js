@@ -20,6 +20,7 @@ export function reveal(root = document) {
 }
 
 /* ---------- Navegação: estado ao rolar, seção ativa, menu mobile ---------- */
+export let refreshNav = () => {};
 function nav() {
   const navEl = document.querySelector(".ds-nav");
   if (!navEl) return;
@@ -34,11 +35,15 @@ function nav() {
     if (ind && a) { ind.style.setProperty("--ind-x", `${a.offsetLeft}px`); ind.style.setProperty("--ind-w", a.offsetWidth); }
     if (ind && !a) ind.style.setProperty("--ind-w", 0);
   };
-  const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  if (sections.length) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(links.find(a => a.getAttribute("href") === `#${e.target.id}`)); }), { rootMargin: "-45% 0px -50% 0px" });
+  let io;
+  const watch = () => {          // religável: páginas que remontam o conteúdo chamam refreshNav()
+    io?.disconnect();
+    const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    if (!sections.length) return;
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(links.find(a => a.getAttribute("href") === `#${e.target.id}`)); }), { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(s => io.observe(s));
-  }
+  };
+  watch(); refreshNav = watch;
 
   // menu mobile: foco preso, Esc fecha, foco volta ao botão
   const btn = navEl.querySelector(".ds-nav__toggle"), menu = navEl.querySelector(".ds-nav__menu");
@@ -162,7 +167,7 @@ function segmented(root) {
 }
 
 /* ---------- Artefato: o iframe só carrega quando o leitor chega perto ---------- */
-function artifacts(root) {
+export function artifacts(root = document) {
   const frames = root.querySelectorAll(".ds-artifact iframe[data-src]");
   const load = f => { f.src = f.dataset.src; f.removeAttribute("data-src"); f.addEventListener("load", () => f.parentElement.querySelector(".ds-artifact__loading")?.remove(), { once: true }); };
   if (!("IntersectionObserver" in window)) return frames.forEach(load);

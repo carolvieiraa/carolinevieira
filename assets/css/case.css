@@ -1,0 +1,66 @@
+/* ==========================================================
+   Página de case v2 · só o layout próprio. Componentes vêm do DS
+   (ds-case-summary, ds-decision, ds-thread, ds-compare, ds-artifact).
+   ========================================================== */
+
+/* ---------- Cabeçalho ---------- */
+.case-hero { padding: calc(64px + var(--space-12)) 0 var(--space-8); }
+.case-hero .ds-container { display: grid; gap: var(--space-4); justify-items: start; }
+.case-back { color: var(--color-text-muted); text-decoration: none; font-size: var(--text-xs); min-height: var(--tap); display: inline-flex; align-items: center; }
+.case-back:hover { color: var(--color-heading); }
+.case-title { margin: 0; font-family: var(--font-serif); font-weight: var(--weight-regular); font-size: var(--text-hero); line-height: .95; letter-spacing: var(--tracking-display); color: var(--color-heading); overflow-wrap: anywhere; }
+.case-client { margin: 0; font-size: var(--text-lead); color: var(--color-text); }
+
+/* ---------- Camadas ---------- */
+.case-layer { padding: var(--space-12) 0; }
+#resumo { padding-top: var(--space-4); }
+.case-layer__label { margin: 0; font-size: var(--text-2xs); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+.case-layer__head { display: grid; gap: var(--space-3); margin-bottom: var(--space-10); max-width: 760px; }
+.case-layer__head .ds-readtime { margin-left: var(--space-1); }
+.case-result-note { display: block; margin-top: var(--space-2); font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+#resumo .ds-case-summary { scroll-margin-top: 96px; }
+
+/* ---------- Diário: navegação lateral (desktop) / barra no topo (mobile) ---------- */
+.case-diary { min-width: 0; }
+.case-diary > .ds-decision:first-child { border-top: 0; padding-top: 0; }
+.case-body { margin: 0; max-width: 62ch; }
+.case-chart { margin-top: var(--space-4); min-width: 0; }
+.ds-decision .ds-compare { margin-top: var(--space-2); }
+
+.case-nav { display: grid; gap: var(--space-3); }
+.case-index { font-size: var(--text-sm); }
+.case-index summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; font-size: var(--text-2xs); color: var(--color-text-muted); list-style: none; }
+.case-index summary::-webkit-details-marker { display: none; }
+.case-index summary::after { content: "+"; margin-left: var(--space-2); font-family: var(--font-mono); }
+.case-index[open] summary::after { content: "−"; }
+.case-index ol { margin: 0; padding: 0; list-style: none; display: grid; }
+.case-index a { display: flex; gap: var(--space-2); align-items: baseline; min-height: 36px; padding: var(--space-1) 0; color: var(--color-text-muted); text-decoration: none; border-top: 1px solid var(--color-border); }
+.case-index a:hover { color: var(--color-heading); }
+.case-index .ds-mono { font-size: var(--text-2xs); color: var(--color-accent); }
+@media (min-width: 1024px) {
+  .case-nav { gap: var(--space-8); }
+  .case-index summary { pointer-events: none; }       /* no desktop o índice fica sempre aberto */
+  .case-index summary::after { display: none; }
+}
+@media (max-width: 1023px) {
+  .case-index ol { max-height: 50vh; overflow-y: auto; }
+}
+
+/* ---------- Artefatos ---------- */
+.case-artifacts { display: grid; gap: var(--space-10); }
+.case-tabs__list { padding: 0 var(--space-4); border-bottom: 1px solid var(--color-border); overflow-x: auto; }
+.case-tabs .ds-artifact__body > iframe { height: clamp(420px, 70vh, 720px); }
+.case-link__body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) var(--space-5); }
+.case-link__url { font-size: var(--text-h3); color: var(--color-heading); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+.case-pending-art { margin: var(--space-4); }
+
+/* ---------- Anterior / próximo ---------- */
+.case-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); padding-block: var(--space-12); }
+.case-pager__link { display: grid; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); text-decoration: none; color: inherit; transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard); min-width: 0; }
+.case-pager__link:hover { border-color: var(--color-border-strong); background: var(--color-surface-hover); }
+.case-pager__link .ds-mono { font-size: var(--text-2xs); color: var(--color-text-muted); }
+.case-pager__name { font-family: var(--font-serif); font-size: var(--text-h3); line-height: 1.1; color: var(--color-heading); overflow-wrap: anywhere; }
+.case-pager .is-next { text-align: right; }
+.case-pager .is-prev .ds-mono::before { content: "← "; }
+.case-pager .is-next .ds-mono::after { content: " →"; }
+@media (max-width: 479px) { .case-pager { grid-template-columns: 1fr; } .case-pager .is-next { text-align: left; } }

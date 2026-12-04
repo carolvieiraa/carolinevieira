@@ -1,198 +1,219 @@
-/* Currículo v2 nos 3 idiomas. Fonte: brief, Apêndice C (PT); EN e ES são tradução a revisar.
-   Mesmos fatos, números e papéis nas 3 versões. Para editar, altere a mesma chave em pt, en e es
-   e regenere os PDFs: node scripts/build-cv-pdf.mjs
-   Marcação mínima nos textos: **destaque** vira <strong>; [PENDENTE: …] vira o marcador visível. */
-
-export const LINKS = {
-  email: "ana-vieira@live.com",
-  phone: "+55 (19) 99992-8343",
-  phoneHref: "tel:+5519999928343",
-  linkedin: "https://www.linkedin.com/in/carolineevieiraaa/",
-  linkedinLabel: "linkedin.com/in/carolineevieiraaa",
-  portfolio: "https://carolvieiraa.github.io/carolinevieira/",
-  portfolioLabel: "carolvieiraa.github.io/carolinevieira",
-};
-
-export const PDF = { pt: "cv/Caroline-Vieira-CV-PT.pdf", en: "cv/Caroline-Vieira-CV-EN.pdf", es: "cv/Caroline-Vieira-CV-ES.pdf" };
-
-/* Foto só em PT e ES (decisão 7 do brief: sem foto no EN, norma nos EUA e no Reino Unido). */
-export const PHOTO = { pt: true, en: false, es: true };
-
-const HEADLINE = "Product Manager | AI & Data Products | Product Discovery & Strategy";
-const TOOLS = ["SQL", "Power BI", "Excel", "Jira", "Confluence", "Figma", "Miro", "Claude / ChatGPT"];
-
-export const CV = {
+/* Currículo em 3 idiomas (fonte: Curriculo_Executivo_Caroline_Vieira_Atualizado.docx).
+   Para editar, altere a mesma chave em pt, en e es. */
+window.CV = {
   pt: {
-    meta: { title: "Currículo — Caroline Vieira", description: "Currículo de Caroline Vieira, Product Manager em produtos de dados e IA: Product Discovery, dados e estratégia." },
-    ui: { skip: "Pular para o currículo", back: "Voltar ao portfólio", download: "Baixar PDF", print: "Imprimir", lang: "Idioma do currículo", pending: "PENDENTE" },
+    meta: { title: "Currículo — Caroline Vieira" },
+    ui: { back: "Voltar ao portfólio", download: "Baixar PDF", hint: "Na janela de impressão, escolha “Salvar como PDF”." },
     name: "Caroline Vieira",
-    headline: HEADLINE,
-    location: "Campinas, SP",
-    summary: {
-      title: "Resumo",
-      text: "Profissional de produto com 8 anos entre dados, experiência do cliente e estratégia, hoje em Product Discovery, Dados e IA. Na Performa IT, conduzo discovery de produtos digitais e AI Design Sprints para empresas como Pague Menos, Novo Nordisk e JLL: defino o problema, levanto evidência qualitativa e quantitativa, priorizo e defendo o roadmap com a diretoria. Como freelance, fui Product Manager do MVP do Digital Twin Shop (marketplace B2B americano). MBA em Big Data (ESPM). Busco posição de Product Manager em produtos de dados ou IA.",
+    headline: "Liderança de Projetos, Pesquisa e Estratégia de Produto | Business & Service Designer",
+    contact: {
+      title: "Contato",
+      location: "Campinas, São Paulo, Brasil",
+      note: "Aberta a oportunidades internacionais",
+      portfolio: "Portfólio"
+    },
+    languages: { title: "Idiomas", items: ["Português — Nativo", "Inglês — Avançado", "Espanhol — Intermediário"] },
+    expertise: {
+      title: "Áreas de expertise",
+      items: ["Business & Service Design", "Discovery & Pesquisa Estratégica", "Transformação Digital", "Product & Service Strategy", "CX / EX Design", "Gestão de Stakeholders & Facilitação Executiva", "Dados, Analytics & IA"]
+    },
+    objective: {
+      title: "Objetivo profissional",
+      text: "Assumo, dentro do mesmo cargo, diferentes níveis de liderança conforme a necessidade do projeto — gestão de projeto, research, analytics ou product management — para discovery e estratégia de produto em organizações complexas."
+    },
+    profile: {
+      title: "Perfil profissional",
+      text: "Assumo, dentro do mesmo cargo, diferentes frentes de liderança conforme a necessidade de cada projeto — de gestão de projeto a research, analytics e product management. Traduzo desafios ambíguos em estratégias acionáveis, soluções digitais e roadmaps de transformação para organizações complexas em saúde, varejo, real estate e indústria, incluindo iniciativas multi-país na América Latina com stakeholders seniores."
     },
     experience: {
-      title: "Experiência",
+      title: "Experiência profissional",
+      projectsTitle: "Projetos selecionados",
       jobs: [
         {
-          role: "Business & Service Designer", org: "Performa_IT", period: "Abr 2023 – Atual", place: "Campinas, Brasil",
+          org: "Performa_IT", role: "Business & Service Designer", period: "Outubro 2023 – Presente", place: "Campinas, Brasil",
           bullets: [
-            "Conduzi AI Design Sprints do kick-off à POC: casos de uso, priorização, AI Canvas, business case e teste com usuários reais em [PENDENTE: N] clientes, incluindo uma indústria de fertilizantes (motor de decisão de S&OP com IA, POC com **17 de 53 user stories atendidas**).",
-            "Identifiquei a causa raiz de **R$ 480 mil em perdas** no app da Pague Menos, cruzando 14 mil avaliações com 32 entrevistas; as funcionalidades priorizadas geraram **+18% de conversão e +27% de retenção** após o lançamento.",
-            "Estruturei a priorização geográfica de um programa nacional de diagnóstico para doença ultrarrara (Novo Nordisk): **5 diagnósticos confirmados contra meta de 3**.",
-            "Liderei research e discovery em múltiplos setores, incluindo reconhecimento público formal de uma Secretaria de Desenvolvimento Econômico (Projeto PIN).",
-            "Estruturei pesquisa multi-país (10 países da América Latina) para a JLL, sustentando o alinhamento da liderança regional.",
+            "Liderou gestão de projeto e discovery estratégico em iniciativas complexas de saúde e indústria, com entregas aprovadas por diretoria e resultados até 66% acima da meta.",
+            "Liderou research e discovery em múltiplos setores, incluindo reconhecimento público formal de uma Secretaria de Desenvolvimento Econômico pela clareza metodológica entregue.",
+            "Liderou analytics e storytelling executivo em larga escala, identificando causas raiz técnicas responsáveis por R$ 480 mil em perdas e sustentando a aprovação de roadmaps pelo Conselho.",
+            "Assumiu a condução de um workshop executivo com stakeholders C-level diante de um imprevisto da liderança sênior do projeto, tornando-se referência de contexto para os executivos durante a sessão.",
+            "Atuou em product management, estruturando pesquisa multi-país (10 países da América Latina) e um marketplace B2B, da visão de produto ao MVP."
           ],
+          projects: [
+            ["Pague Menos (Varejo)", "discovery e analytics em escala (14 mil avaliações, 32 entrevistas, benchmarking de 23 marcas); identificação de causa raiz de R$ 480 mil em perdas técnicas; dashboard adotado como referência interna pela operação do cliente."],
+            ["Novo Nordisk (Saúde)", "discovery para uma condição ultrarrara em escala nacional; 66% acima da meta de diagnósticos (5 vs. 3) e R$ 33 mil em receita adicional para a operação."],
+            ["JLL (Transformação LATAM)", "estruturou e operacionalizou pesquisa qualitativa e quantitativa em 10 países, produzindo a análise e o material executivo que sustentaram o alinhamento da liderança regional."],
+            ["Furacão Auto Peças (Indústria)", "discovery complexo em distribuidora tradicional com forte legado técnico; o trabalho resultou na contratação do projeto pelo cliente."],
+            ["PIN Educação e Talentos", "framework metodológico único para diagnóstico regional de talentos; reconhecimento público formal da Secretaria de Desenvolvimento Econômico."],
+            ["ALE Combustíveis (Estratégia de Produto Digital)", "discovery e business case para evolução do portal B2B, com benchmarking internacional; base que sustentou canais digitais responsáveis por mais de 60% dos pedidos do cliente."]
+          ]
         },
         {
-          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "[PENDENTE: período]", place: "Remoto, cliente nos EUA",
-          bullets: [
-            "Defini visão de produto, arquitetura da informação e MVP de um marketplace B2B de dados técnicos de engenharia; **MVP lançado em 2 meses**, com processo de RFQ e checkout via Stripe.",
-          ],
-        },
-        {
-          role: "Assistente de Negócios II · Analista de CRM", org: "Senac São Paulo", period: "Mar 2017 – Abr 2023", place: "Campinas, Brasil",
+          org: "Senac São Paulo", role: "Assistente de Negócios II · Analista de CRM", period: "Março 2017 – Abril 2023", place: "Campinas, Brasil",
           bullets: [
             "Desenhou jornada completa de experiência para um projeto de Empoderamento Feminino (multinacional) — NPS 8,5/10, com renovação contratual e aporte adicional de US$ 70 mil (Assistente de Negócios II, 2022–2023).",
             "Redesenhou jornadas de consumidores, com aumento de 50% na produtividade operacional (Analista de CRM, 2017–2022).",
-            "Gestão de CRM, experiência do cliente e iniciativas de relacionamento B2B/B2C em canais digitais, incluindo cross-sell, upsell e resolução de problemas complexos.",
+            "Gestão de CRM, experiência do cliente e iniciativas de relacionamento B2B/B2C em canais digitais, incluindo cross-sell, upsell e resolução de problemas complexos."
           ],
-        },
-      ],
+          projects: []
+        }
+      ]
     },
     education: {
       title: "Formação",
       items: [
-        ["AI Product Specialist — PM3", "em andamento"],
         ["MBA, Big Data Aplicado ao Marketing — ESPM", "2021–2024"],
         ["Produtos Digitais — Escola Korú", "2022–2023"],
         ["Data Analytics — Coderhouse", "2022"],
-        ["Graduação Tecnológica em Marketing — ESAMC", "2017–2020"],
-      ],
+        ["Graduação Tecnológica em Marketing — ESAMC", "2017–2020"]
+      ]
     },
-    expertise: { title: "Áreas de expertise", items: ["Product Discovery", "Dados & Métricas", "IA aplicada a produto", "Priorização & Roadmap", "Pesquisa com usuários", "Alinhamento executivo"] },
-    tools: { title: "Ferramentas", items: TOOLS.map(x => x === "Excel" ? "Excel avançado" : x) },
-    languages: { title: "Idiomas", items: ["Português — Nativo", "Inglês — Avançado", "Espanhol — Intermediário"] },
     certifications: {
       title: "Certificações",
-      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Formação em Liderança (Conquer)", "Gerência de Projetos: Gestão de Comunicação com Stakeholders", "Design Thinking (Alura)"],
-    },
+      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Formação em Liderança (Conquer)", "Gerência de Projetos: Gestão de Comunicação com Stakeholders", "Design Thinking (Alura)"]
+    }
   },
 
   en: {
-    meta: { title: "Resume — Caroline Vieira", description: "Resume of Caroline Vieira, Product Manager for data and AI products: Product Discovery, data and strategy." },
-    ui: { skip: "Skip to resume", back: "Back to portfolio", download: "Download PDF", print: "Print", lang: "Resume language", pending: "PENDING" },
+    meta: { title: "Resume — Caroline Vieira" },
+    ui: { back: "Back to portfolio", download: "Download PDF", hint: "In the print dialog, choose “Save as PDF”." },
     name: "Caroline Vieira",
-    headline: HEADLINE,
-    location: "Campinas, SP, Brazil",
-    summary: {
-      title: "Summary",
-      text: "Product professional with 8 years across data, customer experience and strategy, now in Product Discovery, Data and AI. At Performa IT, I lead digital product discovery and AI Design Sprints for companies such as Pague Menos, Novo Nordisk and JLL: I define the problem, gather qualitative and quantitative evidence, prioritize and defend the roadmap with senior leadership. As a freelancer, I was the Product Manager of the Digital Twin Shop MVP (a US B2B marketplace). MBA in Big Data (ESPM). Seeking a Product Manager role in data or AI products.",
+    headline: "Project Leadership, Research and Product Strategy | Business & Service Designer",
+    contact: {
+      title: "Contact",
+      location: "Campinas, São Paulo, Brazil",
+      note: "Open to international opportunities",
+      portfolio: "Portfolio"
+    },
+    languages: { title: "Languages", items: ["Portuguese — Native", "English — Advanced", "Spanish — Intermediate"] },
+    expertise: {
+      title: "Areas of expertise",
+      items: ["Business & Service Design", "Discovery & Strategic Research", "Digital Transformation", "Product & Service Strategy", "CX / EX Design", "Stakeholder Management & Executive Facilitation", "Data, Analytics & AI"]
+    },
+    objective: {
+      title: "Career objective",
+      text: "Within the same role, I take on different levels of leadership as each project requires — project management, research, analytics or product management — for discovery and product strategy in complex organizations."
+    },
+    profile: {
+      title: "Professional profile",
+      text: "Within the same role, I lead different fronts as each project requires — from project management to research, analytics and product management. I translate ambiguous challenges into actionable strategies, digital solutions and transformation roadmaps for complex organizations in healthcare, retail, real estate and industry, including multi-country initiatives across Latin America with senior stakeholders."
     },
     experience: {
-      title: "Experience",
+      title: "Professional experience",
+      projectsTitle: "Selected projects",
       jobs: [
         {
-          role: "Business & Service Designer", org: "Performa_IT", period: "Apr 2023 – Present", place: "Campinas, Brazil",
+          org: "Performa_IT", role: "Business & Service Designer", period: "October 2023 – Present", place: "Campinas, Brazil",
           bullets: [
-            "Led AI Design Sprints from kick-off to POC: use cases, prioritization, AI Canvas, business case and testing with real users for [PENDING: N] clients, including a fertilizer manufacturer (AI decision engine for S&OP, POC with **17 of 53 user stories met**).",
-            "Identified the root cause of **BRL 480k in losses** in the Pague Menos app by crossing 14k reviews with 32 interviews; the prioritized features drove **+18% conversion and +27% retention** after launch.",
-            "Structured the geographic prioritization of a national diagnosis program for an ultra-rare disease (Novo Nordisk): **5 confirmed diagnoses against a target of 3**.",
-            "Led research and discovery across multiple sectors, including formal public recognition from a State Economic Development Department (PIN Project).",
-            "Structured multi-country research (10 Latin American countries) for JLL, supporting regional leadership alignment.",
+            "Led project management and strategic discovery in complex healthcare and industrial initiatives, with deliverables approved by senior management and results up to 66% above target.",
+            "Led research and discovery across multiple sectors, including formal public recognition from a State Economic Development Department for the methodological clarity delivered.",
+            "Led large-scale analytics and executive storytelling, identifying technical root causes behind R$ 480K in losses and supporting Board approval of roadmaps.",
+            "Took over an executive workshop with C-level stakeholders after an unexpected absence of the project's senior leadership, becoming the executives' go-to reference for context during the session.",
+            "Worked in product management, structuring multi-country research (10 Latin American countries) and a B2B marketplace, from product vision to MVP."
           ],
+          projects: [
+            ["Pague Menos (Retail)", "discovery and analytics at scale (14K reviews, 32 interviews, benchmarking of 23 brands); root cause identified for R$ 480K in technical losses; dashboard adopted as an internal reference by the client's operations."],
+            ["Novo Nordisk (Healthcare)", "discovery for an ultra-rare condition on a national scale; 66% above the diagnosis target (5 vs. 3) and R$ 33K in additional revenue for the operation."],
+            ["JLL (LATAM Transformation)", "designed and ran qualitative and quantitative research across 10 countries, producing the analysis and executive materials that underpinned regional leadership alignment."],
+            ["Furacão Auto Peças (Industry)", "complex discovery at a traditional distributor with a strong technical legacy; the work led the client to contract the project."],
+            ["PIN Educação e Talentos", "a unique methodological framework for regional talent diagnosis; formal public recognition from the State Economic Development Department."],
+            ["ALE Combustíveis (Digital Product Strategy)", "discovery and business case for the evolution of the B2B portal, with international benchmarking; the foundation for digital channels that account for over 60% of the client's orders."]
+          ]
         },
         {
-          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "[PENDING: period]", place: "Remote, US client",
-          bullets: [
-            "Defined the product vision, information architecture and MVP of a B2B marketplace for engineering technical data; **MVP launched in 2 months**, with an RFQ process and Stripe checkout.",
-          ],
-        },
-        {
-          role: "Business Assistant II · CRM Analyst", org: "Senac São Paulo", period: "Mar 2017 – Apr 2023", place: "Campinas, Brazil",
+          org: "Senac São Paulo", role: "Business Assistant II · CRM Analyst", period: "March 2017 – April 2023", place: "Campinas, Brazil",
           bullets: [
             "Designed the end-to-end experience journey for a Women's Empowerment project (multinational) — NPS 8.5/10, with contract renewal and an additional US$ 70K investment (Business Assistant II, 2022–2023).",
             "Redesigned consumer journeys, increasing operational productivity by 50% (CRM Analyst, 2017–2022).",
-            "CRM management, customer experience and B2B/B2C relationship initiatives in digital channels, including cross-sell, upsell and complex problem resolution.",
+            "CRM management, customer experience and B2B/B2C relationship initiatives in digital channels, including cross-sell, upsell and complex problem resolution."
           ],
-        },
-      ],
+          projects: []
+        }
+      ]
     },
     education: {
       title: "Education",
       items: [
-        ["AI Product Specialist — PM3", "in progress"],
         ["MBA, Big Data Applied to Marketing — ESPM", "2021–2024"],
         ["Digital Products — Escola Korú", "2022–2023"],
         ["Data Analytics — Coderhouse", "2022"],
-        ["Associate Degree in Marketing — ESAMC", "2017–2020"],
-      ],
+        ["Associate Degree in Marketing — ESAMC", "2017–2020"]
+      ]
     },
-    expertise: { title: "Areas of expertise", items: ["Product Discovery", "Data & Metrics", "AI applied to product", "Prioritization & Roadmap", "User research", "Executive alignment"] },
-    tools: { title: "Tools", items: TOOLS.map(x => x === "Excel" ? "Advanced Excel" : x) },
-    languages: { title: "Languages", items: ["Portuguese — Native", "English — Advanced", "Spanish — Intermediate"] },
     certifications: {
       title: "Certifications",
-      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Leadership Program (Conquer)", "Project Management: Stakeholder Communication Management", "Design Thinking (Alura)"],
-    },
+      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Leadership Program (Conquer)", "Project Management: Stakeholder Communication Management", "Design Thinking (Alura)"]
+    }
   },
 
   es: {
-    meta: { title: "Currículum — Caroline Vieira", description: "Currículum de Caroline Vieira, Product Manager en productos de datos e IA: Product Discovery, datos y estrategia." },
-    ui: { skip: "Saltar al currículum", back: "Volver al portafolio", download: "Descargar PDF", print: "Imprimir", lang: "Idioma del currículum", pending: "PENDIENTE" },
+    meta: { title: "Currículum — Caroline Vieira" },
+    ui: { back: "Volver al portafolio", download: "Descargar PDF", hint: "En la ventana de impresión, elige “Guardar como PDF”." },
     name: "Caroline Vieira",
-    headline: HEADLINE,
-    location: "Campinas, SP, Brasil",
-    summary: {
-      title: "Resumen",
-      text: "Profesional de producto con 8 años entre datos, experiencia del cliente y estrategia, hoy en Product Discovery, Datos e IA. En Performa IT, conduzco discovery de productos digitales y AI Design Sprints para empresas como Pague Menos, Novo Nordisk y JLL: defino el problema, reúno evidencia cualitativa y cuantitativa, priorizo y defiendo el roadmap con la dirección. Como freelance, fui Product Manager del MVP de Digital Twin Shop (marketplace B2B estadounidense). MBA en Big Data (ESPM). Busco un puesto de Product Manager en productos de datos o IA.",
+    headline: "Liderazgo de Proyectos, Investigación y Estrategia de Producto | Business & Service Designer",
+    contact: {
+      title: "Contacto",
+      location: "Campinas, São Paulo, Brasil",
+      note: "Abierta a oportunidades internacionales",
+      portfolio: "Portafolio"
+    },
+    languages: { title: "Idiomas", items: ["Portugués — Nativo", "Inglés — Avanzado", "Español — Intermedio"] },
+    expertise: {
+      title: "Áreas de especialización",
+      items: ["Business & Service Design", "Discovery e Investigación Estratégica", "Transformación Digital", "Product & Service Strategy", "CX / EX Design", "Gestión de Stakeholders y Facilitación Ejecutiva", "Datos, Analytics e IA"]
+    },
+    objective: {
+      title: "Objetivo profesional",
+      text: "Dentro de un mismo cargo, asumo distintos niveles de liderazgo según lo que requiera el proyecto — gestión de proyectos, research, analytics o product management — para discovery y estrategia de producto en organizaciones complejas."
+    },
+    profile: {
+      title: "Perfil profesional",
+      text: "Dentro de un mismo cargo, lidero distintos frentes según lo que requiera cada proyecto — desde la gestión de proyectos hasta research, analytics y product management. Traduzco desafíos ambiguos en estrategias accionables, soluciones digitales y roadmaps de transformación para organizaciones complejas en salud, retail, real estate e industria, incluidas iniciativas multipaís en América Latina con stakeholders sénior."
     },
     experience: {
-      title: "Experiencia",
+      title: "Experiencia profesional",
+      projectsTitle: "Proyectos seleccionados",
       jobs: [
         {
-          role: "Business & Service Designer", org: "Performa_IT", period: "Abr 2023 – Actualidad", place: "Campinas, Brasil",
+          org: "Performa_IT", role: "Business & Service Designer", period: "Octubre 2023 – Presente", place: "Campinas, Brasil",
           bullets: [
-            "Conduje AI Design Sprints del kick-off a la POC: casos de uso, priorización, AI Canvas, business case y pruebas con usuarios reales en [PENDIENTE: N] clientes, incluida una industria de fertilizantes (motor de decisión de S&OP con IA, POC con **17 de 53 user stories atendidas**).",
-            "Identifiqué la causa raíz de **R$ 480 mil en pérdidas** en la app de Pague Menos, cruzando 14 mil reseñas con 32 entrevistas; las funcionalidades priorizadas generaron **+18% de conversión y +27% de retención** tras el lanzamiento.",
-            "Estructuré la priorización geográfica de un programa nacional de diagnóstico para una enfermedad ultrarrara (Novo Nordisk): **5 diagnósticos confirmados frente a una meta de 3**.",
-            "Lideré research y discovery en múltiples sectores, incluido un reconocimiento público formal de una Secretaría de Desarrollo Económico (Proyecto PIN).",
-            "Estructuré una investigación multipaís (10 países de América Latina) para JLL, que sustentó la alineación del liderazgo regional.",
+            "Lideró la gestión de proyectos y el discovery estratégico en iniciativas complejas de salud e industria, con entregas aprobadas por la dirección y resultados hasta un 66% por encima de la meta.",
+            "Lideró research y discovery en múltiples sectores, incluido un reconocimiento público formal de una Secretaría de Desarrollo Económico por la claridad metodológica entregada.",
+            "Lideró analytics y storytelling ejecutivo a gran escala, identificando causas raíz técnicas responsables de R$ 480 mil en pérdidas y respaldando la aprobación de roadmaps por el Consejo.",
+            "Asumió la conducción de un workshop ejecutivo con stakeholders C-level ante un imprevisto del liderazgo sénior del proyecto, convirtiéndose en la referencia de contexto para los ejecutivos durante la sesión.",
+            "Trabajó en product management, estructurando una investigación multipaís (10 países de América Latina) y un marketplace B2B, desde la visión de producto hasta el MVP."
           ],
+          projects: [
+            ["Pague Menos (Retail)", "discovery y analytics a escala (14 mil reseñas, 32 entrevistas, benchmarking de 23 marcas); identificación de la causa raíz de R$ 480 mil en pérdidas técnicas; dashboard adoptado como referencia interna por la operación del cliente."],
+            ["Novo Nordisk (Salud)", "discovery para una condición ultrarrara a escala nacional; 66% por encima de la meta de diagnósticos (5 vs. 3) y R$ 33 mil en ingresos adicionales para la operación."],
+            ["JLL (Transformación LATAM)", "estructuró y operó una investigación cualitativa y cuantitativa en 10 países, produciendo el análisis y el material ejecutivo que sustentaron la alineación del liderazgo regional."],
+            ["Furacão Auto Peças (Industria)", "discovery complejo en una distribuidora tradicional con un fuerte legado técnico; el trabajo resultó en la contratación del proyecto por parte del cliente."],
+            ["PIN Educação e Talentos", "framework metodológico único para el diagnóstico regional de talentos; reconocimiento público formal de la Secretaría de Desarrollo Económico."],
+            ["ALE Combustíveis (Estrategia de Producto Digital)", "discovery y business case para la evolución del portal B2B, con benchmarking internacional; base de los canales digitales responsables de más del 60% de los pedidos del cliente."]
+          ]
         },
         {
-          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "[PENDIENTE: período]", place: "Remoto, cliente en EE. UU.",
-          bullets: [
-            "Definí la visión de producto, la arquitectura de la información y el MVP de un marketplace B2B de datos técnicos de ingeniería; **MVP lanzado en 2 meses**, con proceso de RFQ y checkout con Stripe.",
-          ],
-        },
-        {
-          role: "Asistente de Negocios II · Analista de CRM", org: "Senac São Paulo", period: "Mar 2017 – Abr 2023", place: "Campinas, Brasil",
+          org: "Senac São Paulo", role: "Asistente de Negocios II · Analista de CRM", period: "Marzo 2017 – Abril 2023", place: "Campinas, Brasil",
           bullets: [
             "Diseñó el recorrido completo de experiencia para un proyecto de Empoderamiento Femenino (multinacional) — NPS 8,5/10, con renovación contractual y un aporte adicional de US$ 70 mil (Asistente de Negocios II, 2022–2023).",
             "Rediseñó recorridos de consumidores, con un aumento del 50% en la productividad operativa (Analista de CRM, 2017–2022).",
-            "Gestión de CRM, experiencia del cliente e iniciativas de relación B2B/B2C en canales digitales, incluidos cross-sell, upsell y resolución de problemas complejos.",
+            "Gestión de CRM, experiencia del cliente e iniciativas de relación B2B/B2C en canales digitales, incluidos cross-sell, upsell y resolución de problemas complejos."
           ],
-        },
-      ],
+          projects: []
+        }
+      ]
     },
     education: {
       title: "Formación",
       items: [
-        ["AI Product Specialist — PM3", "en curso"],
         ["MBA, Big Data Aplicado al Marketing — ESPM", "2021–2024"],
         ["Productos Digitales — Escola Korú", "2022–2023"],
         ["Data Analytics — Coderhouse", "2022"],
-        ["Tecnicatura Superior en Marketing — ESAMC", "2017–2020"],
-      ],
+        ["Tecnicatura Superior en Marketing — ESAMC", "2017–2020"]
+      ]
     },
-    expertise: { title: "Áreas de especialización", items: ["Product Discovery", "Datos y métricas", "IA aplicada a producto", "Priorización y roadmap", "Investigación con usuarios", "Alineación ejecutiva"] },
-    tools: { title: "Herramientas", items: TOOLS.map(x => x === "Excel" ? "Excel avanzado" : x) },
-    languages: { title: "Idiomas", items: ["Portugués — Nativo", "Inglés — Avanzado", "Español — Intermedio"] },
     certifications: {
       title: "Certificaciones",
-      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Formación en Liderazgo (Conquer)", "Gestión de Proyectos: Gestión de la Comunicación con Stakeholders", "Design Thinking (Alura)"],
-    },
-  },
+      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Formación en Liderazgo (Conquer)", "Gestión de Proyectos: Gestión de la Comunicación con Stakeholders", "Design Thinking (Alura)"]
+    }
+  }
 };

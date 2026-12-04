@@ -1,253 +1,195 @@
 /* ==========================================================
-   Design System · Caroline Vieira · tokens  (v1.0.0)
+   Design System — Caroline Vieira · tokens  (v0.1.0)
    Fonte da verdade dos valores. Componentes consomem só os
-   papéis semânticos (--color-*, --data-*, --chart-*, --text-*,
-   --space-*, --dur-*). Contraste validado por
-   scripts/check-contrast.mjs (rode após mudar qualquer cor).
+   tokens semânticos (--color-*, --text-*, --space-*...).
+   Rationale das escolhas: ../DESIGN.md
    ========================================================== */
 
-/* ---------- Fontes de reserva com métricas ajustadas ----------
-   Enquanto as fontes do Google Fonts carregam (display=swap), o texto aparece numa fonte
-   do sistema com a mesma largura e altura de linha da fonte final, então nada pula
-   quando ela chega (CLS). Fatores medidos no Chrome (largura de um parágrafo real e
-   ascendente/descendente), não estimados. */
-@font-face { font-family: "Inter Tight Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
-  size-adjust: 95.38%; ascent-override: 101.7%; descent-override: 25.16%; line-gap-override: 0%; }
-@font-face { font-family: "Instrument Serif Fallback"; src: local("Times New Roman"), local("Times");
-  size-adjust: 81.49%; ascent-override: 121.49%; descent-override: 38.04%; line-gap-override: 0%; }
-@font-face { font-family: "JetBrains Mono Fallback"; src: local("Courier New"), local("Courier");
-  size-adjust: 99.98%; ascent-override: 102.02%; descent-override: 30%; line-gap-override: 0%; }
-
 :root {
-  /* ---------- Primitivos: cor da marca ---------- */
-  --navy-950: #081627;
-  --navy-900: #0E243C;   /* base escura, títulos, território dos dados */
-  --navy-800: #14314F;   /* superfície elevada no tema navy */
-  --navy-700: #1E4266;
-  --paper-50: #F6F4F0;   /* fundo de leitura */
-  --card-0:   #FCFBF9;   /* cards sobre o papel */
-  --ink-700:  #4A5160;   /* texto corrido */
-  --muted-600:#636978;   /* secundário sobre papel (5,0:1) */
-  --muted-650:#5A6070;   /* secundário sobre rosé (5,0:1) */
-  --mist-300: #C3CAD4;   /* texto corrido sobre navy (9,5:1) */
-  --mist-400: #9AA6B6;   /* secundário sobre navy (6,4:1) */
-  --slate-500:#7D8BA0;   /* contorno de controle e contexto sobre navy (4,5:1) */
-  --stone-500:#8E877C;   /* contorno de controle e contexto sobre papel (3,2:1) */
-  --stone-600:#7A7266;   /* contorno de controle sobre rosé */
-  --gold-800: #7A552A;   /* acento sobre rosé (5,3:1) */
-  --gold-700: #8A6331;   /* acento sobre papel (4,9:1) */
-  --gold-300: #D9B77E;   /* acento sobre navy (8,3:1) */
-  --rose-300: #D8BEAF;   /* superfícies e destaques suaves */
-  --rose-100: #EFE4DC;   /* fundo de seção alternativa */
-  --line-200: #D9D4CC;   /* divisórias de 1 px */
-  --white:    #FFFFFF;
-
-  /* status (sempre com texto ou ícone junto) */
-  --green-700: #386843;  --green-300: #86C893;
-  --red-700:   #9E412A;  --red-300:   #E78F80;
-
-  /* ---------- Primitivos: dados ----------
-     Mesma família de matiz nos dois fundos, luminosidade invertida.
-     Ordem fixa: 1 azul · 2 ouro · 3 verde-água · 4 terracota · 5 ameixa.
-     Em cinza, cada par difere ≥ 7 pontos de L*.                    */
-  --dp-blue:  #023E6E;  --dn-blue:  #BCE2FD;
-  --dp-gold:  #AF791E;  --dn-gold:  #EDC071;
-  --dp-teal:  #0A6B67;  --dn-teal:  #58B5AA;
-  --dp-terra: #AF593B;  --dn-terra: #D37861;
-  --dp-plum:  #6C3D68;  --dn-plum:  #8D6FAF;
-  /* sequencial (azul), 1 = menor valor */
-  --sp-1: #D4E4F6; --sp-2: #9CBCDE; --sp-3: #6594C5; --sp-4: #396EA2; --sp-5: #154470;
-  --sn-1: #243E54; --sn-2: #3A6283; --sn-3: #588CB2; --sn-4: #80B7DE; --sn-5: #BBE2FD;
+  /* ---------- Primitivos: cor ---------- */
+  /* neutros quentes (fundo) */
+  --black-950: #0b0b0c;
+  --black-900: #141416;
+  --black-800: #191919;
+  /* creme (texto sobre escuro) */
+  --cream-50: #f3ece7;
+  --white: #ffffff;
+  /* areia */
+  --sand-100: #efe4dc;
+  --sand-300: #d8beaf;
+  --sand-400: #c4a493;
+  --sand-500: #9c7560; /* só decorativo ou texto ≥ 24px sobre claro (3,3:1) */
+  --sand-600: #7a5a48; /* texto de destaque sobre claro (≥ 4,5:1) — v0.1: novo */
+  --sand-700: #5a4a41;
+  --sand-800: #4a3d36;
+  /* pedra (texto secundário) */
+  --stone-400: #a39b95;
+  --stone-600: #5b5450;
+  /* azul-marinho (território dos cases) */
+  --navy-950: #07121f;
+  --navy-900: #0a1a2c;
+  --navy-800: #0e243c;
+  --navy-700: #12365a;
+  --navy-600: #003c64;
+  --navy-500: #1d5a8e;
+  /* status */
+  --green-300: #7fd49b;
+  --green-800: #17552e;
+  --coral-300: #e39a8c; /* v0.1: novo, a validar */
+  --coral-700: #a3402e; /* v0.1: novo, a validar */
 
   /* ---------- Tipografia ---------- */
-  --font-serif: "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", serif;          /* a voz: títulos */
-  --font-sans:  "Inter Tight", "Inter Tight Fallback", system-ui, -apple-system, "Segoe UI", sans-serif; /* texto e interface */
-  --font-mono:  "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "Cascadia Mono", Consolas, monospace; /* dados, tags, métodos */
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
 
-  --text-2xs: 11px;                           /* rótulo de eixo, nunca texto corrido */
-  --text-xs: 12px;                            /* tags mono, eyebrow */
-  --text-sm: 14px;                            /* UI */
-  --text-base: clamp(16px, 0.25vw + 15.2px, 17px);
-  --text-lead: clamp(19px, 0.9vw + 15.5px, 22px);
-  --text-h3: clamp(22px, 1.2vw + 17.5px, 28px);
-  --text-h2: clamp(32px, 2.6vw + 22px, 48px);
-  --text-display: clamp(44px, 4.4vw + 27px, 72px);
-  --text-hero: clamp(56px, 7.8vw + 26px, 104px);
+  --text-2xs: 11px;                          /* legendas mínimas, nunca texto corrido */
+  --text-xs: 12px;                           /* eyebrow, rótulos em caixa-alta */
+  --text-sm: 14px;                           /* UI: menu, botão pequeno, chips */
+  --text-md: 15px;                           /* UI: botão, rótulos de campo */
+  --text-base: 17px;                         /* texto corrido */
+  --text-lead: clamp(19px, 1.7vw, 23px);     /* parágrafo de abertura */
+  --text-h3: clamp(24px, 2.6vw, 34px);
+  --text-h2: clamp(32px, 3.6vw, 52px);
+  --text-display: clamp(38px, 5.6vw, 76px);  /* título de seção */
+  --text-hero: clamp(64px, 11vw, 168px);     /* nome no hero */
 
   --leading-tight: 1.02;
-  --leading-snug: 1.18;
+  --leading-snug: 1.2;
   --leading-normal: 1.6;
-  --tracking-display: -0.02em;   /* serifada aguenta pouco aperto */
-  --tracking-snug: -0.01em;
-  --tracking-mono: 0.08em;       /* tags mono em caixa-alta */
+
+  --tracking-display: -0.035em;
+  --tracking-snug: -0.02em;
+  --tracking-normal: 0;
+  --tracking-label: 0.18em;  /* rótulos em caixa-alta */
+  --tracking-wide: 0.24em;
+
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --num: tabular-nums;           /* números sempre tabulares */
+  --weight-bold: 700;
 
-  /* ---------- Espaço (múltiplos de 4) ---------- */
-  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
-  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
-  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
-  --space-section: clamp(72px, 9vw, 144px);
-  --gutter: clamp(20px, 4vw, 48px);
+  /* ---------- Espaço e layout ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-section: clamp(96px, 13vw, 168px);
+  --gutter: clamp(16px, 4vw, 48px);
   --container: 1240px;
-  --measure: 64ch;
+  --measure: 62ch;           /* largura máxima de texto corrido */
 
   /* ---------- Forma ---------- */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-pill: 999px;
+  --radius-sm: 6px;          /* retrato, folha do currículo */
+  --radius-md: 14px;
+  --radius-lg: 22px;         /* cards */
+  --radius-xl: 30px;         /* painéis, telas de celular */
+  --radius-section: clamp(28px, 4vw, 56px);
+  --radius-pill: 999px;      /* botões, chips, segmentado */
+  --radius-round: 50%;
+
   --border-width: 1px;
   --focus-width: 2px;
   --focus-offset: 3px;
-  --shadow-float: 0 24px 48px -24px rgba(8, 22, 39, .28);  /* só modal e tooltip */
-  --tap: 44px;                   /* alvo mínimo de toque */
+
+  --shadow-card: 0 30px 60px -30px rgba(60, 40, 30, .35);
+  --shadow-float: 0 40px 80px -30px rgba(0, 0, 0, .8);
 
   /* ---------- Movimento ---------- */
-  --dur-instant: 120ms;
-  --dur-fast: 200ms;
-  --dur-base: 360ms;
-  --dur-slow: 640ms;
-  --dur-data: 1100ms;
-  --ease-standard: cubic-bezier(.2, 0, 0, 1);
-  --ease-emphasized: cubic-bezier(.3, 0, 0, 1);
-  --ease-exit: cubic-bezier(.4, 0, 1, 1);
-  --stagger: 70ms;
-  --reveal-distance: 12px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.25, 1);
+  --duration-fast: 250ms;    /* cor, hover */
+  --duration-base: 500ms;    /* cards, abas */
+  --duration-slow: 900ms;    /* entrada de conteúdo */
+  --duration-reveal: 1000ms; /* revelação no scroll */
 
   /* ---------- Camadas ---------- */
-  --z-sticky: 50;
   --z-nav: 100;
   --z-overlay: 150;
-  --z-tooltip: 180;
   --z-toast: 200;
 }
 
 /* ==========================================================
-   Papéis semânticos por tema
-   paper = padrão, leitura
-   navy  = território dos dados (artefatos, dashboards, camada 1)
-   rose  = destaques de seção
+   Semânticos por tema
+   dark  = padrão do portfólio (preto)
+   light = superfícies areia (seções de habilidades, currículo)
+   navy  = território dos cases e dos dados
    ========================================================== */
 :root,
-[data-theme="paper"] {
-  --color-bg: var(--paper-50);
-  --color-bg-raised: var(--card-0);
-  --color-surface: rgba(14, 36, 60, .04);
-  --color-surface-hover: rgba(14, 36, 60, .07);
-  --color-heading: var(--navy-900);
-  --color-text: var(--ink-700);
-  --color-text-muted: var(--muted-600);
-  --color-accent: var(--gold-700);
-  --color-border: var(--line-200);
-  --color-border-strong: var(--stone-500);
-  --color-action-bg: var(--navy-900);
-  --color-action-fg: var(--paper-50);
-  --color-action-bg-hover: var(--navy-700);
-  --color-focus: var(--navy-900);
-  --color-success: var(--green-700);
-  --color-danger: var(--red-700);
-  --color-selection-bg: var(--navy-900);
-  --color-selection-fg: var(--paper-50);
+[data-theme="dark"] {
+  --color-bg: var(--black-950);
+  --color-bg-raised: var(--black-900);
+  --color-surface: rgba(243, 236, 231, .06);
+  --color-surface-hover: rgba(243, 236, 231, .1);
+  --color-text: var(--cream-50);
+  --color-text-muted: var(--stone-400);
+  --color-text-accent: var(--sand-300);
+  --color-border: rgba(243, 236, 231, .12);        /* divisória decorativa */
+  --color-border-strong: rgba(243, 236, 231, .45); /* contorno de controle (≥ 3:1) */
+  --color-action-bg: var(--sand-300);
+  --color-action-fg: var(--black-800);
+  --color-action-bg-hover: var(--cream-50);
+  --color-focus: var(--sand-300);
+  --color-success: var(--green-300);
+  --color-danger: var(--coral-300);
+  --color-selection-bg: var(--sand-300);
+  --color-selection-fg: var(--black-800);
+  color-scheme: dark;
+}
 
-  --data-1: var(--dp-blue);
-  --data-2: var(--dp-gold);
-  --data-3: var(--dp-teal);
-  --data-4: var(--dp-terra);
-  --data-5: var(--dp-plum);
-  --data-focus: var(--dp-blue);       /* a série protagonista */
-  --data-context: var(--stone-500);   /* o resto, em cinza */
-  --data-soft: rgba(2, 62, 110, .14); /* área, faixa de confiança */
-  --seq-1: var(--sp-1); --seq-2: var(--sp-2); --seq-3: var(--sp-3); --seq-4: var(--sp-4); --seq-5: var(--sp-5);
-  --chart-grid: var(--line-200);
-  --chart-axis: var(--stone-500);
-  --chart-label: var(--muted-600);
-  --chart-goal: var(--navy-900);
+[data-theme="light"] {
+  --color-bg: var(--sand-100);
+  --color-bg-raised: var(--white);
+  --color-surface: rgba(25, 25, 25, .04);
+  --color-surface-hover: rgba(25, 25, 25, .07);
+  --color-text: var(--black-800);
+  --color-text-muted: var(--stone-600);
+  --color-text-accent: var(--sand-600);
+  --color-border: rgba(25, 25, 25, .14);
+  --color-border-strong: #857a73;
+  --color-action-bg: var(--black-800);
+  --color-action-fg: var(--cream-50);
+  --color-action-bg-hover: var(--sand-800);
+  --color-focus: var(--sand-800);
+  --color-success: var(--green-800);
+  --color-danger: var(--coral-700);
+  --color-selection-bg: var(--black-800);
+  --color-selection-fg: var(--cream-50);
   color-scheme: light;
 }
 
 [data-theme="navy"] {
-  --color-bg: var(--navy-900);
-  --color-bg-raised: var(--navy-800);
-  --color-surface: rgba(246, 244, 240, .05);
-  --color-surface-hover: rgba(246, 244, 240, .09);
-  --color-heading: var(--paper-50);
-  --color-text: var(--mist-300);
-  --color-text-muted: var(--mist-400);
-  --color-accent: var(--gold-300);
-  --color-border: rgba(246, 244, 240, .14);
-  --color-border-strong: var(--slate-500);
-  --color-action-bg: var(--gold-300);
-  --color-action-fg: var(--navy-900);
-  --color-action-bg-hover: var(--paper-50);
-  --color-focus: var(--gold-300);
+  --color-bg: var(--navy-800);
+  --color-bg-raised: var(--navy-900);
+  --color-surface: rgba(243, 236, 231, .06);
+  --color-surface-hover: rgba(243, 236, 231, .1);
+  --color-text: var(--cream-50);
+  --color-text-muted: var(--stone-400);
+  --color-text-accent: var(--sand-300);
+  --color-border: rgba(243, 236, 231, .14);
+  --color-border-strong: rgba(243, 236, 231, .5);
+  --color-action-bg: var(--sand-300);
+  --color-action-fg: var(--black-800);
+  --color-action-bg-hover: var(--cream-50);
+  --color-focus: var(--sand-300);
   --color-success: var(--green-300);
-  --color-danger: var(--red-300);
-  --color-selection-bg: var(--gold-300);
-  --color-selection-fg: var(--navy-900);
-
-  --data-1: var(--dn-blue);
-  --data-2: var(--dn-gold);
-  --data-3: var(--dn-teal);
-  --data-4: var(--dn-terra);
-  --data-5: var(--dn-plum);
-  --data-focus: var(--dn-blue);
-  --data-context: var(--slate-500);
-  --data-soft: rgba(188, 226, 253, .14);
-  --seq-1: var(--sn-1); --seq-2: var(--sn-2); --seq-3: var(--sn-3); --seq-4: var(--sn-4); --seq-5: var(--sn-5);
-  --chart-grid: rgba(246, 244, 240, .12);
-  --chart-axis: var(--slate-500);
-  --chart-label: var(--mist-400);
-  --chart-goal: var(--gold-300);
+  --color-danger: var(--coral-300);
+  --color-selection-bg: var(--sand-300);
+  --color-selection-fg: var(--black-800);
   color-scheme: dark;
 }
 
-[data-theme="rose"] {
-  --color-bg: var(--rose-100);
-  --color-bg-raised: var(--card-0);
-  --color-surface: rgba(14, 36, 60, .05);
-  --color-surface-hover: rgba(14, 36, 60, .08);
-  --color-heading: var(--navy-900);
-  --color-text: var(--ink-700);
-  --color-text-muted: var(--muted-650);
-  --color-accent: var(--gold-800);
-  --color-border: rgba(14, 36, 60, .14);
-  --color-border-strong: var(--stone-600);
-  --color-action-bg: var(--navy-900);
-  --color-action-fg: var(--paper-50);
-  --color-action-bg-hover: var(--navy-700);
-  --color-focus: var(--navy-900);
-  --color-success: var(--green-700);
-  --color-danger: var(--red-700);
-  --color-selection-bg: var(--navy-900);
-  --color-selection-fg: var(--paper-50);
-
-  --data-1: var(--dp-blue);
-  --data-2: var(--dp-gold);
-  --data-3: var(--dp-teal);
-  --data-4: var(--dp-terra);
-  --data-5: var(--dp-plum);
-  --data-focus: var(--dp-blue);
-  --data-context: var(--stone-600);
-  --data-soft: rgba(2, 62, 110, .12);
-  --seq-1: var(--sp-1); --seq-2: var(--sp-2); --seq-3: var(--sp-3); --seq-4: var(--sp-4); --seq-5: var(--sp-5);
-  --chart-grid: rgba(14, 36, 60, .14);
-  --chart-axis: var(--stone-600);
-  --chart-label: var(--muted-650);
-  --chart-goal: var(--navy-900);
-  color-scheme: light;
-}
-
-/* Movimento reduzido: troca deslocamento por estado final.
-   As durações não vão a zero, para um fade curto continuar possível. */
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --dur-base: 1ms;
-    --dur-slow: 1ms;
-    --dur-data: 1ms;
-    --stagger: 0ms;
-    --reveal-distance: 0px;
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+    --duration-reveal: 1ms;
   }
 }

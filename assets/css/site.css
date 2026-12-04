@@ -111,3 +111,8 @@
 .footer-top { color: var(--color-text-muted); text-decoration: none; }
 .footer-top:hover { color: var(--color-heading); }
 @media (pointer: coarse) { .footer-langs button { min-height: var(--tap); } }
+
+/* toque: links de rodapé e de contato com alvo de 44 px (o DS cuida de botões, menu e fio do raciocínio) */
+@media (pointer: coarse) {
+  .footer-col .ds-link, .footer-top, .contact li .ds-link { display: inline-flex; align-items: center; min-height: var(--tap); }
+}

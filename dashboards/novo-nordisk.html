@@ -20,7 +20,9 @@
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- fontes sem bloquear a renderização: o texto nasce na reserva com métricas ajustadas (tokens.css) e troca sem pular -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="../design-system/tokens.css">
   <link rel="stylesheet" href="../design-system/components.css">
   <link rel="stylesheet" href="../design-system/motion.css">
@@ -30,6 +32,25 @@
   <link rel="stylesheet" href="../assets/css/case.css">
   <link rel="stylesheet" href="../design-system/dashboard.css">
   <link rel="stylesheet" href="../assets/css/dashboard-page.css">
+  <link rel="modulepreload" href="../assets/js/dashboard.js">
+  <link rel="modulepreload" href="../design-system/ds.js">
+  <link rel="modulepreload" href="../assets/js/charts/index.js">
+  <link rel="modulepreload" href="../assets/js/charts/bigNumber.js">
+  <link rel="modulepreload" href="../assets/js/charts/core.js">
+  <link rel="modulepreload" href="../assets/js/charts/goalBullet.js">
+  <link rel="modulepreload" href="../assets/js/charts/stackedProgress.js">
+  <link rel="modulepreload" href="../assets/js/charts/compareBars.js">
+  <link rel="modulepreload" href="../assets/js/charts/evidenceStrip.js">
+  <link rel="modulepreload" href="../assets/js/charts/horizonRoadmap.js">
+  <link rel="modulepreload" href="../assets/js/charts/flowDiagram.js">
+  <link rel="modulepreload" href="../assets/js/charts/diagram.js">
+  <link rel="modulepreload" href="../assets/js/charts/erDiagram.js">
+  <link rel="modulepreload" href="../assets/js/charts/reasoningThread.js">
+  <link rel="modulepreload" href="../assets/js/charts/sparkline.js">
+  <link rel="modulepreload" href="../assets/js/i18n.js">
+  <link rel="modulepreload" href="../assets/js/lang.js">
+  <link rel="modulepreload" href="../assets/js/dashboards/novo-nordisk.js">
+  <link rel="modulepreload" href="../assets/js/cases/_text.js">
   <script type="module">import { mountDashboard } from "../assets/js/dashboard.js"; mountDashboard("novo-nordisk");</script>
 </head>
 <body class="ds" data-theme="paper">

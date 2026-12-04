@@ -20,13 +20,21 @@
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- fontes sem bloquear a renderização: o texto nasce na reserva com métricas ajustadas (tokens.css) e troca sem pular -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
   <link rel="preload" as="image" href="assets/img/caroline.jpg">
   <link rel="stylesheet" href="design-system/tokens.css">
   <link rel="stylesheet" href="design-system/components.css">
   <link rel="stylesheet" href="design-system/motion.css">
   <link rel="stylesheet" href="design-system/charts.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="modulepreload" href="assets/js/home.js">
+  <link rel="modulepreload" href="design-system/ds.js">
+  <link rel="modulepreload" href="assets/js/charts/bigNumber.js">
+  <link rel="modulepreload" href="assets/js/charts/core.js">
+  <link rel="modulepreload" href="assets/js/i18n.js">
+  <link rel="modulepreload" href="assets/js/lang.js">
   <script type="module" src="assets/js/home.js"></script>
 </head>
 <body class="ds" data-theme="paper">

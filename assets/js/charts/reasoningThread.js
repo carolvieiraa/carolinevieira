@@ -48,6 +48,9 @@ export function reasoningThread(container, spec, lang = "pt") {
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
   addEventListener("scroll", onScroll, { passive: true });
-  update();
+  // estado inicial sem medir (topo da página = 1º passo), para não pintar a barra e mudá-la depois (CLS);
+  // a medição real vai para o próximo quadro: medir logo após montar a página forçaria um layout síncrono
+  set(0);
+  onScroll();
   return list;
 }

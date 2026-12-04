@@ -72,3 +72,10 @@
   .ds-artifact--live .ds-artifact__loading { display: none; }   /* no celular o iframe não carrega */
 }
 .case-dash-mobile p { margin: 0; color: var(--color-heading); font-family: var(--font-serif); font-size: var(--text-h3); line-height: 1.15; }
+
+/* Enquanto o JS não monta o case/dashboard, o main só tem o hero da casca:
+   reserva a altura da tela para o rodapé não subir e ser empurrado depois (CLS). */
+#conteudo:has(> .case-hero:only-child) { min-height: 100vh; }
+
+/* toque: índice do diário com alvo de 44 px */
+@media (pointer: coarse) { .case-index a { display: flex; align-items: center; min-height: var(--tap); } }

@@ -6,6 +6,8 @@
 
 /* ---------- Base ---------- */
 .ds, .ds *, .ds *::before, .ds *::after { box-sizing: border-box; }
+/* `hidden` sempre esconde: um display de componente (flex, grid) não pode vencê-lo */
+.ds [hidden] { display: none !important; }
 .ds {
   margin: 0; background: var(--color-bg); color: var(--color-text);
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-normal);
@@ -467,4 +469,14 @@ html:has(.ds-modal[open]) { overflow: hidden; }
     transition: transform var(--dur-instant) linear, opacity var(--dur-fast);
   }
   [data-magnetic] { transform: translate3d(var(--mx, 0), var(--my, 0), 0); transition: transform var(--dur-base) var(--ease-standard); }
+}
+
+/* ---------- Toque: alvo mínimo de 44 px (--tap) em ponteiro grosso ----------
+   Na tela com mouse os tamanhos compactos continuam; no toque, nada interativo fica abaixo de 44 px de altura.
+   Links dentro de parágrafo ficam de fora (exceção "inline" da WCAG 2.5.8). */
+@media (pointer: coarse) {
+  .ds-btn { min-width: var(--tap); }
+  .ds-btn--sm { min-height: var(--tap); }
+  .ds-nav__brand { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .ds-thread a { min-height: var(--tap); }
 }

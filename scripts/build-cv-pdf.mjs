@@ -4,36 +4,16 @@
    Rode de novo sempre que assets/js/cv-data.js (ou o layout do currículo) mudar, e commite os PDFs.
    Usa o Chrome (ou o Edge) instalado na máquina via playwright-core: nada de navegador baixado.
    Precisa de internet só para as fontes do Google Fonts, que ficam embutidas no PDF. */
-import { createServer } from "node:http";
-import { readFile, mkdir, writeFile } from "node:fs/promises";
-import { extname, join, normalize, resolve, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { chromium } from "playwright-core";
+import { ROOT, serve, launchBrowser } from "./static-server.mjs";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "cv");
 const LANGS = { pt: "PT", en: "EN", es: "ES" };
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".json": "application/json", ".pdf": "application/pdf" };
+const { base, close } = await serve();
 
-/* servidor estático mínimo: módulos ES não carregam via file:// */
-const server = createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([/\\])+/, "");
-  const file = join(ROOT, path || "index.html");
-  if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
-  try { res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" }).end(await readFile(file)); }
-  catch { res.writeHead(404).end(); }
-});
-await new Promise(r => server.listen(0, "127.0.0.1", r));
-const base = `http://127.0.0.1:${server.address().port}`;
-
-async function launch() {
-  for (const channel of ["chrome", "msedge"]) {
-    try { return await chromium.launch({ channel }); } catch { /* tenta o próximo */ }
-  }
-  throw new Error("Nem Chrome nem Edge encontrados. Instale um dos dois ou ajuste o canal em scripts/build-cv-pdf.mjs.");
-}
-
-const browser = await launch();
+const browser = await launchBrowser(chromium);
 await mkdir(OUT, { recursive: true });
 let failed = false;
 try {
@@ -41,7 +21,12 @@ try {
     const page = await browser.newPage();
     await page.goto(`${base}/cv.html?lang=${lang}`, { waitUntil: "networkidle" });
     await page.waitForSelector("html[data-cv-ready]");
-    await page.evaluate(() => document.fonts.ready);
+    /* as fontes entram sem bloquear a página: espera a folha do Google Fonts e carrega cada face usada no PDF */
+    await page.waitForFunction(() => [...document.styleSheets].some(s => s.href?.includes("fonts.googleapis.com")));
+    await page.evaluate(async () => {
+      await Promise.all(["400 10pt 'Inter Tight'", "500 10pt 'Inter Tight'", "600 10pt 'Inter Tight'", "10pt 'Instrument Serif'", "italic 10pt 'Instrument Serif'", "400 10pt 'JetBrains Mono'", "500 10pt 'JetBrains Mono'"].map(f => document.fonts.load(f)));
+      await document.fonts.ready;
+    });
     await page.emulateMedia({ media: "print" });
     const pdf = await page.pdf({ format: "A4", preferCSSPageSize: true, printBackground: true, tagged: true, outline: false });
     const file = join(OUT, `Caroline-Vieira-CV-${suffix}.pdf`);
@@ -54,6 +39,6 @@ try {
   }
 } finally {
   await browser.close();
-  server.close();
+  await close();
 }
 process.exit(failed ? 1 : 0);

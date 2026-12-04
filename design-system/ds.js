@@ -112,7 +112,11 @@ export function slider(root = document) {
     };
     const go = d => vp.scrollTo({ left: (idx() + d) * vp.clientWidth, behavior: reduced() ? "auto" : "smooth" });
     prev?.addEventListener("click", () => go(-1)); next?.addEventListener("click", () => go(1));
-    vp.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+    // preventDefault: com scroll-snap, a seta nativa já pula um slide, e somada ao go() pulava dois
+    vp.addEventListener("keydown", e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); go(d); }
+    });
     vp.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
     update();
   });
@@ -133,6 +137,22 @@ function modal(root) {
   root.querySelectorAll("dialog.ds-modal").forEach(dlg => {
     dlg.querySelectorAll("[data-modal-close]").forEach(b => b.addEventListener("click", () => dlg.close()));
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  });
+  frameEscape();
+}
+
+/* Esc dentro de um iframe (ex.: dashboard embutido no modal) vai para o documento do iframe,
+   não para o <dialog> da página que o contém. A página embutida avisa a de fora, e a de fora
+   fecha o modal aberto. Só entre páginas do mesmo site (mesma origem). */
+let frameEscapeOn = false;
+function frameEscape() {
+  if (frameEscapeOn) return; frameEscapeOn = true;
+  if (window.parent !== window) {
+    addEventListener("keydown", e => { if (e.key === "Escape") window.parent.postMessage({ ds: "close-modal" }, location.origin); });
+  }
+  addEventListener("message", e => {
+    if (e.origin !== location.origin || e.data?.ds !== "close-modal") return;
+    document.querySelector("dialog.ds-modal[open]")?.close();
   });
 }
 

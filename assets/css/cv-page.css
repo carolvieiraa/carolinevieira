@@ -15,6 +15,8 @@
 .cv-edu small.ds-cv-date { display: inline; font-size: 11px; }
 .cv-tools-title { margin-top: var(--space-3) !important; }
 .ds-cv .ds-pending { font-size: inherit; }
+/* contatos: alvo de toque de 24 px na tela (WCAG 2.5.8); a impressão volta ao tamanho do texto */
+@media screen { .ds-cv__contact a { display: inline-block; padding-block: 5px; } }
 .cv-job__meta { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-1); font-size: 12px; color: var(--stone-500); }
 
 @media (max-width: 479px) {

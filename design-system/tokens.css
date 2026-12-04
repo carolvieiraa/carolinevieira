@@ -6,6 +6,18 @@
    scripts/check-contrast.mjs (rode após mudar qualquer cor).
    ========================================================== */
 
+/* ---------- Fontes de reserva com métricas ajustadas ----------
+   Enquanto as fontes do Google Fonts carregam (display=swap), o texto aparece numa fonte
+   do sistema com a mesma largura e altura de linha da fonte final, então nada pula
+   quando ela chega (CLS). Fatores medidos no Chrome (largura de um parágrafo real e
+   ascendente/descendente), não estimados. */
+@font-face { font-family: "Inter Tight Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 95.38%; ascent-override: 101.7%; descent-override: 25.16%; line-gap-override: 0%; }
+@font-face { font-family: "Instrument Serif Fallback"; src: local("Times New Roman"), local("Times");
+  size-adjust: 81.49%; ascent-override: 121.49%; descent-override: 38.04%; line-gap-override: 0%; }
+@font-face { font-family: "JetBrains Mono Fallback"; src: local("Courier New"), local("Courier");
+  size-adjust: 99.98%; ascent-override: 102.02%; descent-override: 30%; line-gap-override: 0%; }
+
 :root {
   /* ---------- Primitivos: cor da marca ---------- */
   --navy-950: #081627;
@@ -48,9 +60,9 @@
   --sn-1: #243E54; --sn-2: #3A6283; --sn-3: #588CB2; --sn-4: #80B7DE; --sn-5: #BBE2FD;
 
   /* ---------- Tipografia ---------- */
-  --font-serif: "Instrument Serif", "Times New Roman", serif;          /* a voz: títulos */
-  --font-sans:  "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif; /* texto e interface */
-  --font-mono:  "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; /* dados, tags, métodos */
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", serif;          /* a voz: títulos */
+  --font-sans:  "Inter Tight", "Inter Tight Fallback", system-ui, -apple-system, "Segoe UI", sans-serif; /* texto e interface */
+  --font-mono:  "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "Cascadia Mono", Consolas, monospace; /* dados, tags, métodos */
 
   --text-2xs: 11px;                           /* rótulo de eixo, nunca texto corrido */
   --text-xs: 12px;                            /* tags mono, eyebrow */

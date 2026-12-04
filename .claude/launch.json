@@ -4,7 +4,7 @@
     {
       "name": "portfolio",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["C:\\Users\\anacs\\OneDrive\\Desktop\\portfolio\\.claude\\serve.js", "5173"],
+      "runtimeArgs": ["C:\\Users\\anacs\\OneDrive\\Desktop\\portfolio\\.claude\\serve.cjs", "5173"],
       "port": 5173
     }
   ]

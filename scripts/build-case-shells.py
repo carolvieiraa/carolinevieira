@@ -3,6 +3,8 @@
 hreflang, Open Graph), o menu e o rodapé; o conteúdo é montado por
 assets/js/case.js ou assets/js/dashboard.js.
 Uso: python scripts/build-case-shells.py  (rode de novo se mudar o modelo)."""
+import posixpath
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,7 +65,9 @@ TEMPLATE = """<!DOCTYPE html>
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- fontes sem bloquear a renderização: o texto nasce na reserva com métricas ajustadas (tokens.css) e troca sem pular -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="../design-system/tokens.css">
   <link rel="stylesheet" href="../design-system/components.css">
   <link rel="stylesheet" href="../design-system/motion.css">
@@ -71,6 +75,7 @@ TEMPLATE = """<!DOCTYPE html>
   <link rel="stylesheet" href="../design-system/diagrams.css">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/case.css">{css}
+{preload}
   <script type="module">import {{ {mount} }} from "../assets/js/{module}.js"; {mount}("{slug}");</script>
 </head>
 <body class="ds" data-theme="paper">
@@ -146,7 +151,26 @@ TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
+IMPORT = re.compile(r"""(?:import|export)[^"';]*?from\s*["'](\.[^"']+)["']""")
+
+def graph(entry, seen=None):
+    """Módulos que `entry` importa estaticamente (recursivo), em ordem de descoberta."""
+    seen = seen if seen is not None else []
+    if entry in seen:
+        return seen
+    seen.append(entry)
+    for rel in IMPORT.findall((ROOT / entry).read_text(encoding="utf-8")):
+        graph(posixpath.normpath(posixpath.join(posixpath.dirname(entry), rel)), seen)
+    return seen
+
+def preload(module, data):
+    """modulepreload do grafo inteiro (inclusive os dados do case, que entram por import dinâmico):
+    o navegador busca tudo em paralelo em vez de descobrir nível a nível."""
+    mods = graph(f"assets/js/{module}.js") + graph(data)
+    return "\n".join(f'  <link rel="modulepreload" href="../{m}">' for m in dict.fromkeys(mods))
+
 def write(folder, slug, name, title, desc, **kw):
+    kw["preload"] = preload(kw["module"], f"assets/js/{folder}/{slug}.js")
     out = ROOT / folder / f"{slug}.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(TEMPLATE.format(folder=folder, slug=slug, name=name, title=title, desc=desc, base=BASE, **kw), encoding="utf-8")

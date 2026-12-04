@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "cv:pdf": "node scripts/build-cv-pdf.mjs",
-    "shells": "python scripts/build-case-shells.py"
+    "shells": "python scripts/build-case-shells.py",
+    "audit": "node scripts/audit.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.7.0",
     "playwright-core": "^1.49.0"
   }
 }

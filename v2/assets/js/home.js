@@ -135,7 +135,7 @@ function renderTestimonials() {
 
 /* ---------- Logos (uma vez; não dependem do idioma) ---------- */
 function renderLogos() {
-  const one = LOGOS.map(([f, n]) => `<img src="assets/img/logos/${f}.png" alt="${esc(n)}" height="28" loading="lazy" decoding="async">`).join("");
+  const one = LOGOS.map(([f, n, w, h]) => `<img src="assets/img/logos/${f}.png" alt="${esc(n)}" width="${w}" height="${h}" loading="lazy" decoding="async">`).join("");
   $("#logos-track").innerHTML = one + one.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
 }
 

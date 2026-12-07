@@ -38,7 +38,9 @@
 .logos { padding: var(--space-8) 0 var(--space-12); }
 .logos__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); }
 .logos__title { margin: 0; font-size: var(--text-2xs); font-weight: var(--weight-regular); color: var(--color-text-muted); }
-.ds-marquee img { height: 28px; width: auto; filter: grayscale(1); opacity: .75; }
+.ds-marquee__track { align-items: center; }
+/* todas as marcas viram a mesma silhueta escura, qualquer que seja a cor do arquivo; largura e altura vêm de LOGOS (área visual parecida) */
+.ds-marquee img { flex: none; filter: brightness(0); opacity: .6; }
 .ds-marquee:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-sm); }
 
 /* ---------- 01 · Impacto: dentro do topo escuro, ver .hero__impact no fim do arquivo ---------- */

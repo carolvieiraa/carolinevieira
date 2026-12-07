@@ -24,9 +24,15 @@ export const CASES = [
   { slug: "novo-nordisk", n: "04", name: "Novo Nordisk", preview: "goal" },
 ];
 
+/* [arquivo, nome, largura, altura exibidas]: tamanhos calculados para dar a cada marca área visual parecida */
 export const LOGOS = [
-  ["digital-twin-shop", "Digital Twin Shop"], ["senac", "Senac"], ["novo-nordisk", "Novo Nordisk"], ["pague-menos", "Pague Menos"],
-  ["jll", "JLL"], ["ale", "ALE"], ["gpa", "GPA"],
+  ["digital-twin-shop", "Digital Twin Shop", 150, 17],
+  ["senac", "Senac", 59, 32],
+  ["novo-nordisk", "Novo Nordisk", 49, 36],
+  ["pague-menos", "Pague Menos", 81, 24],
+  ["jll", "JLL", 67, 29],
+  ["ale", "ALE", 79, 24],
+  ["gpa", "GPA", 62, 31],
 ];
 
 const caseHref = slug => `cases/${slug}.html`;

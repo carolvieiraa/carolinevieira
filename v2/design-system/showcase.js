@@ -266,7 +266,7 @@ function renderSwatches() {
 
 function renderLogos() {
   const logos = [["senac", "Senac"], ["novo-nordisk", "Novo Nordisk"], ["pague-menos", "Pague Menos"], ["jll", "JLL"], ["ale", "ALE"], ["gpa", "GPA"]];
-  const one = logos.map(([f, n]) => `<img src="../assets/img/logos/${f}.png" alt="${n}" height="28" style="height:28px;width:auto;filter:grayscale(1);opacity:.8">`).join("");
+  const one = logos.map(([f, n]) => `<img src="../assets/img/logos/${f}.png" alt="${n}" height="28" style="height:28px;width:auto;filter:brightness(0);opacity:.6">`).join("");
   $("#logos").innerHTML = one + one.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
 }
 

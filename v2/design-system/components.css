@@ -365,6 +365,38 @@ a.ds-stat .ds-stat__source::after { content: " →"; }
 .ds-decision__parts dd { margin: 0; }
 .ds-decision__tradeoff { padding: var(--space-4) var(--space-5); border-left: 2px solid var(--color-accent); background: var(--color-surface); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
 .ds-decision__tradeoff dt::before { content: "⇄ "; }
+/* ---------- Seção que abre e fecha (<details class="ds-disclosure">) ----------
+   Resumo sempre visível (rótulo + título + ícone); o corpo só aparece ao abrir.
+   Links internos e o botão [data-disclosure-all] são tratados em ds.js. */
+.ds-disclosure { border-top: 1px solid var(--color-border); scroll-margin-top: 96px; }
+.ds-disclosure:last-of-type { border-bottom: 1px solid var(--color-border); }
+.ds-disclosure > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); align-items: center; min-height: var(--tap); padding: var(--space-6) 0; }
+.ds-disclosure > summary::-webkit-details-marker { display: none; }
+.ds-disclosure > summary > :not(.ds-disclosure__icon) { grid-column: 1; margin: 0; }
+.ds-disclosure__icon { grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--color-border-strong); border-radius: 50%; font-family: var(--font-mono); font-size: var(--text-lead); line-height: 1; color: var(--color-heading); transition: transform var(--dur-base) var(--ease-emphasized), background-color var(--dur-fast) var(--ease-standard); }
+.ds-disclosure > summary:hover .ds-disclosure__icon { background: var(--color-surface-hover); }
+.ds-disclosure[open] > summary .ds-disclosure__icon { transform: rotate(45deg); }
+.ds-disclosure__body { display: grid; gap: var(--space-5); padding-bottom: var(--space-10); }
+.ds-disclosure[open] > .ds-disclosure__body { animation: ds-disclosure-in var(--dur-base) var(--ease-emphasized); }
+@keyframes ds-disclosure-in { from { opacity: 0; transform: translateY(-6px); } }
+/* o diário de decisões usa a mesma seção: título menor, sem o espaçamento de seção aberta */
+.ds-decision.ds-disclosure { display: block; padding: 0; }
+.ds-disclosure .ds-decision__q { font-size: var(--text-h3); max-width: none; }
+
+/* ---------- Abertura do case (resumo visual, no topo escuro) ---------- */
+.ds-case-opener { display: grid; gap: var(--space-8) var(--space-10); }
+.ds-case-opener__facts { display: grid; gap: var(--space-6); margin: 0; }
+.ds-case-opener__facts > div { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+.ds-case-opener dt { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-accent); }
+.ds-case-opener dd { margin: 0; color: var(--color-heading); line-height: 1.45; }
+.ds-case-opener__impact { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 2px solid var(--color-accent); }
+.ds-case-opener__impact-value { margin: 0; font-family: var(--font-serif); font-size: var(--text-h2); line-height: 1.05; color: var(--color-heading); font-variant-numeric: var(--num); }
+.ds-case-opener__impact small { font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+@media (min-width: 900px) {
+  .ds-case-opener { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .ds-case-opener__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column: 1 / -1; grid-row: 2; }
+}
+
 .ds-role { display: inline-flex; gap: var(--space-2); align-items: baseline; font-size: var(--text-sm); }
 .ds-role b { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-mono); text-transform: uppercase; font-weight: var(--weight-medium); color: var(--color-heading); padding: 1px 6px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); }
 
@@ -443,7 +475,7 @@ a.ds-stat .ds-stat__source::after { content: " →"; }
 
 /* ---------- ds-modal: tela cheia (usa <dialog>) ---------- */
 .ds-modal { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-bg); color: var(--color-text); }
-.ds-modal::backdrop { background: rgba(8, 22, 39, .6); }
+.ds-modal::backdrop { background: var(--scrim); }
 .ds-modal[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: ds-fade-up var(--dur-base) var(--ease-emphasized); }
 .ds-modal__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) var(--gutter); border-bottom: 1px solid var(--color-border); min-height: 56px; }
 .ds-modal__body { overflow: auto; }

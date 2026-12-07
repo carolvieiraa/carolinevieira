@@ -72,7 +72,7 @@
 
   <main id="conteudo">
     <!-- ================= 01 · Hero ================= -->
-    <section class="hero" id="topo">
+    <section class="hero" id="topo" data-theme="navy" data-hero-dark>
       <div class="ds-container hero__grid">
         <div class="hero__text">
           <p class="hero__role ds-mono" data-i18n="hero.role">Product Manager · AI &amp; Data</p>
@@ -89,6 +89,11 @@
           <figcaption data-i18n="hero.location">Campinas, Brasil · aberta a vagas remotas</figcaption>
         </figure>
       </div>
+      <!-- Impacto: os números ficam no primeiro scroll, dentro do topo escuro -->
+      <div class="ds-container hero__impact" id="impacto" role="region" aria-labelledby="impacto-title">
+        <h2 class="ds-eyebrow hero__impact-title" id="impacto-title"><b>01</b> <span data-i18n="impact.eyebrow">Impacto</span> <span class="hero__impact-lead" data-i18n="impact.lead">Cada número leva ao case de onde ele vem.</span></h2>
+        <div class="ds-stats" id="impact-list"></div>
+      </div>
     </section>
 
     <!-- ================= 02 · Logos ================= -->
@@ -96,23 +101,10 @@
       <div class="ds-container">
         <div class="logos__head">
           <h2 class="logos__title ds-mono" id="logos-title" data-i18n="logos.title">Produtos e operações em que atuei</h2>
-          <span class="ds-pending" data-pending="logos.pending"></span>
         </div>
         <div class="ds-marquee" tabindex="0" data-i18n-aria="logos.title" aria-label="Produtos e operações em que atuei">
           <div class="ds-marquee__track" id="logos-track"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= 03 · Impacto (navy: território dos dados) ================= -->
-    <section class="ds-section band" id="impacto" data-theme="navy" aria-labelledby="impacto-title">
-      <div class="ds-container">
-        <header class="home-head" data-reveal>
-          <p class="ds-eyebrow"><b>01</b> <span data-i18n="impact.eyebrow">Impacto</span></p>
-          <h2 class="ds-display" id="impacto-title" data-i18n-html="impact.title">Resultados que vão <em>além da entrega</em>.</h2>
-          <p class="home-head__lead" data-i18n="impact.lead">Cada número leva ao case de onde ele vem.</p>
-        </header>
-        <div class="ds-stats" id="impact-list"></div>
       </div>
     </section>
 

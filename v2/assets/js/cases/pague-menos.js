@@ -1,6 +1,6 @@
 /* Case 02 · Pague Menos. Fontes: brief (Apêndice B) e site atual (i18n.js da v1).
    EN e ES: tradução fiel ao PT, a revisar. */
-import { L, P, SRC_PENDING, DIFF_PENDING } from "./_text.js";
+import { L } from "./_text.js";
 
 const SRC = L("Case Pague Menos", "Pague Menos case", "Caso Pague Menos");
 
@@ -25,15 +25,18 @@ export default {
       "App de una de las mayores cadenas de farmacias de Brasil, con calificación en caída y señales dispersas de insatisfacción."),
     question: L("Consertar bugs ou redesenhar a proposta de valor?", "Fix bugs, or redesign the value proposition?", "¿Corregir bugs o rediseñar la propuesta de valor?"),
     decision: L("Estabilizar antes de lançar funcionalidades novas.", "Stabilize before launching new features.", "Estabilizar antes de lanzar funcionalidades nuevas."),
-    result: L("+18% de conversão e +27% de retenção", "+18% conversion and +27% retention", "+18% de conversión y +27% de retención"),
-    resultNote: L("Medidos após o lançamento das funcionalidades priorizadas.", "Measured after the prioritized features launched.", "Medidos tras el lanzamiento de las funcionalidades priorizadas."),
+    result: L("R$ 480 mil em perdas diagnosticadas e mitigadas", "BRL 480k in losses diagnosed and mitigated", "R$ 480 mil en pérdidas diagnosticadas y mitigadas"),
+    resultNote: L(
+      "6 horas acumuladas de inoperância nas APIs de produto. A estabilização foi para o primeiro horizonte do roadmap, com 41.580 horas planejadas.",
+      "6 cumulative hours of downtime in the product APIs. Stabilization went into the roadmap's first horizon, with 41,580 hours planned.",
+      "6 horas acumuladas de inactividad en las APIs de producto. La estabilización pasó al primer horizonte del roadmap, con 41.580 horas planificadas."),
   },
 
   thread: {
     problem: L("Avaliação do app em queda", "App rating dropping", "Calificación de la app en caída"),
     hypothesis: L("Problema de propósito, não de performance", "A purpose problem, not a performance one", "Problema de propósito, no de rendimiento"),
     decision: L("Estabilizar antes de lançar", "Stabilize before launching", "Estabilizar antes de lanzar"),
-    result: L("+18% conversão · +27% retenção", "+18% conversion · +27% retention", "+18% conversión · +27% retención"),
+    result: L("R$ 480 mil diagnosticados e mitigados", "BRL 480k diagnosed and mitigated", "R$ 480 mil diagnosticados y mitigados"),
   },
 
   diary: {
@@ -83,9 +86,9 @@ export default {
       title: L("A perda tinha causa raiz técnica.", "The losses had a technical root cause.", "La pérdida tenía una causa raíz técnica."),
       parts: [
         { dt: L("O que descobri", "What I found", "Qué descubrí"), dd: L(
-          "A causa raiz técnica (falhas de API) de R$ 480 mil em perdas foi identificada e priorizada.",
-          "The technical root cause (API failures) of BRL 480k in losses was identified and prioritized.",
-          "Se identificó y priorizó la causa raíz técnica (fallas de API) de R$ 480 mil en pérdidas.") },
+          "6 horas acumuladas de inoperância nas APIs de produto causaram R$ 480 mil em perdas. A causa raiz técnica foi diagnosticada e priorizada.",
+          "6 cumulative hours of downtime in the product APIs caused BRL 480k in losses. The technical root cause was diagnosed and prioritized.",
+          "6 horas acumuladas de inactividad en las APIs de producto causaron R$ 480 mil en pérdidas. Se diagnosticó y priorizó la causa raíz técnica.") },
       ],
       compare: [
         { dim: L("Enquadramento do problema", "Problem framing", "Encuadre del problema"),
@@ -100,8 +103,15 @@ export default {
           "Priorizar a estabilização (causa raiz técnica de R$ 480 mil em perdas) antes de funcionalidades novas, com roadmap em 3 horizontes (Agora / Próximo / Depois) conectado a OKRs de conversão e retenção.",
           "Prioritize stabilization (the technical root cause of BRL 480k in losses) before new features, with a 3-horizon roadmap (Now / Next / Later) tied to conversion and retention OKRs.",
           "Priorizar la estabilización (causa raíz técnica de R$ 480 mil en pérdidas) antes de funcionalidades nuevas, con un roadmap en 3 horizontes (Ahora / Siguiente / Después) conectado a OKRs de conversión y retención.") },
+        { dt: L("Capacidade", "Capacity", "Capacidad"), dd: L(
+          "41.580 horas planejadas para o primeiro horizonte (ondas 1 a 9), entre back-end, mobile, VTEX, QA, UX/UI, tech lead e arquitetura.",
+          "41,580 hours planned for the first horizon (waves 1 to 9), across back end, mobile, VTEX, QA, UX/UI, tech lead and architecture.",
+          "41.580 horas planificadas para el primer horizonte (olas 1 a 9), entre back-end, mobile, VTEX, QA, UX/UI, tech lead y arquitectura.") },
       ],
-      tradeoff: P("do que se abriu mão ao estabilizar primeiro", "what was given up by stabilizing first", "a qué se renunció al estabilizar primero"),
+      tradeoff: L(
+        "Assistentes de IA de saúde mais complexos e personalizações visuais avançadas foram para o segundo e o terceiro horizontes, para a engenharia focar na estabilidade do back-end e das APIs.",
+        "More complex AI health assistants and advanced visual personalization moved to the second and third horizons, so engineering could focus on back-end and API stability.",
+        "Los asistentes de IA de salud más complejos y las personalizaciones visuales avanzadas pasaron al segundo y tercer horizonte, para que ingeniería se enfocara en la estabilidad del back-end y de las APIs."),
       chart: { type: "horizonRoadmap", spec: {
         kicker: L("Pague Menos · roadmap", "Pague Menos · roadmap", "Pague Menos · roadmap"),
         title: L("Estabilizar primeiro, depois evoluir a proposta de valor", "Stabilize first, then evolve the value proposition", "Estabilizar primero, luego evolucionar la propuesta de valor"),
@@ -114,26 +124,22 @@ export default {
       } },
     },
     result: {
-      title: L("+18% de conversão, +27% de retenção.", "+18% conversion, +27% retention.", "+18% de conversión, +27% de retención."),
+      title: L("R$ 480 mil em perdas, diagnosticadas e mitigadas.", "BRL 480k in losses, diagnosed and mitigated.", "R$ 480 mil en pérdidas, diagnosticadas y mitigadas."),
       parts: [
         { dt: L("Resultado", "Result", "Resultado"), dd: L(
-          "+18% de conversão e +27% de retenção após o lançamento das funcionalidades priorizadas. O dashboard foi adotado como referência interna pela operação do cliente.",
-          "+18% conversion and +27% retention after the prioritized features launched. The dashboard was adopted as an internal reference by the client's operations.",
-          "+18% de conversión y +27% de retención tras el lanzamiento de las funcionalidades priorizadas. El dashboard fue adoptado como referencia interna por la operación del cliente.") },
-        { dt: L("Fonte da métrica", "Metric source", "Fuente de la métrica"), dd: SRC_PENDING },
+          "A causa das perdas foi diagnosticada e mitigada, e a estabilização entrou no primeiro horizonte do roadmap, com 41.580 horas planejadas. O dashboard foi adotado como referência interna pela operação do cliente.",
+          "The cause of the losses was diagnosed and mitigated, and stabilization went into the roadmap's first horizon, with 41,580 hours planned. The dashboard was adopted as an internal reference by the client's operations.",
+          "La causa de las pérdidas fue diagnosticada y mitigada, y la estabilización entró en el primer horizonte del roadmap, con 41.580 horas planificadas. El dashboard fue adoptado como referencia interna por la operación del cliente.") },
+        { dt: L("Metas projetadas", "Projected targets", "Metas proyectadas"), dd: L(
+          "+18% de conversão e +27% de retenção são metas projetadas, não resultados medidos. Vêm de relatórios de mercado (Deloitte e IQVIA, 2024) e de OKRs definidos com a diretoria, como elevar a conversão de 10% para 13%.",
+          "+18% conversion and +27% retention are projected targets, not measured results. They come from market reports (Deloitte and IQVIA, 2024) and from OKRs set with the leadership, such as raising conversion from 10% to 13%.",
+          "+18% de conversión y +27% de retención son metas proyectadas, no resultados medidos. Vienen de informes de mercado (Deloitte e IQVIA, 2024) y de OKRs definidos con la dirección, como elevar la conversión del 10% al 13%.") },
       ],
-      chart: { type: "compareBars", spec: {
-        kicker: L("Pague Menos · após o lançamento", "Pague Menos · after launch", "Pague Menos · tras el lanzamiento"),
-        title: L("Retenção subiu 27% e conversão, 18%, após lançar o que foi priorizado", "Retention rose 27% and conversion 18% after launching the prioritized features", "La retención subió 27% y la conversión 18% tras lanzar lo priorizado"),
-        items: [
-          { label: L("Retenção", "Retention", "Retención"), value: 27 },
-          { label: L("Conversão", "Conversion", "Conversión"), value: 18 },
-        ],
-        format: { sign: true, suffix: "%" }, max: 32,
-        source: SRC, note: L("[PENDENTE: fonte e contexto da medição]", "[PENDING: measurement source and context]", "[PENDIENTE: fuente y contexto de la medición]"),
-      } },
     },
-    different: { body: DIFF_PENDING },
+    different: { body: L(
+      "Teria exigido a auditoria da telemetria das APIs logo no kickoff, para acelerar a aprovação do primeiro horizonte.",
+      "I would have required the API telemetry audit right at kickoff, to speed up approval of the first horizon.",
+      "Habría exigido la auditoría de la telemetría de las APIs desde el kickoff, para acelerar la aprobación del primer horizonte.") },
   },
 
   artifacts: [

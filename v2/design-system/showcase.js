@@ -27,8 +27,8 @@ const SPECS = {
     source: SRC.nn,
   },
   compare: {
-    kicker: { pt: "Pague Menos · após o lançamento", en: "Pague Menos · after launch", es: "Pague Menos · tras el lanzamiento" },
-    title: { pt: "Retenção subiu 27% e conversão, 18%, após lançar o que foi priorizado", en: "Retention rose 27% and conversion 18% after launching the prioritized features", es: "La retención subió 27% y la conversión 18% tras lanzar lo priorizado" },
+    kicker: { pt: "Pague Menos · metas projetadas (não medidas)", en: "Pague Menos · projected targets (not measured)", es: "Pague Menos · metas proyectadas (no medidas)" },
+    title: { pt: "Metas de retenção e conversão definidas com a diretoria", en: "Retention and conversion targets set with the leadership", es: "Metas de retención y conversión definidas con la dirección" },
     items: [
       { label: { pt: "Retenção", en: "Retention", es: "Retención" }, value: 27 },
       { label: { pt: "Conversão", en: "Conversion", es: "Conversión" }, value: 18 },
@@ -158,12 +158,12 @@ const THREAD = [
   { key: "problem", label: { pt: "Problema", en: "Problem", es: "Problema" }, text: { pt: "Avaliação do app em queda", en: "App rating dropping", es: "Calificación de la app en caída" }, target: "#d1" },
   { key: "hypothesis", label: { pt: "Hipótese", en: "Hypothesis", es: "Hipótesis" }, text: { pt: "Problema de propósito, não de performance", en: "A purpose problem, not a performance one", es: "Problema de propósito, no de rendimiento" }, target: "#d2" },
   { key: "decision", label: { pt: "Decisão", en: "Decision", es: "Decisión" }, text: { pt: "Estabilizar antes de lançar", en: "Stabilize before launching", es: "Estabilizar antes de lanzar" }, target: "#d3" },
-  { key: "result", label: { pt: "Resultado", en: "Result", es: "Resultado" }, text: { pt: "+18% conversão · +27% retenção", en: "+18% conversion · +27% retention", es: "+18% conversión · +27% retención" }, target: "#d4" },
+  { key: "result", label: { pt: "Resultado", en: "Result", es: "Resultado" }, text: { pt: "R$ 480 mil diagnosticados e mitigados", en: "BRL 480k diagnosed and mitigated", es: "R$ 480 mil diagnosticados y mitigados" }, target: "#d4" },
 ];
 
 const CASES = [
   { n: "01", name: "Digital Twin Shop", tags: ["Product management", "MVP", "Marketplace B2B"], q: "[PENDENTE: pergunta-chave]", prev: "flow" },
-  { n: "02", name: "Pague Menos", tags: ["Customer analytics", "Product discovery", "Product strategy"], q: "Consertar bugs ou redesenhar a proposta de valor?", prev: "bars" },
+  { n: "02", name: "Pague Menos", tags: ["Customer analytics", "Product discovery", "Product strategy"], q: "Consertar bugs ou redesenhar a proposta de valor?", prev: "horizons" },
   { n: "03", name: "AI Sprint · S&OP", tags: ["AI product discovery", "S&OP", "POC"], q: "[PENDENTE: pergunta-chave]", prev: "stack" },
   { n: "04", name: "Novo Nordisk", tags: ["Data-driven strategy", "Research", "Healthcare"], q: "O gargalo era o acesso ao tratamento ou o diagnóstico?", prev: "goal" },
 ];
@@ -239,7 +239,7 @@ function renderDash(period = $("#dash .ds-filter[aria-pressed='true']").value) {
 function renderCaseIndex() {
   const prev = {
     flow: `<svg viewBox="0 0 220 138"><g fill="none" stroke="#7D8BA0"><rect x="14" y="54" width="40" height="28" rx="4"/><rect x="66" y="54" width="40" height="28" rx="4"/><rect x="118" y="90" width="40" height="28" rx="4"/><rect x="170" y="54" width="40" height="28" rx="4" stroke-dasharray="3 3"/></g><path d="M54 68H66M106 68h6v36h6M158 104h6V68h6" stroke="#BCE2FD" stroke-width="2" fill="none"/></svg>`,
-    bars: `<svg viewBox="0 0 220 138"><rect x="20" y="40" width="160" height="16" rx="2" fill="#BCE2FD"/><rect x="20" y="80" width="107" height="16" rx="2" fill="#BCE2FD"/><text x="186" y="53" fill="#F6F4F0" font-size="12" font-family="monospace">+27%</text><text x="133" y="93" fill="#F6F4F0" font-size="12" font-family="monospace">+18%</text></svg>`,
+    horizons: `<svg viewBox="0 0 220 138"><rect x="16" y="38" width="86" height="18" rx="2" fill="#BCE2FD"/><rect x="62" y="64" width="90" height="18" rx="2" fill="none" stroke="#7D8BA0"/><rect x="118" y="90" width="86" height="18" rx="2" fill="none" stroke="#7D8BA0" stroke-dasharray="3 3"/><text x="20" y="51" fill="#0E243C" font-size="11" font-weight="600" font-family="monospace">H1</text><text x="66" y="77" fill="#C3CAD4" font-size="11" font-family="monospace">H2</text><text x="122" y="103" fill="#C3CAD4" font-size="11" font-family="monospace">H3</text></svg>`,
     stack: `<svg viewBox="0 0 220 138"><rect x="16" y="56" width="60" height="26" fill="#BCE2FD"/><rect x="77" y="56" width="28" height="26" fill="#EDC071"/><rect x="106" y="56" width="98" height="26" fill="none" stroke="#7D8BA0" stroke-dasharray="3 3"/><text x="16" y="104" fill="#C3CAD4" font-size="11" font-family="monospace">17 · 8 · 28 / 53</text></svg>`,
     goal: `<svg viewBox="0 0 220 138"><rect x="16" y="58" width="188" height="22" fill="rgba(246,244,240,.09)"/><rect x="16" y="58" width="156" height="22" fill="#BCE2FD"/><line x1="110" x2="110" y1="48" y2="88" stroke="#D9B77E" stroke-width="2"/><text x="110" y="42" fill="#D9B77E" font-size="11" text-anchor="middle" font-family="monospace">meta 3</text><text x="162" y="74" fill="#0E243C" font-size="13" font-weight="600" text-anchor="end" font-family="sans-serif">5</text></svg>`,
   };

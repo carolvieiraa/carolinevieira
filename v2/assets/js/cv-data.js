@@ -30,7 +30,7 @@ export const CV = {
     location: "Campinas, SP",
     summary: {
       title: "Resumo",
-      text: "Profissional de produto com 8 anos entre dados, experiência do cliente e estratégia, hoje em Product Discovery, Dados e IA. Na Performa IT, conduzo discovery de produtos digitais e AI Design Sprints para empresas como Pague Menos, Novo Nordisk e JLL: defino o problema, levanto evidência qualitativa e quantitativa, priorizo e defendo o roadmap com a diretoria. Como freelance, fui Product Manager do MVP do Digital Twin Shop (marketplace B2B americano). MBA em Big Data (ESPM). Busco posição de Product Manager em produtos de dados ou IA.",
+      text: "Profissional de produto com 8 anos entre dados, experiência do cliente e estratégia, hoje em Product Discovery, Dados e IA. Na Performa IT, conduzo discovery de produtos digitais e AI Design Sprints para empresas como Pague Menos, Novo Nordisk e JLL: defino o problema, levanto evidência qualitativa e quantitativa, priorizo e defendo o roadmap com a diretoria. MBA em Big Data (ESPM). Busco posição de Product Manager em produtos de dados ou IA.",
     },
     experience: {
       title: "Experiência",
@@ -38,15 +38,16 @@ export const CV = {
         {
           role: "Business & Service Designer", org: "Performa_IT", period: "Abr 2023 – Atual", place: "Campinas, Brasil",
           bullets: [
-            "Conduzi AI Design Sprints do kick-off à POC: casos de uso, priorização, AI Canvas, business case e teste com usuários reais em [PENDENTE: N] clientes, incluindo uma indústria de fertilizantes (motor de decisão de S&OP com IA, POC com **17 de 53 user stories atendidas**).",
-            "Identifiquei a causa raiz de **R$ 480 mil em perdas** no app da Pague Menos, cruzando 14 mil avaliações com 32 entrevistas; as funcionalidades priorizadas geraram **+18% de conversão e +27% de retenção** após o lançamento.",
-            "Estruturei a priorização geográfica de um programa nacional de diagnóstico para doença ultrarrara (Novo Nordisk): **5 diagnósticos confirmados contra meta de 3**.",
-            "Liderei research e discovery em múltiplos setores, incluindo reconhecimento público formal de uma Secretaria de Desenvolvimento Econômico (Projeto PIN).",
+            "Conduzi estratégia e discovery para mais de 8 clientes, com AI Design Sprints do kick-off à POC (indústria de fertilizantes: motor de decisão de S&OP com IA, POC com **17 de 53 user stories atendidas**).",
+            "Pague Menos: diagnostiquei **R$ 480 mil em perdas** (6 h de APIs fora do ar) cruzando 14 mil avaliações e 32 entrevistas, e planejei 41.580 h para o primeiro horizonte do roadmap.",
+            "Novo Nordisk: priorização geográfica de um programa de diagnóstico de doença ultrarrara, com **5 diagnósticos contra meta de 3 (+66%)**; e maturidade analítica (3P1T) em 18 unidades de negócio.",
+            "Discovery do SAV da Furacão Auto Peças (15 processos, 58 dores): **upsell de R$ 403 mil** para refazer o ERP. Na Ale, o redesign B2B levou a **+60% em pedidos digitais**.",
+            "Projeto PIN: metodologia de diagnóstico de talentos com comitês do Senac, com elogio público formal da Secretaria de Desenvolvimento Econômico.",
             "Estruturei pesquisa multi-país (10 países da América Latina) para a JLL, sustentando o alinhamento da liderança regional.",
           ],
         },
         {
-          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "[PENDENTE: período]", place: "Remoto, cliente nos EUA",
+          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "Out 2025 – Dez 2025", place: "Remoto, cliente nos EUA",
           bullets: [
             "Defini visão de produto, arquitetura da informação e MVP de um marketplace B2B de dados técnicos de engenharia; **MVP lançado em 2 meses**, com processo de RFQ e checkout via Stripe.",
           ],
@@ -76,7 +77,7 @@ export const CV = {
     languages: { title: "Idiomas", items: ["Português — Nativo", "Inglês — Avançado", "Espanhol — Intermediário"] },
     certifications: {
       title: "Certificações",
-      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Formação em Liderança (Conquer)", "Gerência de Projetos: Gestão de Comunicação com Stakeholders", "Design Thinking (Alura)"],
+      items: ["Claude Certified Associate – Foundations (Anthropic, 2026)", "AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Formação em Liderança (Conquer)", "Gerência de Projetos: Gestão de Comunicação com Stakeholders", "Design Thinking (Alura)"],
     },
   },
 
@@ -96,15 +97,16 @@ export const CV = {
         {
           role: "Business & Service Designer", org: "Performa_IT", period: "Apr 2023 – Present", place: "Campinas, Brazil",
           bullets: [
-            "Led AI Design Sprints from kick-off to POC: use cases, prioritization, AI Canvas, business case and testing with real users for [PENDING: N] clients, including a fertilizer manufacturer (AI decision engine for S&OP, POC with **17 of 53 user stories met**).",
-            "Identified the root cause of **BRL 480k in losses** in the Pague Menos app by crossing 14k reviews with 32 interviews; the prioritized features drove **+18% conversion and +27% retention** after launch.",
-            "Structured the geographic prioritization of a national diagnosis program for an ultra-rare disease (Novo Nordisk): **5 confirmed diagnoses against a target of 3**.",
-            "Led research and discovery across multiple sectors, including formal public recognition from a State Economic Development Department (PIN Project).",
+            "Led strategy and discovery work for 8+ clients, with AI Design Sprints from kick-off to POC: use cases, AI Canvas, business case and real-user testing (fertilizer manufacturer: AI decision engine for S&OP, POC with **17 of 53 user stories met**).",
+            "Pague Menos: shifting the app toward a digital health hub. Analyzed 14k+ reviews, 32 interviews and API gaps; diagnosed **BRL 480k in downtime losses** and defined a 3-horizon roadmap with a 41,580-hour capacity plan.",
+            "Novo Nordisk: shortening diagnosis of an ultra-rare disease. Led 7 interviews and a hospital scorecard in 3 waves; **exceeded the target by 66% (5 vs. 3 patients)**. Also raised analytical maturity (3P1T) across 18 business units.",
+            "Furacão Auto Peças: mapped 15 processes and 58 pain points in the legacy sales portal, leading to a **BRL 403k ERP upsell contract**. Ale: B2B redesign drove **+60% digital orders**.",
+            "PIN: standardized a regional talent diagnostic across 3 fronts with Senac committees, earning formal public praise from the Economic Development Secretariat.",
             "Structured multi-country research (10 Latin American countries) for JLL, supporting regional leadership alignment.",
           ],
         },
         {
-          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "[PENDING: period]", place: "Remote, US client",
+          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "Oct 2025 – Dec 2025", place: "Remote, US client",
           bullets: [
             "Defined the product vision, information architecture and MVP of a B2B marketplace for engineering technical data; **MVP launched in 2 months**, with an RFQ process and Stripe checkout.",
           ],
@@ -134,7 +136,7 @@ export const CV = {
     languages: { title: "Languages", items: ["Portuguese — Native", "English — Advanced", "Spanish — Intermediate"] },
     certifications: {
       title: "Certifications",
-      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Leadership Program (Conquer)", "Project Management: Stakeholder Communication Management", "Design Thinking (Alura)"],
+      items: ["Claude Certified Associate – Foundations (Anthropic, 2026)", "AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Leadership Program (Conquer)", "Project Management: Stakeholder Communication Management", "Design Thinking (Alura)"],
     },
   },
 
@@ -146,7 +148,7 @@ export const CV = {
     location: "Campinas, SP, Brasil",
     summary: {
       title: "Resumen",
-      text: "Profesional de producto con 8 años entre datos, experiencia del cliente y estrategia, hoy en Product Discovery, Datos e IA. En Performa IT, conduzco discovery de productos digitales y AI Design Sprints para empresas como Pague Menos, Novo Nordisk y JLL: defino el problema, reúno evidencia cualitativa y cuantitativa, priorizo y defiendo el roadmap con la dirección. Como freelance, fui Product Manager del MVP de Digital Twin Shop (marketplace B2B estadounidense). MBA en Big Data (ESPM). Busco un puesto de Product Manager en productos de datos o IA.",
+      text: "Profesional de producto con 8 años entre datos, experiencia del cliente y estrategia, hoy en Product Discovery, Datos e IA. En Performa IT, conduzco discovery de productos digitales y AI Design Sprints para empresas como Pague Menos, Novo Nordisk y JLL: defino el problema, reúno evidencia cualitativa y cuantitativa, priorizo y defiendo el roadmap con la dirección. MBA en Big Data (ESPM). Busco un puesto de Product Manager en productos de datos o IA.",
     },
     experience: {
       title: "Experiencia",
@@ -154,15 +156,16 @@ export const CV = {
         {
           role: "Business & Service Designer", org: "Performa_IT", period: "Abr 2023 – Actualidad", place: "Campinas, Brasil",
           bullets: [
-            "Conduje AI Design Sprints del kick-off a la POC: casos de uso, priorización, AI Canvas, business case y pruebas con usuarios reales en [PENDIENTE: N] clientes, incluida una industria de fertilizantes (motor de decisión de S&OP con IA, POC con **17 de 53 user stories atendidas**).",
-            "Identifiqué la causa raíz de **R$ 480 mil en pérdidas** en la app de Pague Menos, cruzando 14 mil reseñas con 32 entrevistas; las funcionalidades priorizadas generaron **+18% de conversión y +27% de retención** tras el lanzamiento.",
-            "Estructuré la priorización geográfica de un programa nacional de diagnóstico para una enfermedad ultrarrara (Novo Nordisk): **5 diagnósticos confirmados frente a una meta de 3**.",
-            "Lideré research y discovery en múltiples sectores, incluido un reconocimiento público formal de una Secretaría de Desarrollo Económico (Proyecto PIN).",
+            "Conduje estrategia y discovery para más de 8 clientes, con AI Design Sprints del kick-off a la POC (industria de fertilizantes: motor de decisión de S&OP con IA, POC con **17 de 53 user stories atendidas**).",
+            "Diagnostiqué la causa raíz de **R$ 480 mil en pérdidas** en la app de Pague Menos (6 h de inactividad de APIs), cruzando 14 mil reseñas con 32 entrevistas, y planifiqué la capacidad del primer horizonte del roadmap (41.580 h).",
+            "Novo Nordisk: priorización geográfica de un programa de diagnóstico de enfermedad ultrarrara, con **5 diagnósticos frente a una meta de 3 (+66%)**; y madurez analítica (3P1T) en 18 unidades de negocio.",
+            "Discovery del SAV de Furacão Auto Peças (15 procesos, 58 dolores): **upsell de R$ 403 mil** para rehacer el ERP. En Ale, el rediseño B2B llevó a **+60% en pedidos digitales**.",
+            "Proyecto PIN: metodología de diagnóstico de talento con comités del Senac, con elogio público formal de la Secretaría de Desarrollo Económico.",
             "Estructuré una investigación multipaís (10 países de América Latina) para JLL, que sustentó la alineación del liderazgo regional.",
           ],
         },
         {
-          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "[PENDIENTE: período]", place: "Remoto, cliente en EE. UU.",
+          role: "Product Manager", org: "Freelance, Digital Twin Shop", period: "Oct 2025 – Dic 2025", place: "Remoto, cliente en EE. UU.",
           bullets: [
             "Definí la visión de producto, la arquitectura de la información y el MVP de un marketplace B2B de datos técnicos de ingeniería; **MVP lanzado en 2 meses**, con proceso de RFQ y checkout con Stripe.",
           ],
@@ -192,7 +195,7 @@ export const CV = {
     languages: { title: "Idiomas", items: ["Portugués — Nativo", "Inglés — Avanzado", "Español — Intermedio"] },
     certifications: {
       title: "Certificaciones",
-      items: ["AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Formación en Liderazgo (Conquer)", "Gestión de Proyectos: Gestión de la Comunicación con Stakeholders", "Design Thinking (Alura)"],
+      items: ["Claude Certified Associate – Foundations (Anthropic, 2026)", "AI Fluency Framework & Foundations (Anthropic)", "Scrum Fundamentals Certified (SFC™)", "Formación en Liderazgo (Conquer)", "Gestión de Proyectos: Gestión de la Comunicación con Stakeholders", "Design Thinking (Alura)"],
     },
   },
 };

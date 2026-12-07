@@ -2,7 +2,7 @@
    Cliente anonimizado (decisão 4): "indústria nacional de fertilizantes".
    Nada de nomes de pessoas, sistemas internos ou políticas de exposição.
    POC concluída NÃO é implantação em produção. EN e ES: tradução a revisar. */
-import { L, P, DIFF_PENDING } from "./_text.js";
+import { L, P } from "./_text.js";
 
 const SRC = L("Case AI Sprint · indústria nacional de fertilizantes", "AI Sprint case · Brazilian fertilizer manufacturer", "Caso AI Sprint · industria nacional de fertilizantes");
 
@@ -26,7 +26,7 @@ export default {
       "O planejamento integrado de vendas e operações dependia de uma cadeia de planilhas manuais interligadas, sem rastreabilidade das decisões.",
       "Integrated sales and operations planning depended on a chain of interlinked manual spreadsheets, with no traceability of decisions.",
       "La planificación integrada de ventas y operaciones dependía de una cadena de planillas manuales interconectadas, sin trazabilidad de las decisiones."),
-    question: P("pergunta-chave", "key question", "pregunta clave"),
+    question: L("Como usar IA e automação para encurtar o tempo de decisão no planejamento de vendas e operações (S&OP)?", "How can AI and automation shorten decision time in sales and operations planning (S&OP)?", "¿Cómo usar IA y automatización para acortar el tiempo de decisión en la planificación de ventas y operaciones (S&OP)?"),
     decision: L(
       "Automatizar o motor de decisão antes de resolver toda a governança de dados.",
       "Automate the decision engine before solving all of data governance.",
@@ -87,9 +87,9 @@ export default {
       } },
     },
     findings: {
-      title: P("o que o discovery revelou", "what the discovery revealed", "qué reveló el discovery"),
+      title: L("A trava não era o modelo. Era o dado de entrada.", "The blocker wasn't the model. It was the input data.", "El freno no era el modelo. Era el dato de entrada."),
       parts: [
-        { dt: L("O que descobri", "What I found", "Qué descubrí"), dd: P("principais achados do discovery que puderem ser publicados", "main discovery findings that can be published", "principales hallazgos del discovery que puedan publicarse") },
+        { dt: L("O que descobri", "What I found", "Qué descubrí"), dd: L("A maior trava não era o modelo preditivo, e sim a falta de padronização na entrada de dados entre as áreas comercial e de suprimentos.", "The biggest blocker wasn't the predictive model but the lack of standardized data input between the sales and supply areas.", "El mayor freno no era el modelo predictivo, sino la falta de estandarización en la entrada de datos entre las áreas comercial y de suministros.") },
       ],
     },
     decisions: {
@@ -116,7 +116,7 @@ export default {
           "POC concluída, com 17 de 53 user stories totalmente atendidas e 8 parcialmente. Não é implantação em produção.",
           "Completed POC, with 17 of 53 user stories fully met and 8 partially. It is not a production rollout.",
           "POC concluida, con 17 de 53 historias de usuario cubiertas por completo y 8 parcialmente. No es una implantación en producción.") },
-        { dt: L("Critério de sucesso atingido?", "Success criterion met?", "¿Se cumplió el criterio de éxito?"), dd: P("resultado medido contra o critério de 2–3 dias para minutos", "measured result against the 2–3 days to minutes criterion", "resultado medido frente al criterio de 2–3 días a minutos") },
+        { dt: L("Critério de sucesso atingido?", "Success criterion met?", "¿Se cumplió el criterio de éxito?"), dd: L("Estimado, não medido em produção: trocar a consolidação manual de planilhas pelo cruzamento automático de dados leva o ciclo de 2–3 dias para minutos.", "Estimated, not measured in production: replacing manual spreadsheet consolidation with automated data matching takes the cycle from 2–3 days to minutes.", "Estimado, no medido en producción: reemplazar la consolidación manual de planillas por el cruce automático de datos lleva el ciclo de 2–3 días a minutos.") },
       ],
       chart: { type: "stackedProgress", spec: {
         kicker: L("AI Sprint · POC concluída, não é implantação em produção", "AI Sprint · completed POC, not a production rollout", "AI Sprint · POC concluida, no es implantación en producción"),
@@ -130,7 +130,7 @@ export default {
         source: SRC,
       } },
     },
-    different: { body: DIFF_PENDING },
+    different: { body: L("Teria rodado um piloto menor, com uma só categoria de produto, antes de levar a sprint ao fluxo completo.", "I would have run a smaller pilot, with a single product category, before taking the sprint to the full flow.", "Habría hecho un piloto más pequeño, con una sola categoría de producto, antes de llevar el sprint al flujo completo.") },
   },
 
   artifacts: [

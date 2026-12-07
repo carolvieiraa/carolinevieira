@@ -3,48 +3,38 @@
    (ds-case-summary, ds-decision, ds-thread, ds-compare, ds-artifact).
    ========================================================== */
 
-/* ---------- Cabeçalho ---------- */
-.case-hero { padding: calc(64px + var(--space-12)) 0 var(--space-8); }
+/* ---------- Topo escuro: título, abertura em 4 blocos e gráfico principal ---------- */
+.case-hero { padding: calc(64px + var(--space-12)) 0 var(--space-16); }
 .case-hero .ds-container { display: grid; gap: var(--space-4); justify-items: start; }
+.case-hero__inner > .ds-case-opener, .case-hero__inner > .case-feature { justify-self: stretch; }
 .case-back { color: var(--color-text-muted); text-decoration: none; font-size: var(--text-xs); min-height: var(--tap); display: inline-flex; align-items: center; }
 .case-back:hover { color: var(--color-heading); }
 .case-title { margin: 0; font-family: var(--font-serif); font-weight: var(--weight-regular); font-size: var(--text-hero); line-height: .95; letter-spacing: var(--tracking-display); color: var(--color-heading); overflow-wrap: anywhere; }
 .case-client { margin: 0; font-size: var(--text-lead); color: var(--color-text); }
+.ds-case-opener { margin-top: var(--space-10); scroll-margin-top: 96px; }
+.case-question { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: var(--text-h2); line-height: 1.1; color: var(--color-heading); max-width: 24ch; }
+.ds-case-opener__facts dd b { font-weight: var(--weight-medium); color: var(--color-accent); }
+@media (max-width: 899px) { .ds-case-opener__impact { order: -1; } }
+.case-feature { margin: var(--space-10) 0 0; padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); display: grid; gap: var(--space-4); min-width: 0; }
+.case-feature .case-chart { margin: 0; }
+.case-feature__cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.case-feature__cap .ds-mono { font-size: var(--text-2xs); color: var(--color-text-muted); }
+.case-feature__cap .ds-link { display: inline-flex; align-items: center; min-height: var(--tap); }
 
-/* ---------- Camadas ---------- */
-.case-layer { padding: var(--space-12) 0; }
-#resumo { padding-top: var(--space-4); }
-.case-layer__label { margin: 0; font-size: var(--text-2xs); font-weight: var(--weight-medium); color: var(--color-text-muted); }
+/* ---------- Seções ---------- */
+.case-layer { padding: var(--space-16) 0 var(--space-12); }
 .case-layer__head { display: grid; gap: var(--space-3); margin-bottom: var(--space-10); max-width: 760px; }
 .case-layer__head .ds-readtime { margin-left: var(--space-1); }
-.case-result-note { display: block; margin-top: var(--space-2); font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
-#resumo .ds-case-summary { scroll-margin-top: 96px; }
+.case-layer__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-2); }
+.case-layer__tools p { margin: 0; color: var(--color-text-muted); }
 
 /* ---------- Diário: navegação lateral (desktop) / barra no topo (mobile) ---------- */
 .case-diary { min-width: 0; }
-.case-diary > .ds-decision:first-child { border-top: 0; padding-top: 0; }
 .case-body { margin: 0; max-width: 62ch; }
 .case-chart { margin-top: var(--space-4); min-width: 0; }
 .ds-decision .ds-compare { margin-top: var(--space-2); }
 
 .case-nav { display: grid; gap: var(--space-3); }
-.case-index { font-size: var(--text-sm); }
-.case-index summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; font-size: var(--text-2xs); color: var(--color-text-muted); list-style: none; }
-.case-index summary::-webkit-details-marker { display: none; }
-.case-index summary::after { content: "+"; margin-left: var(--space-2); font-family: var(--font-mono); }
-.case-index[open] summary::after { content: "−"; }
-.case-index ol { margin: 0; padding: 0; list-style: none; display: grid; }
-.case-index a { display: flex; gap: var(--space-2); align-items: baseline; min-height: 36px; padding: var(--space-1) 0; color: var(--color-text-muted); text-decoration: none; border-top: 1px solid var(--color-border); }
-.case-index a:hover { color: var(--color-heading); }
-.case-index .ds-mono { font-size: var(--text-2xs); color: var(--color-accent); }
-@media (min-width: 1024px) {
-  .case-nav { gap: var(--space-8); }
-  .case-index summary { pointer-events: none; }       /* no desktop o índice fica sempre aberto */
-  .case-index summary::after { display: none; }
-}
-@media (max-width: 1023px) {
-  .case-index ol { max-height: 50vh; overflow-y: auto; }
-}
 
 /* ---------- Artefatos ---------- */
 .case-artifacts { display: grid; gap: var(--space-10); }
@@ -76,6 +66,3 @@
 /* Enquanto o JS não monta o case/dashboard, o main só tem o hero da casca:
    reserva a altura da tela para o rodapé não subir e ser empurrado depois (CLS). */
 #conteudo:has(> .case-hero:only-child) { min-height: 100vh; }
-
-/* toque: índice do diário com alvo de 44 px */
-@media (pointer: coarse) { .case-index a { display: flex; align-items: center; min-height: var(--tap); } }

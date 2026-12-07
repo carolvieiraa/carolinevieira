@@ -103,6 +103,7 @@
   --focus-width: 2px;
   --focus-offset: 3px;
   --shadow-float: 0 24px 48px -24px rgba(8, 22, 39, .28);  /* só modal e tooltip */
+  --scrim: rgba(8, 22, 39, .6);  /* fundo atrás do modal */
   --tap: 44px;                   /* alvo mínimo de toque */
 
   /* ---------- Movimento ---------- */

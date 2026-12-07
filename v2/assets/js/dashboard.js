@@ -140,7 +140,7 @@ function hero() {
   const back = D.case ? `../cases/${D.case}.html?lang=${lang}` : `../index.html?lang=${lang}#${D.home}`;
   const o = D.intro && I18N[lang].cases.others.find(x => x.id === D.intro);
   return `
-  <section class="case-hero dash-hero">
+  <section class="case-hero dash-hero" data-theme="navy" data-hero-dark>
     <div class="ds-container">
       <a class="case-back" href="${back}">← ${esc(D.case ? U.backCase : U.backHome)}</a>
       <p class="ds-eyebrow">${esc(D.case ? U.kicker : (o ? o.sector : U.kicker))}</p>

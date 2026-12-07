@@ -7,7 +7,42 @@ const fine = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 export function init(root = document) {
   document.documentElement.classList.add("js");
-  reveal(root); nav(); tabs(root); slider(root); modal(root); copy(root); segmented(root); artifacts(root); progressFallback(); pointer();
+  reveal(root); nav(); tabs(root); slider(root); modal(root); copy(root); segmented(root); artifacts(root); disclosure(); progressFallback(); pointer();
+}
+
+/* ---------- Seção que abre e fecha (details.ds-disclosure) ----------
+   O <details> já cuida de teclado e leitor de tela. Aqui só:
+   1. um link interno (#id) abre a seção fechada onde o destino está, antes de rolar;
+   2. [data-disclosure-all="<seletor>"] abre ou fecha todas as seções do escopo.
+   Delegação no documento: vale também para conteúdo remontado depois. */
+let disclosureBound = false;
+export function disclosure() {
+  if (disclosureBound) return;
+  disclosureBound = true;
+  const openFor = id => {
+    const el = id && document.getElementById(id);
+    const d = el && (el.matches("details") ? el : el.closest("details"));
+    if (d && !d.open) d.open = true;
+  };
+  const sync = () => document.querySelectorAll("[data-disclosure-all]").forEach(b => {
+    const all = [...(document.querySelector(b.dataset.disclosureAll)?.querySelectorAll("details.ds-disclosure") || [])];
+    const open = all.length > 0 && all.every(d => d.open);
+    b.setAttribute("aria-expanded", String(open));
+    if (b.dataset.labelOpen) b.textContent = open ? b.dataset.labelClose : b.dataset.labelOpen;
+  });
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']");
+    if (a) openFor(decodeURIComponent(a.getAttribute("href").slice(1)));
+    const b = e.target.closest("[data-disclosure-all]");
+    if (!b) return;
+    const all = [...document.querySelector(b.dataset.disclosureAll).querySelectorAll("details.ds-disclosure")];
+    const open = !all.every(d => d.open);
+    all.forEach(d => { d.open = open; });
+    sync();
+  }, true);
+  document.addEventListener("toggle", e => { if (e.target.matches?.("details.ds-disclosure")) sync(); }, true);
+  addEventListener("hashchange", () => openFor(decodeURIComponent(location.hash.slice(1))));
+  openFor(decodeURIComponent(location.hash.slice(1)));
 }
 
 /* ---------- Revelação: uma vez só ---------- */
@@ -24,7 +59,13 @@ export let refreshNav = () => {};
 function nav() {
   const navEl = document.querySelector(".ds-nav");
   if (!navEl) return;
-  const onScroll = () => navEl.classList.toggle("ds-nav--scrolled", scrollY > 8);
+  // sobre um topo escuro ([data-hero-dark]) o menu usa o tema navy; ao sair dele, volta ao tema da página
+  const onScroll = () => {
+    navEl.classList.toggle("ds-nav--scrolled", scrollY > 8);
+    const hero = document.querySelector("[data-hero-dark]");
+    if (hero && hero.getBoundingClientRect().bottom > navEl.offsetHeight) navEl.dataset.theme = "navy";
+    else delete navEl.dataset.theme;
+  };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // seção ativa + indicador deslizante
@@ -43,7 +84,7 @@ function nav() {
     io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(links.find(a => a.getAttribute("href") === `#${e.target.id}`)); }), { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(s => io.observe(s));
   };
-  watch(); refreshNav = watch;
+  watch(); refreshNav = () => { watch(); onScroll(); };
 
   // menu mobile: foco preso, Esc fecha, foco volta ao botão
   const btn = navEl.querySelector(".ds-nav__toggle"), menu = navEl.querySelector(".ds-nav__menu");

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cenários de priorização geográfica · Novo Nordisk — Caroline Vieira</title>
+  <meta name="description" content="Os 4 cenários de priorização geográfica do discovery de Hemofilia Adquirida (Novo Nordisk), em mapa esquemático do Brasil.">
+  <meta name="theme-color" content="#0E243C">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="../design-system/tokens.css">
+  <link rel="stylesheet" href="../design-system/components.css">
+  <link rel="stylesheet" href="../design-system/motion.css">
+  <link rel="stylesheet" href="../design-system/charts.css">
+  <link rel="stylesheet" href="../assets/css/mapa.css">
+  <link rel="modulepreload" href="../assets/js/mapa.js">
+  <link rel="modulepreload" href="../design-system/ds.js">
+  <link rel="modulepreload" href="../assets/js/charts/core.js">
+  <link rel="modulepreload" href="../assets/js/lang.js">
+  <link rel="modulepreload" href="../assets/js/mapas/hemofilia.js">
+  <script type="module">import { mountMapa } from "../assets/js/mapa.js"; mountMapa();</script>
+</head>
+<body class="ds" data-theme="navy">
+  <main class="ds-container mapa-page" id="conteudo">
+    <header class="mapa__head">
+      <a class="mapa__back ds-mono" id="mapa-back" href="../cases/novo-nordisk.html">← Voltar ao case</a>
+      <p class="ds-eyebrow" id="mapa-kicker">Novo Nordisk · Hemofilia Adquirida</p>
+      <h1 class="mapa__title" id="mapa-title">Cenários de priorização geográfica</h1>
+      <p class="mapa__sub" id="mapa-sub"></p>
+      <div class="mapa__tools">
+        <div class="ds-segmented" role="group" aria-label="Cenário">
+          <button type="button" data-sc="1" aria-pressed="true">Cenário 1</button>
+          <button type="button" data-sc="2" aria-pressed="false">Cenário 2</button>
+          <button type="button" data-sc="3" aria-pressed="false">Cenário 3</button>
+          <button type="button" data-sc="4" aria-pressed="false">Cenário 4</button>
+        </div>
+        <div class="ds-segmented" role="group" aria-label="Idioma" data-lang-switch>
+          <button type="button" value="pt" aria-pressed="true" lang="pt-BR">PT</button>
+          <button type="button" value="en" aria-pressed="false" lang="en">EN</button>
+          <button type="button" value="es" aria-pressed="false" lang="es">ES</button>
+        </div>
+      </div>
+    </header>
+    <div id="mapa"></div>
+    <noscript><p>É preciso JavaScript para mostrar o mapa.</p></noscript>
+  </main>
+</body>
+</html>

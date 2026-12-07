@@ -116,9 +116,11 @@ Tipografia: `--text-2xs` 11 · `xs` 12 · `sm` 14 · `base` 16–17 · `lead` 19
 |---|---|---|---|
 | **`ds-case-row`** | Linha do índice: número, nome, tags, pergunta-chave, seta. A linha inteira é um `<a>` | hover (fundo + prévia do artefato, só com mouse; a pergunta esmaece para a prévia ser protagonista), focus | A prévia é `aria-hidden`; no toque nada fica atrás de hover |
 | **`ds-case-summary`** | Camada 1 (30 s), sempre no tema navy: problema, pergunta, decisão, resultado | — | `<dl>` |
+| **`ds-case-opener`** | Abertura do case no topo escuro: pergunta, **impacto** em número grande e 3 fatos curtos (problema, meu papel, decisão e de-risking). Vem antes de qualquer texto longo; no celular o impacto sobe para o primeiro lugar | — | `<dl>`; a pergunta tem rótulo para leitor de tela |
+| **`ds-disclosure`** | Seção que abre e fecha (`<details>`): rótulo + título + ícone sempre visíveis, corpo só ao abrir. Um link `#id` abre a seção onde o destino está; `data-disclosure-all="<seletor>"` cria o botão "abrir/fechar todas" | fechada, aberta (ícone gira 45°), hover | Teclado e leitor de tela nativos; o botão usa `aria-expanded`; sem animação com movimento reduzido |
 | **`ds-decision`** | Passo do diário: pergunta, investigação, decisão, trade-off. Mostra o papel com `.ds-role` (liderei, compartilhei, apoiei, recomendei) | — | Título por passo; `scroll-margin-top` para não ficar sob o menu |
 | **`ds-thread`** + `reasoningThread()` | Fio do raciocínio. `mode: "scroll"` acende conforme a seção cruza o meio da tela (nunca sequestra o scroll); `mode: "entry"` acende uma vez na entrada | passado, ativo, futuro | `aria-current="step"`; vertical no desktop, horizontal no topo do mobile |
-| **`ds-case-layout` / `ds-case-nav`** | Navegação lateral fixa (≥ 1024 px) ou barra no topo | — | `<nav aria-label>` |
+| **`ds-case-layout` / `ds-case-nav`** | Navegação lateral fixa (≥ 1024 px) ou barra no topo. É a **única** navegação do diário: o fio do raciocínio (4 passos clicáveis) | ativo por seção | `<nav aria-label>` |
 | **`ds-compare`** | "Hipótese inicial vs. O que descobri" | — | Tabela real; abaixo de 640 px vira cartões com `data-label` |
 | **`ds-artifact`** (`--live`) | Moldura de arquivo: caminho, selo "dados ilustrativos", legenda "o que este artefato prova", tela cheia | carregando, carregado; no mobile, imagem estática | O iframe só carrega ao chegar perto (`data-src`); `title` no iframe |
 | **`ds-modal`** | Tela cheia com `<dialog>` | aberto, fechado | Foco preso nativo, Esc fecha, foco volta ao botão de origem |
@@ -174,3 +176,7 @@ Tipos de nó do fluxo: `start`/`end` (pílula), `step`, `decision` (borda ouro +
 ## Changelog
 
 - **1.0.0 · 2026-12-03:** novo DS, escrito do zero para o portfólio v2: 3 temas por papéis semânticos, paleta de dados validada por script, tipografia com camada mono, 5 famílias de movimento, componentes de case, biblioteca própria de gráficos e diagramas (fluxo e ER), peças de dashboard e de currículo.
+
+### Topo escuro
+
+`data-hero-dark` numa seção com `data-theme="navy"` faz o menu fixo assumir o tema navy enquanto o topo está sob ele, e voltar ao tema da página depois (`ds.js`, `nav()`). Usado na home (com os 4 números de impacto dentro do topo), nos cases e nos dashboards. `--scrim` é o fundo atrás do modal.

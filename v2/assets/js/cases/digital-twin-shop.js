@@ -1,6 +1,6 @@
 /* Case 01 · Digital Twin Shop. Fonte: brief (Apêndice B, Apêndice C).
    Sem métricas de adoção: a Caroline saiu antes da medição. EN e ES: tradução a revisar. */
-import { L, P } from "./_text.js";
+import { L } from "./_text.js";
 
 const SRC = L("Case Digital Twin Shop", "Digital Twin Shop case", "Caso Digital Twin Shop");
 
@@ -23,7 +23,7 @@ export default {
       "Engenheiros de P&D precisavam licenciar dados técnicos de alta densidade sem um canal estruturado; fornecedores precisavam de um processo de cotação para transações B2B complexas.",
       "R&D engineers needed to license high-density technical data without a structured channel; suppliers needed a quoting process for complex B2B transactions.",
       "Los ingenieros de I+D necesitaban licenciar datos técnicos de alta densidad sin un canal estructurado; los proveedores necesitaban un proceso de cotización para transacciones B2B complejas."),
-    question: P("pergunta-chave", "key question", "pregunta clave"),
+    question: L("Como lançar um marketplace B2B de modelos de engenharia automotiva, com cotação técnica complexa (RFQ) e checkout simples, num MVP rápido?", "How do you launch a B2B marketplace for automotive engineering models, with complex technical quoting (RFQ) and simple checkout, as a fast MVP?", "¿Cómo lanzar un marketplace B2B de modelos de ingeniería automotriz, con cotización técnica compleja (RFQ) y checkout simple, en un MVP rápido?"),
     decision: L(
       "Arquitetura modular e protótipo com dados simulados, para validar o fluxo de compra B2B antes de integrar dados reais de fornecedores.",
       "A modular architecture and a prototype with simulated data, to validate the B2B purchase flow before integrating real supplier data.",
@@ -33,7 +33,7 @@ export default {
 
   thread: {
     problem: L("Licenciar dados técnicos sem canal", "Licensing technical data with no channel", "Licenciar datos técnicos sin canal"),
-    hypothesis: L("[PENDENTE: hipótese]", "[PENDING: hypothesis]", "[PENDIENTE: hipótesis]"),
+    hypothesis: L("Compra unitária antes da plataforma completa", "Single purchase before the full platform", "Compra unitaria antes de la plataforma completa"),
     decision: L("Modular + dados simulados", "Modular + simulated data", "Modular + datos simulados"),
     result: L("MVP no ar em 2 meses", "MVP live in 2 months", "MVP en línea en 2 meses"),
   },
@@ -50,13 +50,13 @@ export default {
           "Marketplace B2B americano de dados técnicos de engenharia (“digital twins”) para simulação nos setores automotivo e aeroespacial. Projeto freelance para a DigitalTwinShop LLC (EUA).",
           "A US B2B marketplace of engineering technical data (“digital twins”) for simulation in the automotive and aerospace sectors. Freelance project for DigitalTwinShop LLC (USA).",
           "Marketplace B2B estadounidense de datos técnicos de ingeniería (“digital twins”) para simulación en los sectores automotor y aeroespacial. Proyecto freelance para DigitalTwinShop LLC (EE. UU.).") },
-        { dt: L("Período", "Period", "Período"), dd: P("período do Digital Twin Shop", "Digital Twin Shop period", "período de Digital Twin Shop") },
+        { dt: L("Período", "Period", "Período"), dd: L("Outubro a dezembro de 2025, com entregas semanais", "October to December 2025, with weekly deliveries", "Octubre a diciembre de 2025, con entregas semanales") },
       ],
     },
     hypothesis: {
-      title: P("hipótese inicial", "initial hypothesis", "hipótesis inicial"),
+      title: L("Achávamos que precisava de uma plataforma completa.", "We thought it needed a full platform.", "Creíamos que necesitaba una plataforma completa."),
       parts: [
-        { dt: L("Hipótese", "Hypothesis", "Hipótesis"), dd: P("hipótese que orientou o MVP", "hypothesis that guided the MVP", "hipótesis que orientó el MVP") },
+        { dt: L("Hipótese", "Hypothesis", "Hipótesis"), dd: L("No começo, a aposta era uma plataforma completa, com catálogo aberto e vários carrinhos ao mesmo tempo. O MVP precisava de menos: compra unitária via Stripe, protótipos separados para comprador e vendedor, e um fórum único de RFQ para não perder o histórico em e-mails.", "At first, the bet was a full platform, with an open catalog and several carts at once. The MVP needed less: single purchase via Stripe, separate prototypes for buyer and seller, and a single RFQ forum so the history wouldn't get lost in email.", "Al principio, la apuesta era una plataforma completa, con catálogo abierto y varios carritos a la vez. El MVP necesitaba menos: compra unitaria vía Stripe, prototipos separados para comprador y vendedor, y un foro único de RFQ para no perder el historial en correos.") },
       ],
     },
     investigation: {
@@ -70,9 +70,9 @@ export default {
       methods: ["Benchmarking", L("Arquitetura da informação", "Information architecture", "Arquitectura de la información")],
     },
     findings: {
-      title: P("o que o benchmark revelou", "what the benchmark revealed", "qué reveló el benchmark"),
+      title: L("O benchmark pediu rigor no cadastro e consistência visual.", "The benchmark called for rigor in sign-up and visual consistency.", "El benchmark pidió rigor en el registro y consistencia visual."),
       parts: [
-        { dt: L("O que descobri", "What I found", "Qué descubrí"), dd: P("principais achados do benchmark", "main benchmark findings", "principales hallazgos del benchmark") },
+        { dt: L("O que descobri", "What I found", "Qué descubrí"), dd: L("Validação estrita de domínio corporativo no cadastro, e um Design System em Atomic Design para manter a consistência de uma interface técnica.", "Strict corporate-domain validation at sign-up, and an Atomic Design system to keep a technical interface consistent.", "Validación estricta de dominio corporativo en el registro, y un Design System en Atomic Design para mantener la consistencia de una interfaz técnica.") },
       ],
     },
     decisions: {
@@ -83,7 +83,7 @@ export default {
           "A modular architecture, with reusable components, to speed up the MVP and reduce technical risk; prototyping with simulated data before integrating real supplier data.",
           "Arquitectura modular, con componentes reutilizables, para acelerar el MVP y reducir el riesgo técnico; prototipado con datos simulados antes de integrar datos reales de proveedores.") },
       ],
-      tradeoff: P("do que se abriu mão ao validar com dados simulados", "what was given up by validating with simulated data", "a qué se renunció al validar con datos simulados"),
+      tradeoff: L("Com dados simulados, ficaram de fora no início as diferenças entre licenças acadêmicas e comerciais, e os formatos pesados de simulação (Simulink, Adams, CarSim).", "With simulated data, the differences between academic and commercial licenses, and heavy simulation formats (Simulink, Adams, CarSim), were missed at first.", "Con datos simulados, quedaron fuera al principio las diferencias entre licencias académicas y comerciales, y los formatos pesados de simulación (Simulink, Adams, CarSim)."),
       chart: { type: "flowDiagram", spec: {
         kicker: L("Digital Twin Shop · MVP em 2 meses", "Digital Twin Shop · MVP in 2 months", "Digital Twin Shop · MVP en 2 meses"),
         title: L("Do catálogo ao checkout: o fluxo de compra B2B validado no MVP", "From catalog to checkout: the B2B purchase flow validated in the MVP", "Del catálogo al checkout: el flujo de compra B2B validado en el MVP"),
@@ -115,7 +115,7 @@ export default {
           "Sin métricas de adopción: salí antes de la medición.") },
       ],
     },
-    different: { body: P("o que eu faria diferente — ex.: definir métricas de adoção antes da saída", "what I would do differently — e.g., define adoption metrics before leaving", "qué haría diferente — p. ej., definir métricas de adopción antes de salir") },
+    different: { body: L("Teria envolvido mais cedo engenheiros de simulação de clientes reais no teste dos arquivos de telemetria.", "I would have involved simulation engineers from real clients earlier in testing the telemetry files.", "Habría involucrado antes a ingenieros de simulación de clientes reales en la prueba de los archivos de telemetría.") },
   },
 
   artifacts: [

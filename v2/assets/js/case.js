@@ -1,5 +1,5 @@
-/* Página de case v2 · uma só montagem para os 4 cases, em 3 camadas (brief 9.1):
-   1 · Resumo (30 s)  ·  2 · Diário de decisões (5 min)  ·  3 · Artefatos (livre).
+/* Página de case v2 · uma só montagem para os 4 cases:
+   topo escuro (abertura em 4 blocos + gráfico principal) · artefatos · diário de decisões (etapas que abrem e fecham).
    O conteúdo vem de assets/js/cases/<slug>.js; os rótulos fixos estão em UI. */
 import { init, tabs, artifacts, refreshNav } from "../../design-system/ds.js";
 import { t, evidenceStrip, compareBars, goalBullet, stackedProgress, horizonRoadmap, flowDiagram, reasoningThread } from "./charts/index.js";
@@ -15,7 +15,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const UI = {
   pt: {
     all: "Todos os cases", nav: { summary: "Resumo", diary: "Diário", artifacts: "Artefatos", cases: "Cases" },
-    layer1: "Camada 1 · Resumo", layer2: "Camada 2 · Diário de decisões", layer3: "Camada 3 · Artefatos",
+    layer1: "Camada 1 · Resumo", layer2: "Diário de decisões", layer3: "Artefatos",
     read1: "30 segundos", read2: "5 minutos", read3: "leitura livre",
     l2title: "Como o problema foi <em>resolvido</em>.", l3title: "O que ficou <em>de prova</em>.",
     problem: "Problema", question: "Pergunta que guiou o trabalho", decision: "Decisão-chave", result: "Resultado",
@@ -29,10 +29,11 @@ const UI = {
     ptOnly: "Versão atual só em português.", rebuild: "Será refeito na nova identidade.", loading: "carregando prévia…",
     staticPending: "imagem estática do dashboard para o celular", close: "Fechar", openDash: "Abrir o dashboard",
     prev: "Case anterior", next: "Próximo case", pendingWord: "PENDENTE",
+    myRole: "Meu papel", impact: "Impacto", inDiary: "Ver no diário", openAll: "Abrir todas as etapas", closeAll: "Fechar todas as etapas", l2lead: "Cada etapa abre com um clique.",
   },
   en: {
     all: "All cases", nav: { summary: "Summary", diary: "Journal", artifacts: "Artifacts", cases: "Cases" },
-    layer1: "Layer 1 · Summary", layer2: "Layer 2 · Decision journal", layer3: "Layer 3 · Artifacts",
+    layer1: "Layer 1 · Summary", layer2: "Decision journal", layer3: "Artifacts",
     read1: "30 seconds", read2: "5 minutes", read3: "read at will",
     l2title: "How the problem was <em>solved</em>.", l3title: "What was left <em>as proof</em>.",
     problem: "Problem", question: "Question that guided the work", decision: "Key decision", result: "Result",
@@ -46,10 +47,11 @@ const UI = {
     ptOnly: "Current version in Portuguese only.", rebuild: "It will be rebuilt in the new identity.", loading: "loading preview…",
     staticPending: "static dashboard image for mobile", close: "Close", openDash: "Open the dashboard",
     prev: "Previous case", next: "Next case", pendingWord: "PENDING",
+    myRole: "My role", impact: "Impact", inDiary: "See it in the journal", openAll: "Open all steps", closeAll: "Close all steps", l2lead: "Each step opens with one click.",
   },
   es: {
     all: "Todos los casos", nav: { summary: "Resumen", diary: "Diario", artifacts: "Artefactos", cases: "Casos" },
-    layer1: "Capa 1 · Resumen", layer2: "Capa 2 · Diario de decisiones", layer3: "Capa 3 · Artefactos",
+    layer1: "Capa 1 · Resumen", layer2: "Diario de decisiones", layer3: "Artefactos",
     read1: "30 segundos", read2: "5 minutos", read3: "lectura libre",
     l2title: "Cómo se <em>resolvió</em> el problema.", l3title: "Lo que quedó <em>como prueba</em>.",
     problem: "Problema", question: "Pregunta que guió el trabajo", decision: "Decisión clave", result: "Resultado",
@@ -63,6 +65,7 @@ const UI = {
     ptOnly: "Versión actual solo en portugués.", rebuild: "Se rehará con la nueva identidad.", loading: "cargando vista previa…",
     staticPending: "imagen estática del dashboard para móvil", close: "Cerrar", openDash: "Abrir el dashboard",
     prev: "Caso anterior", next: "Siguiente caso", pendingWord: "PENDIENTE",
+    myRole: "Mi rol", impact: "Impacto", inDiary: "Ver en el diario", openAll: "Abrir todas las etapas", closeAll: "Cerrar todas las etapas", l2lead: "Cada etapa se abre con un clic.",
   },
 };
 const SECTION_ORDER = ["context", "hypothesis", "investigation", "findings", "decisions", "result", "different"];
@@ -76,44 +79,43 @@ const tx = v => (v && v.pending ? pend(v) : esc(t(v, lang)));
 const raw = v => t(v, lang);            // HTML confiável do próprio arquivo de conteúdo (ex.: <b> no caminho)
 const tagList = tags => `<ul class="ds-tags ds-tags--dot">${tags.map(x => `<li class="ds-tag">${esc(t(x, lang))}</li>`).join("")}</ul>`;
 
-/* ---------- Cabeçalho do case ---------- */
+/* o gráfico que abre o case: o do resultado, ou o da decisão, ou o da investigação */
+const featureKey = () => ["result", "decisions", "investigation"].find(k => C.diary[k]?.chart);
+
+/* ---------- Topo escuro: título + abertura em 4 blocos + gráfico principal ---------- */
 function hero() {
+  const s = C.summary, role = C.diary.context?.role, fk = featureKey();
   return `
-  <section class="case-hero" id="topo">
-    <div class="ds-container">
+  <section class="case-hero" id="topo" data-theme="navy" data-hero-dark>
+    <div class="ds-container case-hero__inner">
       <a class="case-back ds-mono" href="../index.html?lang=${lang}#cases">← ${esc(U.all)}</a>
       <p class="ds-eyebrow"><b>${C.n}</b> ${tx(C.sector)}</p>
       <h1 class="case-title">${esc(C.name)}</h1>
       ${C.client ? `<p class="case-client">${tx(C.client)}</p>` : ""}
       ${tagList(C.tags)}
-    </div>
-  </section>`;
-}
-
-/* ---------- Camada 1 · Resumo ---------- */
-function layer1() {
-  const s = C.summary;
-  return `
-  <section class="case-layer" id="resumo" aria-labelledby="resumo-t">
-    <div class="ds-container">
-      <article class="ds-case-summary" data-theme="navy">
-        <div class="ds-case-summary__head">
-          <h2 class="case-layer__label ds-mono" id="resumo-t">${esc(U.layer1)}</h2>
-          <span class="ds-readtime">${esc(U.read1)}</span>
+      <div class="ds-case-opener" id="resumo">
+        <p class="case-question"><span class="ds-sr">${esc(U.question)}: </span>${tx(s.question)}</p>
+        <div class="ds-case-opener__impact">
+          <span class="ds-eyebrow">${esc(U.impact)}</span>
+          <p class="ds-case-opener__impact-value">${tx(s.result)}</p>
+          ${s.resultNote ? `<small>${tx(s.resultNote)}</small>` : ""}
         </div>
-        <dl class="ds-case-summary__grid">
+        <dl class="ds-case-opener__facts">
           <div><dt>${esc(U.problem)}</dt><dd>${tx(s.problem)}</dd></div>
-          <div><dt>${esc(U.question)}</dt><dd>${tx(s.question)}</dd></div>
+          ${role ? `<div><dt>${esc(U.myRole)}</dt><dd><b>${esc(U.role[role.kind])}</b> ${tx(role.text)}</dd></div>` : ""}
           <div><dt>${esc(U.decision)}</dt><dd>${tx(s.decision)}</dd></div>
-          <div class="ds-case-summary__result"><dt>${esc(U.result)}</dt><dd>${tx(s.result)}${s.resultNote ? `<small class="case-result-note">${tx(s.resultNote)}</small>` : ""}</dd></div>
         </dl>
-        <div id="thread-entry"></div>
-      </article>
+      </div>
+      ${fk ? `
+      <figure class="case-feature">
+        <div class="case-chart" data-chart-key="${fk}"></div>
+        <figcaption class="case-feature__cap"><span class="ds-mono">${esc(U.sections[fk])}</span><a class="ds-link" href="#d-${fk}">${esc(U.inDiary)} ↓</a></figcaption>
+      </figure>` : ""}
     </div>
   </section>`;
 }
 
-/* ---------- Camada 2 · Diário de decisões ---------- */
+/* ---------- Diário de decisões: cada etapa abre e fecha ---------- */
 function section(key, i) {
   const d = C.diary[key];
   if (!d) return "";
@@ -128,16 +130,22 @@ function section(key, i) {
       <thead><tr><th scope="col">${esc(U.dim)}</th><th scope="col">${esc(U.from)}</th><th scope="col">${esc(U.to)}</th></tr></thead>
       <tbody>${d.compare.map(r => `<tr><th scope="row">${tx(r.dim)}</th><td data-label="${esc(U.from)}">${tx(r.from)}</td><td data-label="${esc(U.to)}">${tx(r.to)}</td></tr>`).join("")}</tbody>
     </table>` : "";
+  const chart = d.chart && key !== featureKey();   // o gráfico principal já aparece no topo
   return `
-    <section class="ds-decision" id="d-${key}" aria-labelledby="d-${key}-t">
-      <span class="ds-decision__n">${esc(U.step)} 0${i + 1} · ${esc(U.sections[key])}</span>
-      ${d.title ? `<h3 class="ds-decision__q" id="d-${key}-t">${tx(d.title)}</h3>` : `<h3 class="ds-sr" id="d-${key}-t">${esc(U.sections[key])}</h3>`}
-      ${d.role ? `<p class="ds-role"><b>${esc(U.role[d.role.kind])}</b> <span>${tx(d.role.text)}</span></p>` : ""}
-      ${d.body ? `<p class="case-body">${tx(d.body)}</p>` : ""}
-      ${parts ? `<dl class="ds-decision__parts">${parts}</dl>` : ""}
-      ${compare}
-      ${d.chart ? `<div class="case-chart" data-chart-key="${key}"></div>` : ""}
-    </section>`;
+    <details class="ds-decision ds-disclosure" id="d-${key}">
+      <summary>
+        <span class="ds-decision__n">${esc(U.step)} 0${i + 1} · ${esc(U.sections[key])}</span>
+        <h3 class="ds-decision__q">${d.title ? tx(d.title) : esc(U.sections[key])}</h3>
+        <span class="ds-disclosure__icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="ds-disclosure__body">
+        ${d.role ? `<p class="ds-role"><b>${esc(U.role[d.role.kind])}</b> <span>${tx(d.role.text)}</span></p>` : ""}
+        ${d.body ? `<p class="case-body">${tx(d.body)}</p>` : ""}
+        ${parts ? `<dl class="ds-decision__parts">${parts}</dl>` : ""}
+        ${compare}
+        ${chart ? `<div class="case-chart" data-chart-key="${key}"></div>` : ""}
+      </div>
+    </details>`;
 }
 
 function layer2() {
@@ -148,16 +156,14 @@ function layer2() {
       <header class="case-layer__head">
         <p class="ds-eyebrow">${esc(U.layer2)} <span class="ds-readtime">· ${esc(U.read2)}</span></p>
         <h2 class="ds-display" id="diario-t">${U.l2title}</h2>
+        <div class="case-layer__tools"><p>${esc(U.l2lead)}</p>
+          <button class="ds-btn ds-btn--sm" type="button" aria-expanded="false" aria-controls="diario-etapas" data-disclosure-all="#diario-etapas" data-label-open="${esc(U.openAll)}" data-label-close="${esc(U.closeAll)}">${esc(U.openAll)}</button></div>
       </header>
       <div class="ds-case-layout">
         <nav class="ds-case-nav case-nav" aria-label="${esc(U.thread.label)}">
           <div id="thread-scroll"></div>
-          <details class="case-index">
-            <summary class="ds-mono">${esc(U.index)}</summary>
-            <ol>${keys.map((k, i) => `<li><a href="#d-${k}"><span class="ds-mono">0${i + 1}</span> ${esc(U.sections[k])}</a></li>`).join("")}</ol>
-          </details>
         </nav>
-        <div class="case-diary">${keys.map(section).join("")}</div>
+        <div class="case-diary" id="diario-etapas">${keys.map(section).join("")}</div>
       </div>
     </div>
   </section>`;
@@ -256,15 +262,16 @@ function applyStatic() {
 
 function render(first) {
   applyStatic();
-  $("#conteudo").innerHTML = hero() + layer1() + layer2() + layer3() + pager();
+  $("#conteudo").innerHTML = hero() + layer3() + layer2() + pager();
   // gráficos do diário
   $$("[data-chart-key]").forEach(el => { const ch = C.diary[el.dataset.chartKey].chart; CHARTS[ch.type](el, ch.spec, lang); });
-  // fio do raciocínio: entrada (resumo) e ligado ao scroll (diário)
+  // o gráfico do topo vem logo depois do h1: o título dele é h2 (sem pular nível de título)
+  const retag = (sel, tag) => $$(sel).forEach(old => { const n = document.createElement(tag); n.className = old.className; n.id = old.id; n.innerHTML = old.innerHTML; old.replaceWith(n); });
+  retag(".case-feature .ds-chart__title", "h2"); retag(".case-feature h5", "h3");
+  // fio do raciocínio: o único menu do case, ligado ao scroll do diário
   const steps = Object.keys(THREAD_TARGET).map(k => ({ key: k, label: U.thread[k], text: t(C.thread[k], lang), target: `#d-${THREAD_TARGET[k]}` }));
-  reasoningThread($("#thread-entry"), { steps: steps.map(({ target, ...s }) => s), orientation: "h", mode: "entry", label: U.thread.label }, lang);
   const wide = matchMedia("(min-width: 1024px)").matches;
   reasoningThread($("#thread-scroll"), { steps, orientation: wide ? "v" : "h", mode: "scroll", label: U.thread.label }, lang);
-  $(".case-index").open = wide;
   if (first) return;           // na primeira vez, init() cuida de abas, iframes e revelação
   tabs($("#conteudo"));
   artifacts($("#conteudo"));

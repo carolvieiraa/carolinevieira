@@ -1,7 +1,7 @@
 /* Case 04 · Novo Nordisk. Fontes: brief (Apêndice B, seção 13) e site atual (i18n.js da v1).
    O valor do NovoSeven (~R$ 1,5 milhão por paciente) foi confirmado pela Caroline.
    EN e ES: tradução fiel ao PT, a revisar. */
-import { L, P, DIFF_PENDING } from "./_text.js";
+import { L } from "./_text.js";
 
 const SRC = L("Case Novo Nordisk · Hemofilia Adquirida", "Novo Nordisk case · Acquired Hemophilia", "Caso Novo Nordisk · Hemofilia Adquirida");
 const SCENARIO = n => L(`Cenário ${n}`, `Scenario ${n}`, `Escenario ${n}`);
@@ -26,7 +26,7 @@ export default {
       "Finding, at national scale, the undiagnosed cases of an ultra-rare condition (Acquired Hemophilia), treated with a drug that costs about BRL 1.5 million per patient.",
       "Encontrar, a escala nacional, los casos no diagnosticados de una condición ultrarrara (Hemofilia Adquirida), tratada con un medicamento de cerca de R$ 1,5 millones por paciente."),
     question: L("O gargalo era o acesso ao tratamento ou o diagnóstico?", "Was the bottleneck access to treatment, or diagnosis?", "¿El cuello de botella era el acceso al tratamiento o el diagnóstico?"),
-    decision: P("cenário de priorização geográfica escolhido", "geographic prioritization scenario chosen", "escenario de priorización geográfica elegido"),
+    decision: L("Priorizar as regiões em 3 ondas, começando pelo Sudeste.", "Prioritize regions in 3 waves, starting with the Southeast.", "Priorizar las regiones en 3 olas, empezando por el Sudeste."),
     result: L("5 diagnósticos confirmados contra uma meta de 3", "5 confirmed diagnoses against a goal of 3", "5 diagnósticos confirmados frente a una meta de 3"),
   },
 
@@ -105,9 +105,9 @@ export default {
           "Escolher por onde começar com critério: um roadmap de ondas de priorização geográfica, comparando 4 cenários de implementação interativos.",
           "Choose where to start with criteria: a roadmap of geographic prioritization waves, comparing 4 interactive implementation scenarios.",
           "Elegir por dónde empezar con criterio: un roadmap de olas de priorización geográfica, comparando 4 escenarios de implementación interactivos.") },
-        { dt: L("Cenário escolhido", "Scenario chosen", "Escenario elegido"), dd: P("cenário de priorização geográfica escolhido", "geographic prioritization scenario chosen", "escenario de priorización geográfica elegido") },
+        { dt: L("Cenário escolhido", "Scenario chosen", "Escenario elegido"), dd: L("3 ondas prioritárias. A onda 1 começa no Sudeste, onde há mais hospitais de alta complexidade e laboratórios estruturados.", "3 priority waves. Wave 1 starts in the Southeast, which has the most high-complexity hospitals and well-structured labs.", "3 olas prioritarias. La ola 1 empieza en el Sudeste, donde hay más hospitales de alta complejidad y laboratorios estructurados.") },
       ],
-      tradeoff: P("o que ficou para as ondas seguintes", "what was left for later waves", "qué quedó para las olas siguientes"),
+      tradeoff: L("Ficaram para depois a cobertura direta na rede pública (SUS e WebCoagulopatias) e as regiões com menos dados (Norte e Nordeste).", "Direct coverage of the public network (SUS and WebCoagulopatias) and regions with less data (North and Northeast) were left for later.", "Quedaron para después la cobertura directa en la red pública (SUS y WebCoagulopatias) y las regiones con menos datos (Norte y Nordeste)."),
     },
     result: {
       title: L("5 diagnósticos confirmados contra uma meta de 3.", "5 confirmed diagnoses against a goal of 3.", "5 diagnósticos confirmados frente a una meta de 3."),
@@ -117,9 +117,9 @@ export default {
           "5 confirmed diagnoses against a goal of 3. Each additional diagnosis means, at the limit, one more patient with access to treatment.",
           "5 diagnósticos confirmados frente a una meta de 3. Cada diagnóstico adicional representa, en el límite, un paciente más con acceso al tratamiento.") },
         { dt: L("Para a consultoria", "For the consultancy", "Para la consultora"), dd: L(
-          "R$ 33 mil de receita adicional gerada para a consultoria por meio do projeto.",
-          "BRL 33k in additional revenue generated for the consultancy through the project.",
-          "R$ 33 mil de ingresos adicionales generados para la consultora a través del proyecto.") },
+          "Cerca de R$ 30 mil de receita adicional gerada para a consultoria por meio do projeto.",
+          "About BRL 30k in additional revenue generated for the consultancy through the project.",
+          "Cerca de R$ 30 mil de ingresos adicionales generados para la consultora a través del proyecto.") },
       ],
       chart: { type: "goalBullet", spec: {
         kicker: L("Novo Nordisk · resultado", "Novo Nordisk · outcome", "Novo Nordisk · resultado"),
@@ -130,7 +130,7 @@ export default {
         source: SRC,
       } },
     },
-    different: { body: DIFF_PENDING },
+    different: { body: L("Teria incluído os gestores de laboratórios privados desde as primeiras sessões de ideação, para encurtar a implementação dos alertas de TTPa.", "I would have included private lab managers from the first ideation sessions, to shorten the rollout of the aPTT alerts.", "Habría incluido a los gestores de laboratorios privados desde las primeras sesiones de ideación, para acortar la implementación de las alertas de TTPa.") },
   },
 
   artifacts: [
@@ -138,9 +138,8 @@ export default {
       type: "tabs",
       path: L("cases / novo-nordisk / <b>cenários de priorização</b>", "cases / novo-nordisk / <b>prioritization scenarios</b>", "casos / novo-nordisk / <b>escenarios de priorización</b>"),
       caption: L("Os 4 cenários de priorização geográfica construídos e comparados.", "The 4 geographic prioritization scenarios built and compared.", "Los 4 escenarios de priorización geográfica construidos y comparados."),
-      tabs: [1, 2, 3, 4].map(n => ({ label: SCENARIO(n), src: `../mapa_cenario${n}.html` })),
+      tabs: [1, 2, 3, 4].map(n => ({ label: SCENARIO(n), src: `../mapas/hemofilia.html?c=${n}&embed=1` })),
       title: L("Mapa do cenário de priorização", "Prioritization scenario map", "Mapa del escenario de priorización"),
-      ptOnly: true,
     },
     {
       type: "iframe", live: true,

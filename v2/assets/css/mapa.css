@@ -1,0 +1,39 @@
+/* Mapa de priorização (Novo Nordisk). Só layout próprio; cor, tipo e espaço vêm do DS. */
+.mapa-page { padding-block: var(--space-10) var(--space-12); display: grid; gap: var(--space-8); }
+body.is-embed .mapa__back { display: none; }
+body.is-embed .mapa-page { padding-block: var(--space-6); }
+.mapa__head { display: grid; gap: var(--space-3); }
+.mapa__back { color: var(--color-text-muted); text-decoration: none; font-size: var(--text-xs); min-height: var(--tap); display: inline-flex; align-items: center; justify-self: start; }
+.mapa__back:hover { color: var(--color-heading); }
+.mapa__title { margin: 0; font-family: var(--font-serif); font-weight: var(--weight-regular); font-size: var(--text-h2); line-height: 1.05; color: var(--color-heading); }
+.mapa__sub { margin: 0; color: var(--color-text); }
+.mapa__tools { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin-top: var(--space-2); }
+.mapa__tools .ds-segmented button { min-height: var(--tap); }
+
+.mapa__grid { display: grid; gap: var(--space-8); align-items: start; }
+@media (min-width: 860px) { .mapa__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: var(--space-12); } }
+.mapa__map { position: relative; min-width: 0; }
+.mapa__svg { width: 100%; height: auto; max-height: 78vh; }
+.mapa__country { fill: var(--color-surface); stroke: var(--color-border-strong); stroke-width: 1; stroke-linejoin: round; }
+.mapa__link { stroke: var(--color-border-strong); stroke-width: 1; stroke-dasharray: 3 4; opacity: .35; transition: opacity var(--dur-fast) var(--ease-standard), stroke var(--dur-fast); }
+.mapa__link.is-on { stroke: var(--color-accent); stroke-dasharray: none; stroke-width: 1.6; opacity: 1; }
+.mapa__pin { cursor: pointer; outline: none; }
+.mapa__pin circle { stroke: var(--color-bg); stroke-width: 2; transition: transform var(--dur-fast) var(--ease-standard); transform-box: fill-box; transform-origin: center; }
+.mapa__pin text { font-family: var(--font-mono); font-size: 11px; font-weight: 600; pointer-events: none; }
+.mapa__pin.is-on circle, .mapa__pin:focus-visible circle { transform: scale(1.35); stroke: var(--color-accent); }
+.mapa__pin:focus-visible circle { stroke: var(--color-focus); stroke-width: 3; }
+.mapa__scheme { margin: var(--space-2) 0 0; font-size: var(--text-xs); color: var(--color-text-muted); }
+.mapa__tip { position: absolute; transform: translate(-50%, -100%); max-width: 240px; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-standard); z-index: var(--z-sticky); }
+.mapa__tip.is-on { opacity: 1; }
+.mapa__tip small { color: inherit; opacity: .8; }
+
+.mapa__lead { margin: 0 0 var(--space-6); color: var(--color-text); max-width: 52ch; }
+.mapa__legend { display: grid; gap: var(--space-6); }
+.mapa__wave h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--weight-medium); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-heading); }
+.mapa__wave h3 small { font-size: var(--text-2xs); color: var(--color-text-muted); letter-spacing: var(--tracking-mono); }
+.mapa__count { margin-left: auto; }
+.mapa__badge { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: var(--text-2xs); }
+.mapa__wave ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.mapa__city { appearance: none; font: inherit; font-size: var(--text-sm); color: var(--color-text); background: transparent; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); min-height: 36px; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast), border-color var(--dur-fast); }
+.mapa__city:hover, .mapa__city.is-on { background: var(--color-surface-hover); color: var(--color-heading); border-color: var(--color-accent); }
+@media (pointer: coarse) { .mapa__city { min-height: var(--tap); } }

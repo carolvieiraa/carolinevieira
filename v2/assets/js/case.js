@@ -29,7 +29,7 @@ const UI = {
     ptOnly: "Versão atual só em português.", rebuild: "Será refeito na nova identidade.", loading: "carregando prévia…",
     staticPending: "imagem estática do dashboard para o celular", close: "Fechar", openDash: "Abrir o dashboard",
     prev: "Case anterior", next: "Próximo case", pendingWord: "PENDENTE",
-    myRole: "Meu papel", impact: "Impacto", inDiary: "Ver no diário", openAll: "Abrir todas as etapas", closeAll: "Fechar todas as etapas", l2lead: "Cada etapa abre com um clique.",
+    myRole: "Meu papel", impact: "Impacto", inDiary: "Ver no diário", openAll: "Abrir todas as etapas", closeAll: "Fechar todas as etapas", l2lead: "Cada etapa abre com um clique.", more: "Ver detalhes",
   },
   en: {
     all: "All cases", nav: { summary: "Summary", diary: "Journal", artifacts: "Artifacts", cases: "Cases" },
@@ -47,7 +47,7 @@ const UI = {
     ptOnly: "Current version in Portuguese only.", rebuild: "It will be rebuilt in the new identity.", loading: "loading preview…",
     staticPending: "static dashboard image for mobile", close: "Close", openDash: "Open the dashboard",
     prev: "Previous case", next: "Next case", pendingWord: "PENDING",
-    myRole: "My role", impact: "Impact", inDiary: "See it in the journal", openAll: "Open all steps", closeAll: "Close all steps", l2lead: "Each step opens with one click.",
+    myRole: "My role", impact: "Impact", inDiary: "See it in the journal", openAll: "Open all steps", closeAll: "Close all steps", l2lead: "Each step opens with one click.", more: "See details",
   },
   es: {
     all: "Todos los casos", nav: { summary: "Resumen", diary: "Diario", artifacts: "Artefactos", cases: "Casos" },
@@ -65,7 +65,7 @@ const UI = {
     ptOnly: "Versión actual solo en portugués.", rebuild: "Se rehará con la nueva identidad.", loading: "cargando vista previa…",
     staticPending: "imagen estática del dashboard para móvil", close: "Cerrar", openDash: "Abrir el dashboard",
     prev: "Caso anterior", next: "Siguiente caso", pendingWord: "PENDIENTE",
-    myRole: "Mi rol", impact: "Impacto", inDiary: "Ver en el diario", openAll: "Abrir todas las etapas", closeAll: "Cerrar todas las etapas", l2lead: "Cada etapa se abre con un clic.",
+    myRole: "Mi rol", impact: "Impacto", inDiary: "Ver en el diario", openAll: "Abrir todas las etapas", closeAll: "Cerrar todas las etapas", l2lead: "Cada etapa se abre con un clic.", more: "Ver detalles",
   },
 };
 const SECTION_ORDER = ["context", "hypothesis", "investigation", "findings", "decisions", "result", "different"];
@@ -100,11 +100,6 @@ function hero() {
           <p class="ds-case-opener__impact-value">${tx(s.result)}</p>
           ${s.resultNote ? `<small>${tx(s.resultNote)}</small>` : ""}
         </div>
-        <dl class="ds-case-opener__facts">
-          <div><dt>${esc(U.problem)}</dt><dd>${tx(s.problem)}</dd></div>
-          ${role ? `<div><dt>${esc(U.myRole)}</dt><dd><b>${esc(U.role[role.kind])}</b> ${tx(role.text)}</dd></div>` : ""}
-          <div><dt>${esc(U.decision)}</dt><dd>${tx(s.decision)}</dd></div>
-        </dl>
       </div>
       ${fk ? `
       <figure class="case-feature">
@@ -115,55 +110,61 @@ function hero() {
   </section>`;
 }
 
-/* ---------- Diário de decisões: cada etapa abre e fecha ---------- */
-function section(key, i) {
-  const d = C.diary[key];
-  if (!d) return "";
-  const parts = [
-    ...(d.parts || []).map(p => `<div><dt>${tx(p.dt)}</dt><dd>${tx(p.dd)}</dd></div>`),
-    d.methods ? `<div><dt>${esc(U.methods)}</dt><dd>${tagList(d.methods)}</dd></div>` : "",
-    d.tradeoff ? `<div class="ds-decision__tradeoff"><dt>${esc(U.tradeoff)}</dt><dd>${tx(d.tradeoff)}</dd></div>` : "",
-  ].join("");
-  const compare = d.compare ? `
+/* ---------- Telas da história: uma ideia por tela (título-conclusão, 1 frase, visual, detalhes recolhidos) ---------- */
+const SCREENS = [["context"], ["hypothesis"], ["investigation", "findings"], ["decisions"], ["result", "different"]];
+const SHORT = 200;   // frase de apoio só aparece aberta se for curta; o resto vai para "Ver detalhes"
+
+function partsHtml(d, skipFirst) {
+  const ps = (d.parts || []).slice(skipFirst ? 1 : 0).map(p => `<div><dt>${tx(p.dt)}</dt><dd>${tx(p.dd)}</dd></div>`);
+  if (d.methods) ps.push(`<div><dt>${esc(U.methods)}</dt><dd>${tagList(d.methods)}</dd></div>`);
+  if (d.tradeoff) ps.push(`<div class="ds-decision__tradeoff"><dt>${esc(U.tradeoff)}</dt><dd>${tx(d.tradeoff)}</dd></div>`);
+  return ps.join("");
+}
+function compareHtml(d) {
+  return d.compare ? `
     <table class="ds-compare">
       <caption>${esc(U.compare)}</caption>
       <thead><tr><th scope="col">${esc(U.dim)}</th><th scope="col">${esc(U.from)}</th><th scope="col">${esc(U.to)}</th></tr></thead>
       <tbody>${d.compare.map(r => `<tr><th scope="row">${tx(r.dim)}</th><td data-label="${esc(U.from)}">${tx(r.from)}</td><td data-label="${esc(U.to)}">${tx(r.to)}</td></tr>`).join("")}</tbody>
     </table>` : "";
-  const chart = d.chart && key !== featureKey();   // o gráfico principal já aparece no topo
+}
+
+function screen(keys, i) {
+  keys = keys.filter(k => C.diary[k]);
+  if (!keys.length) return "";
+  const [k0] = keys, d0 = C.diary[k0];
+  const first = d0.parts?.[0];
+  const lead = d0.body ? d0.body : (first && !first.dd.pending && t(first.dd, lang).length <= SHORT ? first.dd : null);
+  const leadIsPart = !d0.body && lead;
+  const charts = keys.filter(k => C.diary[k].chart && k !== featureKey());
+  const more = keys.map((k, j) => {
+    const d = C.diary[k];
+    return `${j ? `<h3 class="case-more__h">${esc(U.sections[k])}</h3>` : ""}
+      ${d.body && j ? `<p class="case-body">${tx(d.body)}</p>` : ""}
+      ${partsHtml(d, j === 0 && leadIsPart) ? `<dl class="ds-decision__parts">${partsHtml(d, j === 0 && leadIsPart)}</dl>` : ""}
+      ${compareHtml(d)}`;
+  }).join("").trim();
+  const hasMore = more.replace(/<[^>]+>|\s/g, "").length > 0;
   return `
-    <details class="ds-decision ds-disclosure" id="d-${key}">
-      <summary>
-        <span class="ds-decision__n">${esc(U.step)} 0${i + 1} · ${esc(U.sections[key])}</span>
-        <h3 class="ds-decision__q">${d.title ? tx(d.title) : esc(U.sections[key])}</h3>
-        <span class="ds-disclosure__icon" aria-hidden="true">+</span>
-      </summary>
-      <div class="ds-disclosure__body">
-        ${d.role ? `<p class="ds-role"><b>${esc(U.role[d.role.kind])}</b> <span>${tx(d.role.text)}</span></p>` : ""}
-        ${d.body ? `<p class="case-body">${tx(d.body)}</p>` : ""}
-        ${parts ? `<dl class="ds-decision__parts">${parts}</dl>` : ""}
-        ${compare}
-        ${chart ? `<div class="case-chart" data-chart-key="${key}"></div>` : ""}
-      </div>
-    </details>`;
+    <section class="case-screen" id="d-${k0}" aria-labelledby="s-${k0}">
+      <p class="case-screen__n">0${i + 1} · ${esc(U.sections[k0])}</p>
+      <h2 class="case-screen__t" id="s-${k0}">${d0.title ? tx(d0.title) : esc(U.sections[k0])}</h2>
+      ${d0.role ? `<p class="ds-role"><b>${esc(U.role[d0.role.kind])}</b> <span>${tx(d0.role.text)}</span></p>` : ""}
+      ${lead ? `<p class="case-screen__lead">${tx(lead)}</p>` : ""}
+      ${charts.map(k => `<div class="case-chart case-chart--glass" data-chart-key="${k}"></div>`).join("")}
+      ${hasMore ? `<details class="case-more ds-disclosure"><summary><span>${esc(U.more)}</span><span class="ds-disclosure__icon" aria-hidden="true">+</span></summary><div class="ds-disclosure__body">${more}</div></details>` : ""}
+    </section>`;
 }
 
 function layer2() {
-  const keys = SECTION_ORDER.filter(k => C.diary[k]);
   return `
-  <section class="case-layer" id="diario" aria-labelledby="diario-t">
+  <section class="case-story" id="diario" aria-label="${esc(U.layer2)}">
     <div class="ds-container">
-      <header class="case-layer__head">
-        <p class="ds-eyebrow">${esc(U.layer2)} <span class="ds-readtime">· ${esc(U.read2)}</span></p>
-        <h2 class="ds-display" id="diario-t">${U.l2title}</h2>
-        <div class="case-layer__tools"><p>${esc(U.l2lead)}</p>
-          <button class="ds-btn ds-btn--sm" type="button" aria-expanded="false" aria-controls="diario-etapas" data-disclosure-all="#diario-etapas" data-label-open="${esc(U.openAll)}" data-label-close="${esc(U.closeAll)}">${esc(U.openAll)}</button></div>
-      </header>
       <div class="ds-case-layout">
         <nav class="ds-case-nav case-nav" aria-label="${esc(U.thread.label)}">
           <div id="thread-scroll"></div>
         </nav>
-        <div class="case-diary" id="diario-etapas">${keys.map(section).join("")}</div>
+        <div class="case-screens">${SCREENS.map(screen).join("")}</div>
       </div>
     </div>
   </section>`;
@@ -262,7 +263,7 @@ function applyStatic() {
 
 function render(first) {
   applyStatic();
-  $("#conteudo").innerHTML = hero() + layer3() + layer2() + pager();
+  $("#conteudo").innerHTML = hero() + layer2() + layer3() + pager();
   // gráficos do diário
   $$("[data-chart-key]").forEach(el => { const ch = C.diary[el.dataset.chartKey].chart; CHARTS[ch.type](el, ch.spec, lang); });
   // o gráfico do topo vem logo depois do h1: o título dele é h2 (sem pular nível de título)
